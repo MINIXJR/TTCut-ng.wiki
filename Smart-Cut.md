@@ -1,0 +1,87 @@
+# Smart Cut (H.264/H.265)
+
+Smart Cut ermöglicht framegenaues Schneiden von H.264/H.265 Elementary Streams ohne den gesamten Stream neu zu kodieren. Nur die wenigen Frames direkt an den Schnittpunkten werden re-encoded (~0,5%), der Rest wird direkt kopiert (~99,5%).
+
+## Wie es funktioniert
+
+### Grundprinzip
+
+```
+Original-Stream:
+  [I B B P B B P B B P B B] [I B B P B B P B B P B B] [I ...
+  └──────── GOP 0 ─────────┘ └──────── GOP 1 ─────────┘
+
+Cut-In mitten im GOP:
+                  ↑ Cut-In hier (Frame 5)
+
+Ergebnis:
+  [IDR B B P B B P]  [I B B P B B P B B P B B] [I ...
+  └─ Re-Encoded ──┘  └──── Stream-Copy ────────┘
+     (~7 Frames)          (Originalqualität)
+```
+
+1. **Analyse**: TTNaluParser analysiert die GOP-Struktur des Quell-ES
+2. **Partielle GOPs**: Frames am Schnittpunkt werden decodiert und mit neuen Referenzen re-encoded
+3. **Vollständige GOPs**: Werden byte-genau kopiert (kein Qualitätsverlust)
+4. **IDR-Erzeugung**: Der Encoder produziert ein IDR-Frame am Segmentanfang für sauberen Decoder-Reset
+
+### Encoder-Einstellungen
+
+| Parameter | Wert | Grund |
+|-----------|------|-------|
+| `max_b_frames` | 0 | Keine B-Frames im Re-Encode für saubere Übergänge |
+| `forced-idr` | 1 | Garantiert IDR (nicht nur I-Slice) am Segmentanfang |
+| `thread_count` | 0 (auto) | Alle CPU-Kerne nutzen |
+
+Der Decoder wird single-threaded betrieben (`thread_count=1`), um PTS-Misassignment bei Frame-Threading zu verhindern.
+
+### Segment-Transitionen
+
+An jeder Transition von Re-Encode zu Stream-Copy:
+
+1. **EOS NAL** wird geschrieben (H.264 Typ 11, H.265 Typ 37) — flusht den Decoder-DPB
+2. **SPS/PPS** werden geschrieben — Parameter Sets für das nächste Segment
+3. **SPS-Inline-Patching**: `max_num_reorder_frames` wird in kopierten SPS-NALs gepatcht
+
+### B-Frame Reorder Boundary Crossing
+
+Bei Streams mit B-Frame Reorder Delay kann der Display-Order CutIn über die Stream-Copy-Grenze (Keyframe) hinaus verschoben werden. Dies wird durch zwei Cases behandelt:
+
+**Case A** (`realStartAU == streamCopyLimit`): Die Re-Encode-Range wird zum nächsten Keyframe erweitert. Stream-Copy beginnt ab dem nächsten Keyframe.
+
+**Case B** (`realStartAU > streamCopyLimit`): Re-Encode-Extension wird übersprungen, um einen POC-Domain-Mismatch zu vermeiden. Ein kleiner Leak von wenigen Frames ist akzeptabel.
+
+> **Technischer Hintergrund:** EOS flusht den DPB, kann aber den POC-State (`prevPicOrderCntMsb/Lsb`) nicht zurücksetzen — nur IDR kann das. Ein Re-Encode→Stream-Copy Übergang mit Non-IDR I-Frame erzeugt sonst `co located POCs unavailable` Fehler bei B-Frames mit temporal_direct Prediction.
+
+## Qualitätseinstellungen
+
+### H.264
+
+| Einstellung | Bereich | Standard | Empfehlung |
+|------------|---------|----------|------------|
+| CRF | 0-51 | 18 | 18 (visuell verlustfrei) |
+| Preset | ultrafast-veryslow | medium | medium (Schnitt), ultrafast (Preview) |
+| Profile | Baseline-High | High | High |
+
+### H.265
+
+| Einstellung | Bereich | Standard | Empfehlung |
+|------------|---------|----------|------------|
+| CRF | 0-51 | 20 | 20 |
+| Preset | ultrafast-veryslow | medium | medium (Schnitt), ultrafast (Preview) |
+| Profile | Main, Main10 | Main | Main |
+
+Die Einstellungen können unter Einstellungen → Encoder konfiguriert werden. Für Preview wird automatisch das Preset "ultrafast" verwendet.
+
+## Non-IDR I-Frame Streams
+
+Manche DVB-Quellen enthalten keine IDR-Frames (NAL Typ 5), nur Non-IDR I-Slices (NAL Typ 1). Non-IDR I-Frames flushen den Decoder-DPB nicht korrekt.
+
+TTCut-ng erkennt dies in `analyzeCutPoints()` und erzwingt Re-Encode an solchen Segmentgrenzen, damit der Encoder ein echtes IDR mit SPS/PPS produziert.
+
+## Performance
+
+- **Stream-Copy**: ~46-56 MB/s (I/O-gebunden, Frame-für-Frame via QFile)
+- **Re-Encode**: Nutzt alle CPU-Kerne (libx264/libx265 Auto-Threading)
+- Bei einem 93-Minuten-Film (6 GB, 140k Frames): ~130 Sekunden Gesamtzeit
+- Davon Re-Encode: 58 Frames (~0,04%), Stream-Copy: 140.345 Frames (~99,96%)

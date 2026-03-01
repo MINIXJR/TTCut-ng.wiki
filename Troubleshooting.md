@@ -1,0 +1,67 @@
+# Troubleshooting
+
+## Wayland
+
+TTCut-ng benötigt das XCB-Backend unter Wayland-Systemen:
+
+```bash
+QT_QPA_PLATFORM=xcb ttcut-ng
+```
+
+Ohne diese Umgebungsvariable kann es zu Darstellungsproblemen oder Abstürzen kommen.
+
+## Bekannte Limitierungen
+
+### B-Frame Reorder Leak (Case B)
+
+Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order CutIn über die Stream-Copy-Grenze verschiebt) können bis zu `reorder_delay` Frames (~3-4 Frames / ~120-160ms) vom vorherigen Segment sichtbar sein. Dies betrifft nur Streams ohne IDR-Frames an den Schnittpunkten und ist visuell kaum wahrnehmbar.
+
+### Audio-Boundary-Burst
+
+DVB-Werbe-Audio kann ~28ms vor dem Video-Übergang beginnen. An CutOut-Punkten kann ein einzelner Audio-Frame der Werbung hörbar sein. TTCut-ng zeigt ein Burst-Icon in der Cut-Liste und bietet in der Preview einen "Shift -1 Frame" Button.
+
+### Multi-Frame Audio-Burst
+
+Die Burst-Erkennung prüft die letzten 2 Audio-Frames am CutOut. Bei mehrfachen Burst-Frames muss mehrmals geshiftet werden.
+
+### Video-Wiedergabe-Verzögerung (H.264/H.265)
+
+Beim Abspielen von H.264/H.265 Video über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. MPEG-2 hat diese Einschränkung nicht.
+
+### Nicht unterstützte Audio-Formate
+
+AAC, EAC3 und DTS werden noch nicht nativ unterstützt. Workaround:
+
+```bash
+ffmpeg -i input.eac3 -c:a ac3 -b:a 384k output.ac3
+```
+
+## Fehlerbehebung
+
+### "Kein Video geladen"
+
+- Stellen Sie sicher, dass eine Elementary Stream-Datei geladen wurde (`.m2v`, `.264`, `.265`)
+- Container-Dateien (`.ts`, `.mkv`, `.mp4`) müssen zuerst demuxed werden
+
+### Smart Cut dauert lange
+
+- Die Schnittzeit ist hauptsächlich I/O-gebunden (Stream-Copy von Frame zu Frame)
+- Bei einem 93-Minuten-Film (6 GB): ~130 Sekunden ist normal
+- Re-Encode nutzt alle CPU-Kerne, aber nur ~0,04% der Frames werden re-encoded
+
+### Stutter an Schnittpunkten
+
+Seit v0.61.4 sind die meisten Stutter-Probleme behoben:
+- Non-IDR I-Frame Streams: Automatisches Re-Encode mit IDR-Erzeugung
+- B-Frame Reorder Crossing: Case A/B Differenzierung
+- EOS NAL an jeder Transition für DPB-Flush
+
+Falls weiterhin Stutter auftritt:
+1. Debug-Log aktivieren: `QT_QPA_PLATFORM=xcb ttcut-ng 2>&1 | tee debug.log`
+2. Nach "Case A" / "Case B" im Log suchen
+3. `ffmpeg -v warning -i output.mkv -f null -` für Decoder-Warnungen
+
+### Frame-Anzeige stimmt nicht
+
+- Die `.idd` Index-Cache-Datei kann veraltet sein — löschen und Video neu laden
+- Bei H.264/H.265: Frame-Threading des Decoders ist deaktiviert (single-threaded) um PTS-Korrektheit zu garantieren

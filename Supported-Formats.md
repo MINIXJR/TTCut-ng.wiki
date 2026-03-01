@@ -1,0 +1,100 @@
+# Supported Formats
+
+## Eingabeformat: Elementary Streams
+
+TTCut-ng arbeitet ausschließlich mit **Elementary Streams** (demuxte A/V-Dateien). Container-Formate (TS, MKV, MP4) müssen vorher demuxed werden.
+
+| Preprocessing | Tool |
+|--------------|------|
+| MPEG-2 | ProjectX oder `ttcut-demux -e` |
+| H.264/H.265 | `ttcut-demux -e` (empfohlen) |
+
+## Video-Codecs
+
+| Codec | Dateiendungen | Decoder | Smart Cut |
+|-------|--------------|---------|-----------|
+| **MPEG-2** | `.m2v` | libmpeg2 (nativ) | Re-Encode an Schnittpunkten (ffmpeg) |
+| **H.264/AVC** | `.h264`, `.264` | FFmpeg/libav | TTESSmartCut (nativ) |
+| **H.265/HEVC** | `.h265`, `.265`, `.hevc` | FFmpeg/libav | TTESSmartCut (nativ) |
+
+### MPEG-2
+
+| Feature | Status | Details |
+|---------|--------|---------|
+| Frame-Vorschau | Ja | Nativer libmpeg2 Decoder |
+| I/P/B Frame Navigation | Ja | |
+| Cut an beliebiger Stelle | Ja | Re-Encode via ffmpeg |
+| Qualität | qscale 2-31 | Niedriger = besser |
+| Interlace-Erkennung | Ja | Automatisch, wird an Encoder weitergegeben |
+| Output | mplex (TS/PS) oder libav matroska muxer (MKV) | |
+
+**Schnittpunkt-Einschränkungen (ohne Re-Encode):**
+- Cut-In: Nur I-Frames
+- Cut-Out: P-Frames oder I-Frames
+
+Mit aktiviertem Encoder (Standard) ist Schneiden an jeder Frame-Position möglich.
+
+### H.264/AVC
+
+| Feature | Status | Details |
+|---------|--------|---------|
+| Frame-Vorschau | Ja | FFmpeg Decoder |
+| I/P/B Frame Navigation | Ja | Via TTNaluParser |
+| Smart Cut | Ja | Re-Encode nur an Schnittpunkten |
+| Qualität | CRF 0-51 | Standard: 18 (visuell verlustfrei) |
+| Presets | ultrafast bis veryslow | Geschwindigkeit/Qualität |
+| Profile | Baseline, Main, High | High empfohlen |
+| Output | libav matroska muxer (MKV) | Mit optionalen Kapitelmarken |
+
+### H.265/HEVC
+
+| Feature | Status | Details |
+|---------|--------|---------|
+| Frame-Vorschau | Ja | FFmpeg Decoder |
+| I/P/B Frame Navigation | Ja | Via TTNaluParser |
+| Smart Cut | Ja | Re-Encode nur an Schnittpunkten |
+| Qualität | CRF 0-51 | Standard: 20 |
+| Presets | ultrafast bis veryslow | Geschwindigkeit/Qualität |
+| Profile | Main, Main10 | Main empfohlen |
+| Output | libav matroska muxer (MKV) | Mit optionalen Kapitelmarken |
+
+## Audio-Formate
+
+| Format | Dateiendungen | Status |
+|--------|--------------|--------|
+| **AC3** (Dolby Digital) | `.ac3` | Voll unterstützt |
+| **MPEG Audio** (MP2) | `.mp2`, `.mpa` | Voll unterstützt |
+| AAC (ADTS) | `.aac` | Noch nicht implementiert |
+| EAC3 (Dolby Digital Plus) | `.eac3` | Noch nicht implementiert |
+| DTS | `.dts` | Noch nicht implementiert |
+
+**Workaround für nicht unterstützte Formate:**
+```bash
+ffmpeg -i input.eac3 -c:a ac3 -b:a 384k output.ac3
+ffmpeg -i input.aac -c:a ac3 -b:a 384k output.ac3
+```
+
+Audio wird via libav stream-copy geschnitten (verlustfrei, ~32ms Genauigkeit).
+
+## Untertitel
+
+| Format | Dateiendungen | Features |
+|--------|--------------|----------|
+| **SRT** (SubRip) | `.srt` | Auto-Load, Vorschau-Overlay, Schnitt mit Video |
+
+SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das Video tragen.
+
+## Ausgabe-Container
+
+| Container | Tool | Kapitel | Bemerkung |
+|-----------|------|---------|-----------|
+| **MKV** | libav matroska muxer | Ja | Empfohlen |
+| **MPEG TS/PS** | mplex | Nein | Nur MPEG-2 |
+
+## Metadaten-Dateien
+
+| Endung | Zweck | Erzeugt von |
+|--------|-------|-------------|
+| `.info` | Framerate, Auflösung, Audio-Tracks, A/V-Offset, VDR-Marks | `ttcut-demux` |
+| `.idd` | Frame-Index-Cache | TTCut-ng |
+| `.prj` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng |
