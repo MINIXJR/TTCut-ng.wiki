@@ -17,16 +17,20 @@ Drücke `?` im Programm um die Shortcuts-Hilfe anzuzeigen.
 
 ## Frame-Typen
 
-| Taste | Funktion |
-|-------|----------|
-| `I` | Nächster I-Frame |
-| `Ctrl+I` | Vorheriger I-Frame |
-| `P` | Nächster P-Frame |
-| `Ctrl+P` | Vorheriger P-Frame |
-| `B` | Nächster B-Frame |
-| `Ctrl+B` | Vorheriger B-Frame |
-| `F` | Nächster Frame |
-| `Ctrl+F` | Vorheriger Frame |
+Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
+
+![Navigations-Panel mit I/P/B/F Buttons](images/ttcutng-nav-panel.png)
+
+| Taste | Funktion | Button |
+|-------|----------|--------|
+| `I` | Nächster I-Frame | I▶ |
+| `Ctrl+I` | Vorheriger I-Frame | ◀I |
+| `P` | Nächster P-Frame | P▶ |
+| `Ctrl+P` | Vorheriger P-Frame | ◀P |
+| `B` | Nächster B-Frame | B▶ |
+| `Ctrl+B` | Vorheriger B-Frame | ◀B |
+| `F` | Nächster Frame | F▶ |
+| `Ctrl+F` | Vorheriger Frame | ◀F |
 
 ## Schneiden
 
