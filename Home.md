@@ -4,7 +4,7 @@ Framegenauer Videoschnitt für MPEG-2, H.264 und H.265 Elementary Streams.
 
 Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Video Disk Recorder) — Werbung entfernen ohne den gesamten Stream neu zu kodieren. Nur die Frames an den Schnittpunkten werden selektiv neu kodiert.
 
-![TTCut-ng Hauptfenster](https://raw.githubusercontent.com/MINIXJR/TTCut-ng/master/docs/MainWindow.png)
+![TTCut-ng Hauptfenster](images/ttcutng-main.png)
 
 ## Features
 

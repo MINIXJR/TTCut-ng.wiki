@@ -37,6 +37,8 @@ QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
 2. **Audio hinzufügen**: Datei → Audio hinzufügen → `.ac3` / `.mp2` auswählen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
+![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)
+
 ## 3. Navigieren und Schneiden
 
 ### Navigation
@@ -55,6 +57,10 @@ Alle Tastaturkürzel: [[Keyboard Shortcuts]] oder `?` im Programm.
 3. Der Schnitt erscheint in der Cut-Liste
 
 Wiederholen für weitere Segmente (z.B. Werbepausen überspringen).
+
+![Cut-In/Cut-Out Frames und Navigation](images/ttcutng-frames.png)
+
+![Schnittliste mit 4 Segmenten](images/ttcutng-cutlist.png)
 
 ### Vorschau
 
