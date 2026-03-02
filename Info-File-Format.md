@@ -1,0 +1,163 @@
+# .info Dateiformat
+
+Die `.info`-Datei enthält Metadaten über demuxte Elementary Streams. Sie wird von `ttcut-demux` automatisch erzeugt und von TTCut-ng beim Laden einer Videodatei gesucht.
+
+Die `.info`-Datei ist **optional** — TTCut-ng funktioniert auch ohne. Funktionen wie A/V-Sync-Korrektur, Framerate-Erkennung aus Metadaten und VDR-Marker stehen dann aber nicht zur Verfügung.
+
+## Dateisuche
+
+TTCut-ng sucht die `.info`-Datei automatisch im selben Verzeichnis wie die Videodatei:
+
+1. `video.info` (gleicher Basisname wie die Videodatei)
+2. `video.info` ohne `_video`-Suffix (z.B. `Film_video.264` → `Film.info`)
+3. Erste `.info`-Datei im Verzeichnis deren Basisname zum Video passt
+
+## Format
+
+INI-ähnliches Textformat mit Sektionen (`[section]`) und `key=value`-Paaren. Kommentare beginnen mit `#`.
+
+### Beispiel
+
+```ini
+# TTCut Elementary Stream Info File
+# Generated: 2026-03-02T14:30:00+01:00
+# Source: /media/video/Aufnahme.ts
+
+[video]
+file=Aufnahme.264
+codec=h264
+width=1920
+height=1080
+frame_rate=25/1
+start_pts=1234567.890
+filler_stripped=true
+
+[timing]
+first_video_pts=1234567.890
+first_audio_pts=1234568.123
+audio_trimmed_ms=23
+video_duration_ms=5400000
+audio_duration_ms=5399978
+duration_drift_ms=22
+drift_rate_ms_per_min=0.24
+av_offset_ms=23
+
+[audio]
+count=2
+audio_0_file=Aufnahme_deu.ac3
+audio_0_codec=ac3
+audio_0_lang=deu
+audio_1_file=Aufnahme_eng.ac3
+audio_1_codec=ac3
+audio_1_lang=eng
+
+[subtitles]
+count=1
+sub_0_file=Aufnahme_deu.srt
+
+[markers]
+count=4
+marker_0=0:00:00.00|0|start|*
+marker_1=0:15:58.14|23964|stop|*
+marker_2=0:21:12.00|31800|start|*
+marker_3=1:30:00.00|135000|stop|*
+```
+
+## Sektionen
+
+### [video]
+
+| Feld | Typ | Erforderlich | Beschreibung |
+|------|-----|-------------|-------------|
+| `file` | String | Ja | Dateiname des Video-ES (z.B. `Film.264`) |
+| `codec` | String | Ja | Video-Codec: `h264`, `hevc`, `h265`, `mpeg2video` |
+| `width` | Integer | Nein | Breite in Pixel (z.B. `1920`) |
+| `height` | Integer | Nein | Höhe in Pixel (z.B. `1080`) |
+| `frame_rate` | String | Ja | Framerate als Bruch oder Dezimalzahl (siehe unten) |
+| `start_pts` | Float | Nein | Erster Video-PTS im Original-TS (für Offset-Korrektur) |
+| `filler_stripped` | Boolean | Nein | `true` wenn Filler-NALUs entfernt wurden |
+
+**frame_rate Formate:**
+- Bruch: `25/1`, `50/1`, `30000/1001` (bevorzugt)
+- Dezimal: `25`, `29.97`, `23.976`
+
+Gängige Werte:
+
+| Standard | frame_rate |
+|----------|-----------|
+| PAL 25fps | `25/1` |
+| PAL 50fps | `50/1` |
+| NTSC 29.97fps | `30000/1001` |
+| NTSC 23.976fps | `24000/1001` |
+
+### [timing]
+
+A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders angegeben).
+
+| Feld | Typ | Beschreibung |
+|------|-----|-------------|
+| `first_video_pts` | Float | Erster Video-PTS (in PTS-Ticks, Zeitbasis 90kHz) |
+| `first_audio_pts` | Float | Erster Audio-PTS (in PTS-Ticks, Zeitbasis 90kHz) |
+| `audio_trimmed_ms` | Integer | Audio-Trim am Anfang für A/V-Sync (ms) |
+| `video_duration_ms` | Integer | Video-Gesamtdauer (ms) |
+| `audio_duration_ms` | Integer | Audio-Gesamtdauer (ms) |
+| `duration_drift_ms` | Integer | Differenz Video- minus Audio-Dauer (ms) |
+| `drift_rate_ms_per_min` | Float | Drift-Rate pro Minute (ms/min) |
+| `av_offset_ms` | Integer | A/V-Sync-Offset nach Korrektur (ms) |
+
+**av_offset_ms** wird von TTCut-ng beim MKV-Muxing als `itsoffset` angewendet:
+- Positiv: Audio startet nach Video (wird verzögert)
+- Negativ: Audio startet vor Video (wird vorgezogen)
+
+### [audio]
+
+| Feld | Typ | Beschreibung |
+|------|-----|-------------|
+| `count` | Integer | Anzahl der Audio-Tracks |
+| `audio_N_file` | String | Dateiname des Audio-Tracks (N = 0, 1, 2, ...) |
+| `audio_N_codec` | String | Codec: `ac3`, `mp2`, `eac3`, `aac`, `mp3` |
+| `audio_N_lang` | String | ISO 639-2 Sprachcode (z.B. `deu`, `eng`, `und`) |
+
+### [subtitles]
+
+| Feld | Typ | Beschreibung |
+|------|-----|-------------|
+| `count` | Integer | Anzahl der Untertitel-Dateien |
+| `sub_N_file` | String | Dateiname der Untertitel-Datei (N = 0, 1, 2, ...) |
+
+### [markers]
+
+VDR-Marker von [vdr-plugin-markad](https://github.com/kfb77/vdr-plugin-markad). Optional — nur vorhanden wenn eine `marks`-Datei gefunden wurde.
+
+| Feld | Typ | Beschreibung |
+|------|-----|-------------|
+| `count` | Integer | Anzahl der Marker |
+| `marker_N` | String | Marker-Eintrag (Format siehe unten) |
+
+**Marker-Format:** `timestamp|frame|type|verified`
+
+| Teil | Beschreibung |
+|------|-------------|
+| `timestamp` | Zeitstempel `H:MM:SS.FF` (FF = Frame innerhalb der Sekunde) |
+| `frame` | Frame-Nummer (absolut) |
+| `type` | `start` (Inhalt beginnt), `stop` (Inhalt endet), `mark` (unbekannt) |
+| `verified` | `*` wenn von markad verifiziert, sonst leer |
+
+## Minimale .info-Datei
+
+Für Nutzer anderer Demux-Tools (ProjectX, etc.) genügt eine minimale `.info`-Datei mit Video-Sektion und optionaler Audio-Sektion:
+
+```ini
+[video]
+file=Film.264
+codec=h264
+frame_rate=25/1
+
+[audio]
+count=1
+audio_0_file=Film_deu.ac3
+audio_0_codec=ac3
+audio_0_lang=deu
+```
+
+Die `[timing]`-, `[subtitles]`- und `[markers]`-Sektionen können weggelassen werden.

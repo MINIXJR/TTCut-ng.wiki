@@ -1,6 +1,6 @@
 # ttcut-demux
 
-Demux-Tool für H.264/H.265 TS-Dateien. Ersetzt `ts_demux_normalize.sh` und ist die empfohlene Alternative zu ProjectX für H.264/H.265.
+Demux-Tool für H.264/H.265 TS-Dateien und empfohlene Alternative zu ProjectX für H.264/H.265.
 
 ## Verwendung
 
@@ -13,7 +13,6 @@ ttcut-demux -e Aufnahme.ts
 | Option | Beschreibung |
 |--------|-------------|
 | `-e` | Elementary Streams extrahieren (Standard-Modus) |
-| `-p` | Filler-NALUs entfernen (benötigt h264bitstream Tools) |
 
 ### Ausgabedateien
 
@@ -26,7 +25,7 @@ Aufnahme.info         # Metadaten
 
 ## .info Datei
 
-Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benötigt:
+Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benötigt. Detaillierte Formatbeschreibung: [[Info File Format]]
 
 | Feld | Beschreibung |
 |------|-------------|
@@ -40,6 +39,7 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 ## Features
 
 - **Multi-Core**: Paralleles Audio/Video-Demuxing
+- **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
 - **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
 - **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert Drift von 372ms auf 8ms
 - **Duration-Mismatch-Erkennung**: Wird in `.info` dokumentiert
@@ -48,14 +48,17 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 
 ## Installation
 
-`ttcut-demux` wird mit TTCut-ng gebaut, liegt aber unter `tools/`:
+`ttcut-demux` ist im Debian-Paket enthalten und wird automatisch nach `/usr/bin/ttcut-demux` installiert:
 
 ```bash
-# Nach dem Build
-sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
+sudo dpkg -i ../ttcut-ng_*.deb
 ```
 
-> **Wichtig:** Nach jedem Update von `tools/ttcut-demux` muss die Datei erneut nach `/usr/bin/` kopiert werden.
+Bei Entwicklung ohne Debian-Paket manuell kopieren:
+
+```bash
+sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
+```
 
 ## Vergleich mit ProjectX
 
@@ -69,17 +72,6 @@ sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
 | VDR-Marks | Ja | Nein |
 | Multi-Core | Ja | Nein |
 
-## Companion Tools (h264bitstream)
+## Siehe auch
 
-Analyse- und Vorbereitungswerkzeuge im [h264bitstream Fork](https://github.com/MINIXJR/h264bitstream):
-
-| Tool | Beschreibung |
-|------|-------------|
-| `h264_dpb_analyze` | H.264 Bitstream-Analyse (MMCO/RPLR-Fehler, Filler-NALUs) |
-| `h265_analyze` | H.265/HEVC Analyse (Filler-NALUs, Stream-Struktur) |
-| `h264_prepare.sh` | Workflow-Script für Stream-Vorbereitung |
-
-Typische Findings bei DVB-Aufnahmen:
-- H.264: ~8% Filler-NALUs (können sicher entfernt werden mit `-p`)
-- H.265: ~0,1% Filler-NALUs
-- MMCO/RPLR-Referenzfehler durch Recording-Start mitten im GOP (tolerierbar)
+- [h264bitstream](https://github.com/aizvorski/h264bitstream) — H.264/H.265 Bitstream-Analyse-Tools (optional, für tiefergehende Stream-Analyse)

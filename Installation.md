@@ -21,7 +21,7 @@ sudo apt install ffmpeg mpv mjpegtools
 |-------|-------|-------------|
 | `libmpeg2-4` | MPEG-2 Decoding | Ja |
 | `libavformat` / `libavcodec` / `libavutil` / `libswscale` | H.264/H.265 Smart Cut, Audio-Cutting, MKV-Muxing | Ja |
-| `ffmpeg` | MPEG-2 Re-Encoding an Schnittpunkten | Ja (MPEG-2) |
+| `ffmpeg` | MP4-Output-Container (Stream-Copy) | Optional |
 | `mpv` | Video-Vorschau mit Audio | Empfohlen |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 
@@ -52,10 +52,10 @@ Im Repository ist ein Build-Script enthalten:
 ./build-package.sh
 ```
 
-Das erzeugt ein `.deb`-Paket unter `/usr/local/src/`:
+Das erzeugt ein `.deb`-Paket im übergeordneten Verzeichnis des Repositories:
 
 ```bash
-sudo dpkg -i /usr/local/src/ttcut-ng_*.deb
+sudo dpkg -i ../ttcut-ng_*.deb
 ```
 
 ## Wayland

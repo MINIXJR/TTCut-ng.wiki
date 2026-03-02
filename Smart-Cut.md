@@ -81,6 +81,14 @@ TTCut-ng erkennt dies in `analyzeCutPoints()` und erzwingt Re-Encode an solchen 
 
 ## Performance
 
+Gemessen auf folgendem System:
+
+| Komponente | Spezifikation |
+|-----------|---------------|
+| CPU | AMD Ryzen 9 9950X3D, 16 Kerne / 32 Threads, bis 5,7 GHz |
+| RAM | 92 GB DDR5 |
+| Storage | 3× NVMe SSD (Kioxia Exceria Plus G4 / Lexar NM710) |
+
 - **Stream-Copy**: ~46-56 MB/s (I/O-gebunden, Frame-für-Frame via QFile)
 - **Re-Encode**: Nutzt alle CPU-Kerne (libx264/libx265 Auto-Threading)
 - Bei einem 93-Minuten-Film (6 GB, 140k Frames): ~130 Sekunden Gesamtzeit
