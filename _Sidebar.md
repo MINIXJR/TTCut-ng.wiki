@@ -7,5 +7,6 @@
 - [[Supported Formats]]
 - [[Smart Cut]]
 - [[ttcut-demux]]
+- [[Info File Format]]
 - [[Troubleshooting]]
 - [[Changelog]]

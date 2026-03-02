@@ -27,7 +27,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
 - [[Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Supported Formats]] — Video, Audio, Untertitel, Container
-- [[Smart Cut]] — Wie H.264/H.265 Smart Cut funktioniert
+- [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert
 - [[ttcut-demux]] — TS-Demuxer Dokumentation
 - [[Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
 - [[Troubleshooting]] — Wayland, bekannte Limitierungen

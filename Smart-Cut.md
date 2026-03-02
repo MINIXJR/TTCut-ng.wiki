@@ -1,8 +1,56 @@
-# Smart Cut (H.264/H.265)
+# Smart Cut
 
-Smart Cut ermöglicht framegenaues Schneiden von H.264/H.265 Elementary Streams ohne den gesamten Stream neu zu kodieren. Nur die wenigen Frames direkt an den Schnittpunkten werden re-encoded (~0,5%), der Rest wird direkt kopiert (~99,5%).
+TTCut-ng schneidet alle unterstützten Codecs nach dem gleichen Prinzip: Nur die wenigen Frames direkt an den Schnittpunkten werden re-encoded, der Rest wird byte-genau kopiert (kein Qualitätsverlust).
 
-## Wie es funktioniert
+## MPEG-2
+
+### Grundprinzip
+
+```
+Original-Stream:
+  [I B B P B B P B B P B B I B B P B B P] ...
+  └──────────── GOP ───────────────────────┘
+
+Cut-In auf I-Frame, Cut-Out auf P-Frame → reines Stream-Copy:
+  [I B B P B B P]
+  └─ Stream-Copy ┘
+
+Cut-In mitten im GOP → Re-Encode nötig:
+        ↑ Cut-In hier
+  [I B B P B B P]
+  └Re-E.┘└ Copy ┘
+```
+
+**Ohne Re-Encode** (rein Stream-Copy) gelten Einschränkungen:
+- **Cut-In**: Nur auf I-Frames
+- **Cut-Out**: Nur auf I- oder P-Frames
+
+Mit aktiviertem Encoder (Standard) kann an **jeder Frame-Position** geschnitten werden. TTTranscodeProvider re-encoded die Frames zwischen dem nächsten I-Frame und dem Cut-In/Cut-Out.
+
+### Encoder-Einstellungen
+
+| Parameter | Wert | Grund |
+|-----------|------|-------|
+| Codec | `mpeg2video` (libavcodec) | Direkte C-API, kein CLI |
+| Qualität | qscale 2-31 (Standard: 2) | Konstante Quantisierung |
+| `max_b_frames` | 0 | Keine B-Frames für saubere Übergänge |
+| GOP-Größe | 15 (PAL), 18 (NTSC) | Angepasst an Framerate |
+| Interlace | Auto-Erkennung | TFF/BFF aus Quell-Stream |
+| Bitrate-Cap | Original-Bitrate | `rc_max_rate` aus Quell-Stream |
+
+### Qualitätseinstellungen
+
+| Einstellung | Bereich | Standard | Empfehlung |
+|------------|---------|----------|------------|
+| qscale | 2-31 | 2 | 2 (beste Qualität) |
+
+Konfigurierbar unter Einstellungen → Encoder.
+
+---
+
+## H.264/H.265
+
+H.264/H.265 Smart Cut (TTESSmartCut) re-encoded ~0,5% der Frames an Schnittpunkten, der Rest wird direkt kopiert (~99,5%). Schnitt an beliebiger Frame-Position möglich.
 
 ### Grundprinzip
 
