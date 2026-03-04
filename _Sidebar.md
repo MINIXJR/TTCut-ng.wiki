@@ -7,6 +7,7 @@
 - [[Supported Formats]]
 - [[Smart Cut]]
 - [[ttcut-demux]]
+- [[VDR Demux Workflow]]
 - [[Info File Format]]
 - [[Troubleshooting]]
 - [[Changelog]]

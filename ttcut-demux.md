@@ -12,7 +12,28 @@ ttcut-demux -e Aufnahme.ts
 
 | Option | Beschreibung |
 |--------|-------------|
-| `-e` | Elementary Streams extrahieren (Standard-Modus) |
+| `-e` | Elementary Streams extrahieren (für TTCut-Workflow) |
+| `-A` | AC3-Header-Reparatur deaktivieren (Standard: aktiv) |
+| `-n NAME` | Ausgabe-Basisnamen setzen (Standard: Eingabedateiname) |
+
+### Beispiele
+
+```bash
+# MKV-Ausgabe (Standard)
+ttcut-demux input.ts
+
+# Elementary Streams extrahieren
+ttcut-demux -e input.ts output_dir/
+
+# VDR-Aufnahme (Multi-File wird automatisch erkannt)
+ttcut-demux -e /video/rec/00001.ts .
+
+# VDR-Aufnahme mit benutzerdefiniertem Ausgabenamen
+ttcut-demux -e -n Tatort /video/rec/00001.ts output_dir/
+
+# ES ohne AC3-Header-Reparatur
+ttcut-demux -eA input.ts output_dir/
+```
 
 ### Ausgabedateien
 
@@ -22,6 +43,48 @@ Aufnahme_deu.ac3      # Audio (deutsch)
 Aufnahme_eng.ac3      # Audio (englisch, falls vorhanden)
 Aufnahme.info         # Metadaten
 ```
+
+Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`.
+
+## VDR Multi-File-Aufnahmen
+
+VDR teilt Aufnahmen in 2-GB-Segmente auf:
+
+```
+/video/Tatort/2025-01-15.20.15.rec/
+├── 00001.ts    (2.0 GB)
+├── 00002.ts    (2.0 GB)
+├── 00003.ts    (1.3 GB)
+├── info
+└── marks
+```
+
+### Automatische Erkennung
+
+Wenn die Eingabedatei dem VDR-Namensschema entspricht, erkennt ttcut-demux automatisch alle Geschwister-Segmente:
+
+- **VDR >= 1.7.x**: `00001.ts`, `00002.ts`, ... (5-stellig)
+- **VDR < 1.7.x**: `001.vdr`, `002.vdr`, ... (3-stellig)
+
+```bash
+# Einfach das erste Segment übergeben — der Rest wird automatisch gefunden
+ttcut-demux -e -n Tatort /video/Tatort/2025-01-15.20.15.rec/00001.ts output/
+```
+
+Ausgabe:
+```
+[INFO] VDR multi-file recording detected: 3 segments (5.3 GB total)
+[INFO]   00001.ts (2.0G)
+[INFO]   00002.ts (2.0G)
+[INFO]   00003.ts (1.3G)
+[INFO] Total duration across 3 segments: 5372.840000s
+```
+
+### Technischer Hintergrund
+
+ttcut-demux nutzt das ffmpeg **concat-Protokoll** (`concat:00001.ts|00002.ts|00003.ts`), um alle Segmente als einen durchgehenden Stream zu behandeln. Es wird keine temporäre Datei erstellt.
+
+Die Dauer wird durch Summierung der Einzelsegment-Dauern berechnet (ffprobe liefert beim concat-Protokoll nur die Dauer des ersten Segments).
 
 ## .info Datei
 
@@ -39,6 +102,7 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 ## Features
 
 - **Multi-Core**: Paralleles Audio/Video-Demuxing
+- **VDR Multi-File**: Automatische Erkennung und Verkettung von VDR-Split-Aufnahmen
 - **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
 - **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
 - **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert Drift von 372ms auf 8ms
@@ -70,8 +134,10 @@ sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
 | A/V-Sync-Korrektur | Ja | Teilweise |
 | Audio-Padding | Ja | Ja |
 | VDR-Marks | Ja | Nein |
+| VDR Multi-File | Ja | Nein |
 | Multi-Core | Ja | Nein |
 
 ## Siehe auch
 
+- [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
 - [h264bitstream](https://github.com/aizvorski/h264bitstream) — H.264/H.265 Bitstream-Analyse-Tools (optional, für tiefergehende Stream-Analyse)

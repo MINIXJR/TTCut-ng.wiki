@@ -28,7 +28,8 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Supported Formats]] — Video, Audio, Untertitel, Container
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert
-- [[ttcut-demux]] — TS-Demuxer Dokumentation
+- [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
+- [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
 - [[Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
 - [[Troubleshooting]] — Wayland, bekannte Limitierungen
 - [[Changelog]] — Versionshistorie
