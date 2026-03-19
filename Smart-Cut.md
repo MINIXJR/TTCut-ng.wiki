@@ -141,3 +141,7 @@ Gemessen auf folgendem System:
 - **Re-Encode**: Nutzt alle CPU-Kerne (libx264/libx265 Auto-Threading)
 - Bei einem 93-Minuten-Film (6 GB, 140k Frames): ~130 Sekunden Gesamtzeit
 - Davon Re-Encode: 58 Frames (~0,04%), Stream-Copy: 140.345 Frames (~99,96%)
+
+## Szenenwechsel-Erkennung (v0.62.0)
+
+Der Decoder analysiert Frame-Histogramme um Szenenwechsel automatisch zu erkennen. Dies funktioniert für alle unterstützten Codecs (MPEG-2, H.264, H.265) und wird in der Landezonen-Analyse verwendet.

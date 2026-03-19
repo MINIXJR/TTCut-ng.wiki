@@ -111,3 +111,22 @@ Datei → Projekt speichern → `.prj`-Datei. Enthält:
 - Marker
 
 Kann später mit Datei → Projekt öffnen wieder geladen werden.
+
+## 6. Automatische Schnittpunkte (Landezonen)
+
+Die **Landezonen**-Funktion analysiert den Stream automatisch und erkennt:
+- Schwarzbilder (black frames)
+- Stille (silence)
+- Audioformatwechsel (AC3 Stereo/5.1)
+- Szenenwechsel (scene changes)
+- Seitenverhältnisänderungen (MPEG-2 4:3/16:9)
+
+Die erkannten Punkte werden im Landezonen-Widget angezeigt. Aus den erkannten Punkten werden automatisch Schnittvorschläge abgeleitet. Per Doppelklick auf einen Eintrag springt man direkt zum entsprechenden Frame.
+
+## 7. Schnelle Navigation (Zeitsprung)
+
+Der **Zeitsprung**-Browser zeigt Thumbnails aller Keyframes:
+- Seitenweise Navigation durch das gesamte Video
+- Dynamische Seitenverhältnisanpassung der Thumbnails
+- Intervallfilter (z.B. jeden 5./10./30. Keyframe anzeigen)
+- Doppelklick auf ein Thumbnail springt zum entsprechenden Frame

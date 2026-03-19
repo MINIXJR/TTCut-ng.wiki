@@ -46,6 +46,15 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 | Mausrad | Frames navigieren |
 | `Ctrl+Mausrad` | Schneller navigieren |
 
+## Schwarzbild- und Szenenwechsel-Navigation
+
+Diese Buttons befinden sich im Navigationswidget und durchsuchen den Stream ab der aktuellen Position. Sie haben keine Tastaturkürzel und sind nur per Mausklick erreichbar.
+
+| Button | Funktion |
+|--------|----------|
+| ◀ ◧ | Vorheriges Schwarzbild suchen |
+| ◧ ▶ | Nächstes Schwarzbild suchen |
+
 ## Sprungweiten anpassen
 
 Die Sprungweiten (Standard: Ctrl=200, Shift=200, Alt=100, PageUp/Down=80) können in den Einstellungen unter "Common" geändert werden.

@@ -65,3 +65,8 @@ Falls weiterhin Stutter auftritt:
 
 - Die `.idd` Index-Cache-Datei kann veraltet sein — löschen und Video neu laden
 - Bei H.264/H.265: Frame-Threading des Decoders ist deaktiviert (single-threaded) um PTS-Korrektheit zu garantieren
+
+## Behobene Probleme (v0.62.0)
+
+- **B/F Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben
+- **ttcut-demux Audio-Padding**: Zerstörte AC3 acmod-Informationen (Stereo/5.1) — behoben, nutzt jetzt concat stream-copy

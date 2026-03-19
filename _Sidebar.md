@@ -3,6 +3,8 @@
 - [[Home]]
 - [[Installation]]
 - [[Quickstart]]
+- [[Landezonen]]
+- [[Zeitsprung]]
 - [[Keyboard Shortcuts]]
 - [[Supported Formats]]
 - [[Smart Cut]]
