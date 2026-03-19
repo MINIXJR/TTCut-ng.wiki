@@ -142,3 +142,6 @@ sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
 
 - [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
 - [h264bitstream](https://github.com/aizvorski/h264bitstream) — H.264/H.265 Bitstream-Analyse-Tools (optional, für tiefergehende Stream-Analyse)
+
+---
+◀ [[Smart Cut]] | [[Home]] | [[VDR Demux Workflow]] ▶

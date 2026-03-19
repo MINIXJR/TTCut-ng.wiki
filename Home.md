@@ -41,3 +41,6 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 GPLv3+ — siehe [COPYING](https://github.com/MINIXJR/TTCut-ng/blob/master/COPYING)
 
 Tux the penguin in den Screenshots: © Larry Ewing, Simon Budig — erstellt mit [GIMP](https://www.gimp.org/). Siehe [README](http://www.home.unix-ag.org/simon/penguin/README).
+
+---
+[[Home]] | [[Installation]] ▶

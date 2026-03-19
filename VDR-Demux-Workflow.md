@@ -103,3 +103,6 @@ TTCUT_DEMUX="ttcut-demux"               # ttcut-demux Binary
 
 - [[ttcut-demux]] — Demux-Tool Dokumentation
 - [[Quickstart]] — TTCut-ng Schnellstart
+
+---
+◀ [[ttcut-demux]] | [[Home]] | [[Info File Format]] ▶

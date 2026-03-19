@@ -31,8 +31,24 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 - **Stille — Mindestdauer (s):** Minimale Dauer einer Stille-Passage (Standard: 0.5 s)
 - **Schwarzbild:** Erkennung von vollständig schwarzen Frames
 - **Audioformatwechsel:** Erkennung von AC3 acmod-Änderungen (z.B. Stereo → 5.1 bei Werbeübergängen)
-- **Szenenwechsel:** Histogramm-Vergleich aufeinanderfolgender Frames
+- **Szenenwechsel:** Histogramm-Vergleich aufeinanderfolgender Frames (siehe [Szenenwechsel-Erkennung](#szenenwechsel-erkennung))
 - **Seitenverhältnis:** Erkennung von Aspect Ratio Änderungen in MPEG-2 Sequence Headers
+
+## Szenenwechsel-Erkennung
+
+Die Szenenwechsel-Erkennung basiert auf dem Vergleich von Frame-Histogrammen:
+
+1. Für jeden dekodierten Frame wird ein Helligkeits-Histogramm berechnet
+2. Das Histogramm wird mit dem des vorherigen Frames verglichen
+3. Überschreitet die Differenz einen Schwellwert, wird ein Szenenwechsel erkannt
+
+Dies funktioniert für **alle unterstützten Codecs** (MPEG-2, H.264, H.265) und erkennt:
+- Harte Schnitte (Bild wechselt abrupt)
+- Überblendungen mit starkem Helligkeitswechsel (z.B. Schwarzblende)
+
+**Typischer Einsatz:** Werbeblöcke beginnen und enden häufig mit einem harten Szenenwechsel. In Kombination mit Schwarzbild- und Audio-Erkennung ergeben sich zuverlässige Schnittvorschläge.
+
+Die erkannten Szenenwechsel erscheinen in der Landezonen-Liste und können über die Navigationsbuttons im Navigationswidget direkt angesprungen werden.
 
 ## Schnittvorschläge
 
@@ -59,3 +75,6 @@ Im Navigationswidget stehen zusätzliche Buttons zur Verfügung:
 | ◧ ▶ | Nächstes Schwarzbild suchen |
 
 Diese durchsuchen den Stream ab der aktuellen Position.
+
+---
+◀ [[Quickstart]] | [[Home]] | [[Zeitsprung]] ▶

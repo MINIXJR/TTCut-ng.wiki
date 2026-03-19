@@ -130,3 +130,6 @@ Der **Zeitsprung**-Browser zeigt Thumbnails aller Keyframes:
 - Dynamische Seitenverhältnisanpassung der Thumbnails
 - Intervallfilter (z.B. jeden 5./10./30. Keyframe anzeigen)
 - Doppelklick auf ein Thumbnail springt zum entsprechenden Frame
+
+---
+◀ [[Installation]] | [[Home]] | [[Landezonen]] ▶

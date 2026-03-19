@@ -145,3 +145,6 @@ Gemessen auf folgendem System:
 ## Szenenwechsel-Erkennung (v0.62.0)
 
 Der Decoder analysiert Frame-Histogramme um Szenenwechsel automatisch zu erkennen. Dies funktioniert für alle unterstützten Codecs (MPEG-2, H.264, H.265) und wird in der Landezonen-Analyse verwendet.
+
+---
+◀ [[Supported Formats]] | [[Home]] | [[ttcut-demux]] ▶

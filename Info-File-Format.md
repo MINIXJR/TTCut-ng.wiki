@@ -161,3 +161,6 @@ audio_0_lang=deu
 ```
 
 Die `[timing]`-, `[subtitles]`- und `[markers]`-Sektionen können weggelassen werden.
+
+---
+◀ [[VDR Demux Workflow]] | [[Home]] | [[Troubleshooting]] ▶

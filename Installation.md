@@ -25,8 +25,6 @@ sudo apt install ffmpeg mpv mjpegtools
 | `mpv` | Video-Vorschau mit Audio | Empfohlen |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 
-> **Hinweis:** `mkvtoolnix` (mkvmerge) wird seit v0.60.0 **nicht** mehr benötigt. MKV-Muxing erfolgt direkt über die libav matroska muxer API.
-
 ## Build aus Quellcode
 
 ```bash
@@ -67,3 +65,6 @@ QT_QPA_PLATFORM=xcb ttcut-ng
 ```
 
 Alternativ als Desktop-Eintrag mit `Exec=env QT_QPA_PLATFORM=xcb ttcut-ng`.
+
+---
+◀ [[Home]] | [[Home]] | [[Quickstart]] ▶

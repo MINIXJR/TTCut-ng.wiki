@@ -46,3 +46,6 @@ Bei vielen Keyframes werden die Thumbnails auf mehrere Seiten verteilt:
 ## Fenstergeometrie
 
 Die Fenstergröße und -position wird gespeichert und beim nächsten Öffnen wiederhergestellt.
+
+---
+◀ [[Landezonen]] | [[Home]] | [[Keyboard Shortcuts]] ▶
