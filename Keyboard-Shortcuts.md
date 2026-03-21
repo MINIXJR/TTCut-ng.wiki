@@ -1,19 +1,19 @@
-# Keyboard Shortcuts
+# Tastaturkürzel
 
-Drücke `?` im Programm um die Shortcuts-Hilfe anzuzeigen.
+Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastaturkürzel** erreichbar.
 
 ## Navigation
 
 | Taste | Funktion |
 |-------|----------|
-| `Left` / `Right` | Vorheriger / Nächster Frame |
+| `Links` / `Rechts` | Vorheriger / Nächster Frame |
 | `j` / `k` | Nächster / Vorheriger Frame (Vim-Style) |
-| `Ctrl+Left` / `Ctrl+Right` | 200 Frames springen |
-| `Shift+Left` / `Shift+Right` | 200 Frames springen |
-| `Alt+Left` / `Alt+Right` | 100 Frames springen |
-| `Page Up` / `Page Down` | 80 Frames springen |
-| `Home` / `g` | Zum ersten Frame |
-| `End` / `G` | Zum letzten Frame |
+| `Strg+Links` / `Strg+Rechts` | 200 Frames springen |
+| `Umschalt+Links` / `Umschalt+Rechts` | 200 Frames springen |
+| `Alt+Links` / `Alt+Rechts` | 100 Frames springen |
+| `Bild↑` / `Bild↓` | 80 Frames springen |
+| `Pos1` / `g` | Zum ersten Frame |
+| `Ende` / `G` | Zum letzten Frame |
 
 ## Frame-Typen
 
@@ -24,13 +24,13 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 | Taste | Funktion | Button |
 |-------|----------|--------|
 | `I` | Nächster I-Frame | I▶ |
-| `Ctrl+I` | Vorheriger I-Frame | ◀I |
+| `Strg+I` | Vorheriger I-Frame | ◀I |
 | `P` | Nächster P-Frame | P▶ |
-| `Ctrl+P` | Vorheriger P-Frame | ◀P |
+| `Strg+P` | Vorheriger P-Frame | ◀P |
 | `B` | Nächster B-Frame | B▶ |
-| `Ctrl+B` | Vorheriger B-Frame | ◀B |
+| `Strg+B` | Vorheriger B-Frame | ◀B |
 | `F` | Nächster Frame | F▶ |
-| `Ctrl+F` | Vorheriger Frame | ◀F |
+| `Strg+F` | Vorheriger Frame | ◀F |
 
 ## Schneiden
 
@@ -44,7 +44,7 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 | Aktion | Funktion |
 |--------|----------|
 | Mausrad | Frames navigieren |
-| `Ctrl+Mausrad` | Schneller navigieren |
+| `Strg+Mausrad` | Schneller navigieren |
 
 ## Schwarzbild- und Szenenwechsel-Navigation
 
@@ -57,7 +57,7 @@ Diese Buttons befinden sich im Navigationswidget und durchsuchen den Stream ab d
 
 ## Sprungweiten anpassen
 
-Die Sprungweiten (Standard: Ctrl=200, Shift=200, Alt=100, PageUp/Down=80) können in den Einstellungen unter "Common" geändert werden.
+Die Sprungweiten (Standard: Strg=200, Umschalt=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Allgemein" geändert werden.
 
 ---
-◀ [[Zeitsprung]] | [[Home]] | [[Supported Formats]] ▶
+◀ [[Zeitsprung]] | [[Home]] | [[Settings]] ▶

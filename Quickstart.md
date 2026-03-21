@@ -37,10 +37,6 @@ QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
 2. **Audio hinzufügen**: Datei → Audio hinzufügen → `.ac3` / `.mp2` auswählen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
-Die Tabs **Videodatei**, **Audiodateien** und **Untertitel** zeigen die geladenen Dateien:
-
-![Tabs: Videodatei, Audiodateien, Untertitel](images/ttcutng-tabs.png)
-
 ![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)
 
 ## 3. Navigieren und Schneiden
@@ -88,11 +84,7 @@ Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge
 
 ## 4. Schneiden und MKV erzeugen
 
-Die Aktions-Buttons rechts neben der Schnittliste:
-
-![Aktions-Buttons: Vorschau, Audio/Video schneiden, Auswahl schneiden](images/ttcutng-action-buttons.png)
-
-**Audio/Video schneiden** → startet den Schneidvorgang:
+**Audio/Video schneiden** (rechts neben der Schnittliste) → startet den [[Schnittdialog]]:
 
 - **H.264/H.265**: Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode an Grenzen)
 - **MPEG-2**: Re-Encode an Schnittpunkten, Stream-Copy dazwischen
