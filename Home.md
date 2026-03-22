@@ -27,7 +27,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 
 - [[Installation]] — Abhängigkeiten, Build, Debian-Paket
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
-- [[Keyboard Shortcuts|Tastaturkürzel]] — Alle Tastaturkürzel
+- [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Settings]] — Einstellungsdialog (Allgemein, Dateien, Encodierung, Muxing)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
 - [[Preview]] — Vorschau und Audio-Burst-Warnung

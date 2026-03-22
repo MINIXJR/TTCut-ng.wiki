@@ -5,7 +5,7 @@
 - [[Quickstart]]
 - [[Landezonen]]
 - [[Zeitsprung]]
-- [[Keyboard Shortcuts|Tastaturkürzel]]
+- [[Tastaturkürzel|Keyboard Shortcuts]]
 - [[Settings]]
 - [[Schnittdialog]]
 - [[Preview]]
