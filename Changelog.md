@@ -7,4 +7,4 @@ Das vollständige Changelog wird im Repository gepflegt:
 Dort sind alle Versionen dokumentiert — von der aktuellen Release bis zu den ursprünglichen TTCut-Releases von B. Altendorf (2005-2008).
 
 ---
-◀ [[Troubleshooting]] | [[Home]]
+◀ [[Fehlerbehebung|Troubleshooting]] | [[Home]]

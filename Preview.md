@@ -21,7 +21,7 @@ Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragm
 
 ## AC3-Normalisierung
 
-In der Vorschau wird die AC3-Kanalformat-Normalisierung angewendet, sofern in den [[Settings]] aktiviert. So sieht und hört man genau das, was der finale Schnitt produzieren wird.
+In der Vorschau wird die AC3-Kanalformat-Normalisierung angewendet, sofern in den [[Einstellungen|Settings]] aktiviert. So sieht und hört man genau das, was der finale Schnitt produzieren wird.
 
 ---
 ◀ [[Schnittdialog]] | [[Home]] | [[Smart Cut]] ▶

@@ -88,7 +88,7 @@ Die Dauer wird durch Summierung der Einzelsegment-Dauern berechnet (ffprobe lief
 
 ## .info Datei
 
-Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benötigt. Detaillierte Formatbeschreibung: [[Info File Format]]
+Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benötigt. Detaillierte Formatbeschreibung: [["info" Dateiformat|Info File Format]]
 
 | Feld | Beschreibung |
 |------|-------------|

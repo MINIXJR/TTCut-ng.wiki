@@ -28,15 +28,15 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[Installation]] — Abhängigkeiten, Build, Debian-Paket
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
-- [[Settings]] — Einstellungsdialog (Allgemein, Dateien, Encodierung, Muxing)
+- [[Einstellungen|Settings]] — Einstellungsdialog (Allgemein, Dateien, Encodierung, Muxing)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
-- [[Preview]] — Vorschau und Audio-Burst-Warnung
-- [[Supported Formats]] — Video, Audio, Untertitel, Container
+- [[Vorschau|Preview]] — Vorschau und Audio-Burst-Warnung
+- [[Unterstützte Formate|Supported Formats]] — Video, Audio, Untertitel, Container
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert
 - [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
 - [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
-- [[Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
-- [[Troubleshooting]] — Wayland, bekannte Limitierungen
+- [["info" Dateiformat|Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
+- [[Fehlerbehebung|Troubleshooting]] — Wayland, bekannte Limitierungen
 - [[Changelog]] — Versionshistorie
 
 ## Lizenz

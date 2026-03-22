@@ -44,4 +44,4 @@ Nach dem Klick auf **Starten**:
 Ein Fortschrittsbalken zeigt den Status an.
 
 ---
-◀ [[Settings]] | [[Home]] | [[Supported Formats]] ▶
+◀ [[Einstellungen|Settings]] | [[Home]] | [[Unterstützte Formate|Supported Formats]] ▶

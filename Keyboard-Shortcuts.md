@@ -60,4 +60,4 @@ Diese Buttons befinden sich im Navigationswidget und durchsuchen den Stream ab d
 Die Sprungweiten (Standard: Strg=200, Umschalt=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Allgemein" geändert werden.
 
 ---
-◀ [[Zeitsprung]] | [[Home]] | [[Settings]] ▶
+◀ [[Zeitsprung]] | [[Home]] | [[Einstellungen|Settings]] ▶

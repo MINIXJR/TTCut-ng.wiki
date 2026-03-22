@@ -100,4 +100,4 @@ SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das 
 | `.prj` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng |
 
 ---
-◀ [[Preview]] | [[Home]] | [[Smart Cut]] ▶
+◀ [[Vorschau|Preview]] | [[Home]] | [[Smart Cut]] ▶
