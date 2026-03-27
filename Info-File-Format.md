@@ -162,5 +162,28 @@ audio_0_lang=deu
 
 Die `[timing]`-, `[subtitles]`- und `[markers]`-Sektionen können weggelassen werden.
 
+### `[warnings]` (optional)
+
+Wird von ttcut-demux erzeugt wenn Stream-Integritätsprobleme erkannt wurden.
+
+**Extra-Frames (PTS-Analyse):**
+
+| Feld | Beispiel | Beschreibung |
+|------|---------|-------------|
+| `es_extra_frames` | `5842,5843,10652` | Kommaseparierte Liste der Extra-Frame-Indices |
+
+Extra-Frames entstehen durch TS-Korruption und haben im PTS-Grid eine halbe Frame-Dauer. TTCut-ng nutzt diese Information um Audio-Schnittzeiten zu korrigieren und bietet den Import als gruppierte Landezonen an.
+
+**Dekodierungsfehler (Legacy):**
+
+| Feld | Beispiel | Beschreibung |
+|------|---------|-------------|
+| `decode_errors` | `333` | Anzahl erkannter Dekodierungsfehler |
+| `decode_error_regions` | `8` | Anzahl betroffener Regionen |
+| `recommend_projectx` | `true` | ProjectX wird empfohlen |
+| `error_region_N` | `9901\|06:36.04\|102` | Frame\|Zeitstempel\|Fehleranzahl pro Region |
+
+TTCut-ng zeigt einen Warndialog beim Laden von Streams mit Dekodierungsfehlern.
+
 ---
-◀ [[VDR Demux Workflow]] | [[Home]] | [[Fehlerbehebung|Troubleshooting]] ▶
+◀ [[VDR Demux Workflow]] | [[Home]] | [[ttcut-quality-check]] ▶

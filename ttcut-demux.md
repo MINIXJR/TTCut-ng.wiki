@@ -99,6 +99,17 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 | Duration Mismatch | Unterschied zwischen Video- und Audio-Dauer |
 | VDR Marks | Markierungen aus `.marks`-Datei (falls vorhanden) |
 
+## Interne Tools
+
+ttcut-demux nutzt intern zwei weitere Tools die automatisch mitinstalliert werden:
+
+| Tool | Aufgabe |
+|------|---------|
+| **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames via PTS-Grid-Analyse. Extra-Frames entstehen durch TS-Korruption und inflationieren die Frame-Anzahl. Die erkannten Frame-Indices werden in der `.info`-Datei gespeichert (`es_extra_frames`), damit TTCut-ng die Audio-Schnittzeiten korrekt berechnen kann. |
+| **ttcut-ac3fix** | Repariert defekte AC3-Header in DVB-Streams. Einige Sender senden inkonsistente `acmod`-Felder. Das Tool erkennt und korrigiert dies automatisch (kann mit `-A` deaktiviert werden). |
+
+Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.
+
 ## Features
 
 - **Multi-Core**: Paralleles Audio/Video-Demuxing

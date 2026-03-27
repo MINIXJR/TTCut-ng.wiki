@@ -36,6 +36,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
 - [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
 - [["info" Dateiformat|Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
+- [[ttcut-quality-check]] — Automatisierte Qualitätsprüfung für geschnittene Videos
 - [[Fehlerbehebung|Troubleshooting]] — Wayland, bekannte Limitierungen
 - [[Changelog]] — Versionshistorie
 

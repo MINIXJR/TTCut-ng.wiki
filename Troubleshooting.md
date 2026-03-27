@@ -72,4 +72,4 @@ Falls weiterhin Stutter auftritt:
 - **ttcut-demux Audio-Padding**: Zerstörte AC3 acmod-Informationen (Stereo/5.1) — behoben, nutzt jetzt concat stream-copy
 
 ---
-◀ [["info" Dateiformat|Info File Format]] | [[Home]] | [[Changelog]] ▶
+◀ [[ttcut-quality-check]] | [[Home]] | [[Changelog]] ▶
