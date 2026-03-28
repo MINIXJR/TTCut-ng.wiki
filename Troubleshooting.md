@@ -66,6 +66,21 @@ Falls weiterhin Stutter auftritt:
 - Die `.idd` Index-Cache-Datei kann veraltet sein — löschen und Video neu laden
 - Bei H.264/H.265: Frame-Threading des Decoders ist deaktiviert (single-threaded) um PTS-Korrektheit zu garantieren
 
+### A/V Desync bei defekten MPEG-2 Aufnahmen
+
+Defekte DVB-Aufnahmen können Extra-Frames enthalten (Frames mit anomaler PTS). Diese verursachen A/V-Desync, weil die Video-Frame-Anzahl nicht der realen Zeitdauer entspricht.
+
+**Lösung:** `ttcut-demux` mit der Option `-e` verwenden — erkennt Extra-Frames automatisch per PTS-Analyse und speichert sie in der `.info`-Datei. TTCut-ng liest die Extra-Frame-Liste und korrigiert die Audio-Schnittzeiten automatisch.
+
+Falls der A/V-Sync trotzdem nicht stimmt:
+1. Prüfen ob die `.info`-Datei `es_extra_frames=...` enthält
+2. `ttcut-quality-check` mit `--info` ausführen — A/V Sync sollte ≤ 50ms sein
+3. Der Defect Regions Test zeigt welche Extra-Frames im Schnitt enthalten sind
+
+### Quality-Check: Visual WARN bei defekten Streams
+
+Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN (übersprungen). Ursache: die Extra-Frames verursachen eine Frame-Zählung-Divergenz zwischen mkvmerge (Referenz-MKV) und TTCut-ng. Der visuelle Vergleich ist in diesem Fall nicht zuverlässig möglich. Alle anderen Tests (A/V Sync, PTS, Duration, Waveform) funktionieren korrekt.
+
 ## Behobene Probleme (v0.62.0)
 
 - **B/F Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben
