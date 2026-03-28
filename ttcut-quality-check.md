@@ -26,11 +26,13 @@ ttcut-quality-check \
 | `--cut` | Ja | Geschnittene MKV-Datei (Ausgabe von TTCut-ng) |
 | `--cuts` | Ja | Schnittbereiche als Frame-Ranges (0-basiert, inklusiv) |
 | `--fps` | * | Framerate (z.B. `50`, `25`). Nicht nötig bei `--info`. |
-| `--info` | * | .info-Datei (liest Framerate automatisch) |
+| `--info` | * | .info-Datei (liest Framerate und Extra-Frames automatisch) |
 | `--tests` | Nein | Nur bestimmte Tests ausführen (kommasepariert) |
 | `--json` | Nein | JSON-Report speichern |
 | `--tmpdir` | Nein | Temporäres Verzeichnis (Standard: System-Temp) |
 | `--keep-tmpdir` | Nein | Temporäre Dateien nicht löschen |
+| `--defect-gap` | Nein | Defect-Region-Gruppierung: max. Abstand in Sekunden (Standard: aus TTCut-ng Settings oder 5) |
+| `--defect-offset` | Nein | Defect-Region-Vorlauf in Sekunden (Standard: aus TTCut-ng Settings oder 2) |
 
 \* Entweder `--fps` oder `--info` muss angegeben werden.
 
@@ -53,7 +55,7 @@ Die Frame-Nummern entsprechen den Werten aus der TTCut-ng Schnittliste (0-basier
 | 4 | Visual Comparison | SSIM zwischen Original und Schnitt | Stream-Copy ≥ 0,99; Re-Encode ≥ 0,50 |
 | 5 | A/V Sync | Audio-Video-Synchronisation | Offset ≤ 50ms (Warnung bis 150ms) |
 | 6 | Audio Waveform | Klicks/Pops an Schnittgrenzen | Keine Impulse > 30dB über Nachbarn |
-| 7 | Decoder Warnings | ffmpeg-Decoder-Warnungen | Keine Warnungen |
+| 7 | Defect Regions | Defekte Frames im Schnitt | Informativ (immer PASS) |
 
 ## Exit-Codes
 
@@ -69,6 +71,26 @@ Die Frame-Nummern entsprechen den Werten aus der TTCut-ng Schnittliste (0-basier
 - **Optional:** numpy (für A/V-Sync und Audio-Waveform), syncstart (`pip install syncstart`, genauere A/V-Sync-Messung)
 
 Ohne numpy werden Tests 5 und 6 mit WARN übersprungen.
+
+## Extra-Frame-Korrektur
+
+Bei defekten MPEG-2 DVB-Aufnahmen kann `ttcut-demux` Extra-Frames erkennen und in der `.info`-Datei als `es_extra_frames=...` speichern. Wenn `--info` angegeben wird, berücksichtigt das Quality-Check-Tool diese Extra-Frames automatisch:
+
+- **A/V Sync, Audio Waveform:** Zeitberechnungen werden korrigiert (`(frame - extras_vor_frame) / fps`)
+- **Stream Metadata:** Frame-Count-Erwartung wird angepasst (MPEG-2 Cutter entfernt Extra-Frames)
+- **Visual Comparison:** Wird mit WARN übersprungen, da defekte Streams eine Frame-Zählung-Divergenz zwischen mkvmerge und TTCut-ng verursachen
+- **Defect Regions:** Zeigt welche defekten Frames im finalen Schnitt enthalten sind, gruppiert in Regionen
+
+### Defect Region Settings
+
+Die Gruppierung liest die Einstellungen aus `~/.config/TTCut-ng/TTCut-ng.conf`:
+
+| Setting | Beschreibung | Standard |
+|---------|-------------|----------|
+| `ExtraFrameClusterGap` | Max. Abstand für Gruppierung (Sekunden) | 5 |
+| `ExtraFrameClusterOffset` | Vorlauf vor Regionsstart (Sekunden) | 2 |
+
+CLI-Parameter `--defect-gap` und `--defect-offset` überschreiben die Settings.
 
 ## Speicherplatz
 
