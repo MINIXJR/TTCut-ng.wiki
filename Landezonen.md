@@ -15,7 +15,7 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Audioformatwechsel | AC3 Stereo ↔ 5.1 Wechsel (acmod) | Audio |
 | Szenenwechsel | Histogramm-basierte Erkennung | Video |
 | Seitenverhältnis | 4:3 ↔ 16:9 Wechsel (nur MPEG-2) | Video |
-| Defekte Frames | Extra-Frames aus PTS-Analyse (nur MPEG-2) | Video |
+| Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
 
 ## Verwendung
 
