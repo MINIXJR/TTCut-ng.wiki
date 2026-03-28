@@ -12,7 +12,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **H.264/H.265** — Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode)
 - **SRT-Untertitel** — automatisches Laden, Vorschau-Overlay, Schnitt zusammen mit dem Video
 - **MKV-Ausgabe** mit Kapitelmarken (via libav matroska muxer)
-- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel und Seitenverhältnisänderungen (4:3/16:9) mit Schnittvorschlägen
+- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9) und defekten Frames mit Schnittvorschlägen
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
 - **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl

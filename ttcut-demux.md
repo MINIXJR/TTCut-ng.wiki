@@ -98,6 +98,7 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 | A/V-Offset | Audio-Video Sync-Offset in Millisekunden |
 | Duration Mismatch | Unterschied zwischen Video- und Audio-Dauer |
 | VDR Marks | Markierungen aus `.marks`-Datei (falls vorhanden) |
+| Extra-Frames | Defekte Frame-Indices aus PTS-Analyse (falls erkannt) |
 
 ## Interne Tools
 
