@@ -12,7 +12,8 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **H.264/H.265** — Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode)
 - **SRT-Untertitel** — automatisches Laden, Vorschau-Overlay, Schnitt zusammen mit dem Video
 - **MKV-Ausgabe** mit Kapitelmarken (via libav matroska muxer)
-- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9) und defekten Frames mit Schnittvorschlägen
+- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9) und defekten Frames mit Schnittvorschlägen
+- **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
 - **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
@@ -30,6 +31,8 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Einstellungen|Settings]] — Einstellungsdialog (Allgemein, Dateien, Encodierung, Muxing)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
+- [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, etc.)
+- [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
 - [[Vorschau|Preview]] — Vorschau und Audio-Burst-Warnung
 - [[Unterstützte Formate|Supported Formats]] — Video, Audio, Untertitel, Container
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert

@@ -111,6 +111,7 @@ Die **Landezonen**-Funktion analysiert den Stream automatisch und erkennt:
 - Audioformatwechsel (AC3 Stereo/5.1)
 - Szenenwechsel (scene changes)
 - Seitenverhältnisänderungen (MPEG-2 4:3/16:9)
+- Pillarbox-Erkennung (4:3 in 16:9, alle Codecs)
 
 Die erkannten Punkte werden im Landezonen-Widget angezeigt. Aus den erkannten Punkten werden automatisch Schnittvorschläge abgeleitet. Per Doppelklick auf einen Eintrag springt man direkt zum entsprechenden Frame.
 
