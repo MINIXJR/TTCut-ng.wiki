@@ -15,6 +15,7 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Audioformatwechsel | AC3 Stereo ↔ 5.1 Wechsel (acmod) | Audio |
 | Szenenwechsel | Histogramm-basierte Erkennung | Video |
 | Seitenverhältnis | 4:3 ↔ 16:9 Wechsel (nur MPEG-2) | Video |
+| Pillarbox | 4:3 Inhalt in 16:9 Container (schwarze Balken links/rechts) | Video |
 | Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
 
 ## Verwendung
@@ -34,6 +35,8 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 - **Audioformatwechsel:** Erkennung von AC3 acmod-Änderungen (z.B. Stereo → 5.1 bei Werbeübergängen)
 - **Szenenwechsel:** Histogramm-Vergleich aufeinanderfolgender Frames (siehe [Szenenwechsel-Erkennung](#szenenwechsel-erkennung))
 - **Seitenverhältnis:** Erkennung von Aspect Ratio Änderungen in MPEG-2 Sequence Headers
+- **Pillarbox-Erkennung:** Erkennung von 4:3-Inhalt in 16:9-Containern anhand schwarzer Balken (Unteroption von Seitenverhältnis)
+- **Pillarbox — Schwellwert (Luminanz):** Luminanz-Wert unter dem ein Pixel als schwarz gilt (Standard: 20)
 
 ## Szenenwechsel-Erkennung
 

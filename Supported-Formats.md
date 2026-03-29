@@ -99,5 +99,21 @@ SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das 
 | `.idd` | Frame-Index-Cache | TTCut-ng |
 | `.ttcut` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng (`.prj` wird weiterhin unterstützt) |
 
+## Stream Point Erkennung (Landezonen)
+
+TTCut-ng erkennt automatisch Punkte im Stream, die sich für Schnitte eignen.
+
+| Typ | Beschreibung | Stream |
+|-----|-------------|--------|
+| Schwarzbild | Vollständig schwarze Frames | Video |
+| Stille | Abschnitte unter Lautstärke-Schwellwert | Audio |
+| Audioformatwechsel | AC3 Stereo ↔ 5.1 (acmod) | Audio |
+| Szenenwechsel | Histogramm-basierte Erkennung (alle Codecs) | Video |
+| Seitenverhältnis | 4:3 ↔ 16:9 Wechsel (nur MPEG-2) | Video |
+| Pillarbox | 4:3 Inhalt in 16:9 Container (schwarze Balken links/rechts, alle Codecs) | Video |
+| Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
+
+Weitere Details: [[Landezonen]]
+
 ---
 ◀ [[Vorschau|Preview]] | [[Home]] | [[Smart Cut]] ▶
