@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Quickstart]]
 - [[Landezonen]]
+- [[Logo-Erkennung]]
 - [[Zeitsprung]]
 - [[Tastaturkürzel|Keyboard Shortcuts]]
 - [[Einstellungen|Settings]]

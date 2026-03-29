@@ -14,24 +14,25 @@ Den Zeitsprung-Dialog öffnet man über den **Zeitsprung**-Button im Hauptfenste
 - Jeder Keyframe wird als Vorschaubild mit Zeitstempel und Frame-Nummer angezeigt
 - Thumbnails werden im Hintergrund dekodiert
 - Das Seitenverhältnis der Thumbnails passt sich dynamisch an das Video an
+- Der Keyframe der aktuellen Frame-Position wird mit einem **blauen Rahmen** hervorgehoben und in der **Mitte** des Dialogs angezeigt
 
 ### Intervallfilter
 Mit dem **Intervall**-Spinner unten links kann die Anzeige gefiltert werden:
-- **1 s** — jeden Keyframe anzeigen (detailliert)
-- **5 s** — jeden 5. Keyframe
-- **10 s** — jeden 10. Keyframe
-- **30 s** — jeden 30. Keyframe (Übersicht)
+- **0 s** — alle Keyframes anzeigen (detailliert)
+- **5 s** — Keyframes im 5-Sekunden-Abstand
+- **10 s** — Keyframes im 10-Sekunden-Abstand
+- **30 s** — Keyframes im 30-Sekunden-Abstand (Übersicht)
+
+Das Intervall wird **vom aktuellen Frame ausgehend** berechnet: Der nächstgelegene Keyframe zur aktuellen Position ist immer sichtbar, und die Abstände strahlen von dort in beide Richtungen aus.
 
 Größere Intervalle eignen sich für lange Aufnahmen, um schnell eine bestimmte Szene zu finden.
 
 ### Seitennavigation
-Bei vielen Keyframes werden die Thumbnails auf mehrere Seiten verteilt:
-- **Zurück** / **Vorwärts** Buttons zum Blättern
+- **Zurück** / **Vorwärts** Buttons zum Blättern (jeweils eine Bildschirmseite)
 - Aktuelle Seite wird als "Seite X / Y" angezeigt
 
 ### Frame-Navigation
 - **Doppelklick** auf ein Thumbnail springt im Hauptfenster direkt zum entsprechenden Frame
-- Der Dialog bleibt geöffnet, sodass man mehrere Positionen nacheinander anspringen kann
 
 ## Typischer Workflow
 
@@ -48,4 +49,4 @@ Bei vielen Keyframes werden die Thumbnails auf mehrere Seiten verteilt:
 Die Fenstergröße und -position wird gespeichert und beim nächsten Öffnen wiederhergestellt.
 
 ---
-◀ [[Landezonen]] | [[Home]] | [[Keyboard Shortcuts]] ▶
+◀ [[Logo-Erkennung]] | [[Home]] | [[Tastaturkürzel|Keyboard Shortcuts]] ▶

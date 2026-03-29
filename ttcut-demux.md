@@ -42,9 +42,12 @@ Aufnahme.264          # Video Elementary Stream (oder .265 für HEVC)
 Aufnahme_deu.ac3      # Audio (deutsch)
 Aufnahme_eng.ac3      # Audio (englisch, falls vorhanden)
 Aufnahme.info         # Metadaten
+Aufnahme.logo.pgm     # markad Senderlogo (falls vorhanden)
 ```
 
-Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`.
+Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`, `Tatort.logo.pgm`.
+
+Die Logo-Datei wird automatisch aus dem VDR-Aufnahmeverzeichnis kopiert, wenn markad dort eine `*-P0.pgm` erzeugt hat. TTCut-ng lädt sie beim Öffnen automatisch für die [[Logo-Erkennung]].
 
 ## VDR Multi-File-Aufnahmen
 
