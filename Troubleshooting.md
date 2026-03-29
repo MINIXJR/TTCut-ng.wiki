@@ -83,7 +83,7 @@ Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN
 
 ## Behobene Probleme (v0.62.0)
 
-- **B/F Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben
+- **B Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben. F-Buttons wurden als redundant entfernt (B navigiert zu allen Frame-Typen)
 - **ttcut-demux Audio-Padding**: Zerstörte AC3 acmod-Informationen (Stereo/5.1) — behoben, nutzt jetzt concat stream-copy
 
 ---

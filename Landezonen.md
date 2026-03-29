@@ -80,7 +80,7 @@ Die erkannten Landezonen werden paarweise zu Schnittpunkten kombiniert:
 
 ## Projektpersistenz
 
-Erkannte Landezonen werden in der Projektdatei (.prj) gespeichert und beim nächsten Öffnen des Projekts wiederhergestellt. Eine erneute Analyse ist nicht nötig.
+Erkannte Landezonen werden in der Projektdatei (`.ttcut` / `.prj`) gespeichert und beim nächsten Öffnen des Projekts wiederhergestellt. Eine erneute Analyse ist nicht nötig.
 
 ## Navigation
 
@@ -94,4 +94,4 @@ Im Navigationswidget stehen zusätzliche Buttons zur Verfügung:
 Diese durchsuchen den Stream ab der aktuellen Position.
 
 ---
-◀ [[Quickstart]] | [[Home]] | [[Zeitsprung]] ▶
+◀ [[Quickstart]] | [[Home]] | [[Logo-Erkennung]] ▶

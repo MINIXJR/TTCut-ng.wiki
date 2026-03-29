@@ -45,12 +45,11 @@ QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
 
 Das **Navigation**-Panel (rechts) enthält Buttons zum Springen nach Frame-Typ:
 
-![Navigations-Panel: I/P/B/F Buttons, Cut-In/Out setzen, Marker](images/ttcutng-nav-panel.png)
+![Navigations-Panel: I/P/B Buttons, Cut-In/Out setzen, Marker](images/ttcutng-nav-panel.png)
 
-- **I◀ / I▶**: Vorheriger / Nächster I-Frame
-- **P◀ / P▶**: Vorheriger / Nächster P-Frame
-- **B◀ / B▶**: Vorheriger / Nächster B-Frame
-- **F◀ / F▶**: Vorheriger / Nächster Frame (beliebig)
+- **I◀ / I▶**: Vorheriger / Nächster I-Frame (nur Keyframes)
+- **P◀ / P▶**: Vorheriger / Nächster P- oder I-Frame
+- **B◀ / B▶**: Vorheriger / Nächster Frame (B, P oder I)
 
 Alternativ per Tastatur: `j`/`k` (Frame), `I`/`Ctrl+I` (I-Frame), `Ctrl+Pfeiltaste` (200 Frames).
 
@@ -97,7 +96,7 @@ Das Ergebnis ist eine MKV-Datei mit:
 
 ## 5. Projekt speichern
 
-Datei → Projekt speichern → `.prj`-Datei. Enthält:
+Datei → Projekt speichern → `.ttcut`-Datei. Enthält:
 - Pfade zu Video/Audio/Untertitel
 - Alle Schnittpunkte
 - Marker

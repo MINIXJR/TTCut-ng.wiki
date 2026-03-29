@@ -19,18 +19,17 @@ Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastaturkürzel** erreichb
 
 Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 
-![Navigations-Panel mit I/P/B/F Buttons](images/ttcutng-nav-panel.png)
+![Navigations-Panel mit I/P/B Buttons](images/ttcutng-nav-panel.png)
 
 | Taste | Funktion | Button |
 |-------|----------|--------|
-| `I` | Nächster I-Frame | I▶ |
+| `I` | Nächster I-Frame (nur Keyframes) | I▶ |
 | `Strg+I` | Vorheriger I-Frame | ◀I |
-| `P` | Nächster P-Frame | P▶ |
-| `Strg+P` | Vorheriger P-Frame | ◀P |
-| `B` | Nächster B-Frame | B▶ |
-| `Strg+B` | Vorheriger B-Frame | ◀B |
-| `F` | Nächster Frame | F▶ |
-| `Strg+F` | Vorheriger Frame | ◀F |
+| `P` | Nächster P- oder I-Frame | P▶ |
+| `Strg+P` | Vorheriger P- oder I-Frame | ◀P |
+| `B` | Nächster Frame (B, P oder I) | B▶ |
+| `Strg+B` | Vorheriger Frame (B, P oder I) | ◀B |
+| `F` / `Strg+F` | Wie B / Strg+B | — |
 
 ## Schneiden
 

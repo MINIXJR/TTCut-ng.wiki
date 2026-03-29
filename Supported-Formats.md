@@ -97,7 +97,7 @@ SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das 
 |--------|-------|-------------|
 | `.info` | Framerate, Auflösung, Audio-Tracks, A/V-Offset, VDR-Marks | `ttcut-demux` |
 | `.idd` | Frame-Index-Cache | TTCut-ng |
-| `.prj` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng |
+| `.ttcut` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng (`.prj` wird weiterhin unterstützt) |
 
 ---
 ◀ [[Vorschau|Preview]] | [[Home]] | [[Smart Cut]] ▶
