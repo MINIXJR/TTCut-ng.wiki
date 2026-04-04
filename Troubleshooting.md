@@ -81,6 +81,16 @@ Falls der A/V-Sync trotzdem nicht stimmt:
 
 Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN (übersprungen). Ursache: die Extra-Frames verursachen eine Frame-Zählung-Divergenz zwischen mkvmerge (Referenz-MKV) und TTCut-ng. Der visuelle Vergleich ist in diesem Fall nicht zuverlässig möglich. Alle anderen Tests (A/V Sync, PTS, Duration, Waveform) funktionieren korrekt.
 
+### PAFF Smart Cut: Kurzfristiges Artefakt am Schnittpunkt (1080i50)
+
+Bei H.264 PAFF-Quellen (1080i50, z.B. kabel eins, ProSieben) können 2-3 Frames (~80-120ms) am Re-Encode→Stream-Copy Übergang leichte visuelle Artefakte zeigen. Danach ist der Stream bit-identisch mit dem Original.
+
+**Ursache:** x264 produziert MBAFF-Ausgabe (frame-basiertes Interlacing), die Quell-Streams sind aber PAFF (field-basiertes Interlacing). Am Übergang hat der Decoder MBAFF-Referenzen im DPB, die PAFF-B-Frames erwarten aber PAFF-Referenzen. Nach 3 Frames hat der DPB die MBAFF-Frames verdrängt und alles ist korrekt.
+
+**Betroffene Übergänge:** Nur Re-Encode→Stream-Copy Grenzen (nach Werbung). Das erste Segment (Filmanfang) und reine Stream-Copy Bereiche sind nicht betroffen.
+
+**Workaround:** Keiner möglich — x264 unterstützt kein PAFF. Ein PAFF-fähiger Encoder existiert nicht als Open-Source-Library.
+
 ## Behobene Probleme (v0.62.0)
 
 - **B Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben. F-Buttons wurden als redundant entfernt (B navigiert zu allen Frame-Typen)

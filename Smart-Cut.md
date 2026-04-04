@@ -121,6 +121,42 @@ Bei Streams mit B-Frame Reorder Delay kann der Display-Order CutIn über die Str
 
 Die Einstellungen können unter Einstellungen → Encoder konfiguriert werden. Für Preview wird automatisch das Preset "ultrafast" verwendet.
 
+## PAFF (1080i50 Separated Fields)
+
+DVB-Sender senden H.264 in 1080i50 häufig als PAFF (Picture-Adaptive Frame-Field): Jedes Bild besteht aus zwei separaten Feldern (Top/Bottom), die als eigene NAL-Units codiert sind. TTCut-ng unterstützt PAFF Smart Cut seit v0.64.0.
+
+### Wie es funktioniert
+
+```
+Original PAFF-Stream (1080i50):
+  [T₀ B₀] [T₁ B₁] [T₂ B₂] ...    (T=Top-Feld, B=Bottom-Feld, je 20ms)
+  └ Frame ┘└ Frame ┘└ Frame ┘       TTCut-ng zählt Feld-Paare als Frames (25fps)
+
+Re-Encode (x264, MBAFF):             Stream-Copy (Original PAFF):
+  [Frame₀] [Frame₁] ...              [T₀ B₀] [T₁ B₁] [T₂ B₂] ...
+  └──── MBAFF (frame-basiert) ──┘     └──── PAFF (feld-basiert) ──────┘
+```
+
+1. **NAL-Parser**: TTNaluParser mergt Feld-Paare zu Access Units (Frames)
+2. **Re-Encode**: x264 produziert MBAFF (frame-basiertes Interlacing) — x264 unterstützt kein PAFF
+3. **SPS Unification**: Encoder-Output wird auf Source-SPS-Parameter umgeschrieben (frame_num, IDR-Demotion)
+4. **Stream-Copy**: Original-PAFF-Daten werden byte-genau kopiert
+5. **MKV-Muxing**: Feld-Paare werden erkannt und korrekt gepaart
+
+### Bekannte Limitation
+
+Am Re-Encode→Stream-Copy Übergang zeigen 2-3 Frames (~80-120ms) leichte Artefakte. Ursache: Der Decoder hat MBAFF-Referenzen im DPB, die PAFF-B-Frames erwarten PAFF-Referenzen. Nach 3 Frames stabilisiert sich der DPB. Siehe [[Troubleshooting]] für Details.
+
+### Demux-Workflow
+
+```bash
+# PAFF-Streams mit ttcut-demux demuxen
+ttcut-demux -e -n "Filmname" /pfad/zum/recording.ts
+
+# Ergebnis: Filmname.264 + Filmname.info + Audio-Dateien
+# .info enthält: frame_rate=25/1, av_offset_ms, Audio-Sprachen
+```
+
 ## Non-IDR I-Frame Streams
 
 Manche DVB-Quellen enthalten keine IDR-Frames (NAL Typ 5), nur Non-IDR I-Slices (NAL Typ 1). Non-IDR I-Frames flushen den Decoder-DPB nicht korrekt.
