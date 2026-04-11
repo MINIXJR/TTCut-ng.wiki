@@ -38,6 +38,7 @@ Nach dem Klick auf **Starten**:
 
 1. Video wird geschnitten (Stream-Copy + Re-Encode an Grenzen)
 2. Audio wird geschnitten (Stream-Copy, optional mit AC3-Normalisierung)
+   - Ein in der Audio-Liste gesetzter **Delay** (ms) verschiebt die Audio-Schnittgrenzen entsprechend
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
 4. Alles wird in eine MKV-Datei gemultiplext
 

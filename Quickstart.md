@@ -72,9 +72,11 @@ Die **Positions-Leiste** zeigt Zeitcode, Frame-Nummer und Frame-Typ. Der Slider 
 
 ![Positions-Leiste, Slider und Segment-Anzeige](images/ttcutng-controls.png)
 
-Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge und Audio-Versatz:
+Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge und Audio-Drift:
 
 ![Schnittliste mit 4 Segmenten](images/ttcutng-cutlist-detail.png)
+
+Die **Audio-Drift**-Spalte zeigt den akkumulierten Audio-Frame-Boundary-Drift pro Schnitt (berechnet bei der Vorschau, bezogen auf die erste Audiospur). Vor der Vorschau steht dort "—".
 
 ### Vorschau
 
@@ -100,6 +102,7 @@ Datei → Projekt speichern → `.ttcut`-Datei. Enthält:
 - Pfade zu Video/Audio/Untertitel
 - Alle Schnittpunkte
 - Marker
+- Per-Track Audio-Delay (wenn gesetzt)
 
 Kann später mit Datei → Projekt öffnen wieder geladen werden.
 
