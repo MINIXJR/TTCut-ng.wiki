@@ -10,6 +10,7 @@ Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet und en
 - **Konsolenausgabe**: Ausführliche Meldungen in der Konsole
 - **Erweiterte Logs**: Zusätzliche Debug-Informationen
 - **AC3 Kanalformat normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
+- **Audio language preference**: Kommaseparierte Liste bevorzugter Audiosprachen (z.B. `deu,eng,fra`). Bestimmt die Reihenfolge der Audiospuren in der Audio-Liste. Akzeptiert 2- und 3-Buchstaben-Codes sowie alternative ISO 639-2 Varianten (`de`/`deu`/`ger` für Deutsch, `fr`/`fra`/`fre` für Französisch, etc.). Leer = System-Locale. Unbekannte Codes werden ignoriert. AC3-Spuren werden immer vor anderen Codecs einsortiert.
 
 ## Dateien
 
