@@ -123,7 +123,7 @@ Die Einstellungen können unter Einstellungen → Encoder konfiguriert werden. F
 
 ## PAFF (1080i50 Separated Fields)
 
-DVB-Sender senden H.264 in 1080i50 häufig als PAFF (Picture-Adaptive Frame-Field): Jedes Bild besteht aus zwei separaten Feldern (Top/Bottom), die als eigene NAL-Units codiert sind. TTCut-ng unterstützt PAFF Smart Cut seit v0.64.0.
+DVB-Sender senden H.264 in 1080i50 häufig als PAFF (Picture-Adaptive Frame-Field): Jedes Bild besteht aus zwei separaten Feldern (Top/Bottom), die als eigene NAL-Units codiert sind. TTCut-ng unterstützt PAFF Smart Cut.
 
 ### Wie es funktioniert
 
@@ -178,7 +178,7 @@ Gemessen auf folgendem System:
 - Bei einem 93-Minuten-Film (6 GB, 140k Frames): ~130 Sekunden Gesamtzeit
 - Davon Re-Encode: 58 Frames (~0,04%), Stream-Copy: 140.345 Frames (~99,96%)
 
-## Szenenwechsel-Erkennung (v0.62.0)
+## Szenenwechsel-Erkennung
 
 Der Decoder analysiert Frame-Histogramme um Szenenwechsel automatisch zu erkennen. Dies funktioniert für alle unterstützten Codecs (MPEG-2, H.264, H.265) und wird in der Landezonen-Analyse verwendet.
 

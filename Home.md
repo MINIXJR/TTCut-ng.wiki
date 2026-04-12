@@ -15,6 +15,8 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9) und defekten Frames mit Schnittvorschlägen
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
+- **Audio-Delay & Audio-Drift** — Editierbarer per-Track Audio-Delay, Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
+- **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
 - **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
 
@@ -39,6 +41,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
 - [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
 - [["info" Dateiformat|Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
+- [[Projektdatei-Format]] — .ttcut Projektdatei-Format (XML-Struktur aller Elemente)
 - [[ttcut-quality-check]] — Automatisierte Qualitätsprüfung für geschnittene Videos
 - [[Fehlerbehebung|Troubleshooting]] — Wayland, bekannte Limitierungen
 - [[Changelog]] — Versionshistorie

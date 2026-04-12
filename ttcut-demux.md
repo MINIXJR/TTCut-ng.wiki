@@ -120,8 +120,7 @@ Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automa
 - **VDR Multi-File**: Automatische Erkennung und Verkettung von VDR-Split-Aufnahmen
 - **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
 - **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
-- **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert Drift von 372ms auf 8ms
-  > **v0.62.0 Fix:** Audio-Padding nutzt jetzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding. Dies erhält AC3 per-Frame acmod-Informationen (Stereo/5.1 Wechsel) korrekt.
+- **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert Drift von 372ms auf 8ms. Nutzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding, um AC3 per-Frame acmod-Informationen (Stereo/5.1-Wechsel) zu erhalten.
 - **Duration-Mismatch-Erkennung**: Wird in `.info` dokumentiert
 - **VDR-Marks**: Lädt `.marks`-Datei automatisch
 - **Bitrate-Autoerkennung**: ffprobe-basiert für Original-Bitrate/Channels

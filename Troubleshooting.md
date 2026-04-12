@@ -51,12 +51,12 @@ ffmpeg -i input.eac3 -c:a ac3 -b:a 384k output.ac3
 
 ### Stutter an Schnittpunkten
 
-Seit v0.61.4 sind die meisten Stutter-Probleme behoben:
+TTCut-ng behandelt mehrere Ursachen automatisch:
 - Non-IDR I-Frame Streams: Automatisches Re-Encode mit IDR-Erzeugung
 - B-Frame Reorder Crossing: Case A/B Differenzierung
 - EOS NAL an jeder Transition für DPB-Flush
 
-Falls weiterhin Stutter auftritt:
+Falls dennoch Stutter auftritt:
 1. Debug-Log aktivieren: `QT_QPA_PLATFORM=xcb ttcut-ng 2>&1 | tee debug.log`
 2. Nach "Case A" / "Case B" im Log suchen
 3. `ffmpeg -v warning -i output.mkv -f null -` für Decoder-Warnungen
@@ -90,11 +90,6 @@ Bei H.264 PAFF-Quellen (1080i50, z.B. kabel eins, ProSieben) können 2-3 Frames 
 **Betroffene Übergänge:** Nur Re-Encode→Stream-Copy Grenzen (nach Werbung). Das erste Segment (Filmanfang) und reine Stream-Copy Bereiche sind nicht betroffen.
 
 **Workaround:** Keiner möglich — x264 unterstützt kein PAFF. Ein PAFF-fähiger Encoder existiert nicht als Open-Source-Library.
-
-## Behobene Probleme (v0.62.0)
-
-- **B Navigationsbuttons**: Sprangen fälschlicherweise zurück zur Cut-In Position — behoben. F-Buttons wurden als redundant entfernt (B navigiert zu allen Frame-Typen)
-- **ttcut-demux Audio-Padding**: Zerstörte AC3 acmod-Informationen (Stereo/5.1) — behoben, nutzt jetzt concat stream-copy
 
 ---
 ◀ [[ttcut-quality-check]] | [[Home]] | [[Changelog]] ▶

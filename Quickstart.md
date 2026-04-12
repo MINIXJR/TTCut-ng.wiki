@@ -37,6 +37,12 @@ QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
 2. **Audio hinzufügen**: Datei → Audio hinzufügen → `.ac3` / `.mp2` auswählen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
+In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
+- **Verzögerung** (±9999 ms): Manuelle A/V-Sync-Korrektur, wird beim Audio-Schnitt angewendet
+- **Sprache**: ISO 639-2/B Code (`deu`, `eng`, ...) — wird automatisch aus Dateinamen (`_deu.ac3`) oder `.info`-Datei erkannt
+
+Beide Werte werden in der `.ttcut`-Projektdatei gespeichert.
+
 ![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)
 
 ## 3. Navigieren und Schneiden
@@ -101,10 +107,14 @@ Das Ergebnis ist eine MKV-Datei mit:
 Datei → Projekt speichern → `.ttcut`-Datei. Enthält:
 - Pfade zu Video/Audio/Untertitel
 - Alle Schnittpunkte
-- Marker
-- Per-Track Audio-Delay (wenn gesetzt)
+- Marker und Landezonen
+- Logo-Profil
+- Per-Track Audio-Delay und Sprache
+- Projekt-spezifische Einstellungen: Ausgabepfad, Dateiname, Encoder- und Muxer-Optionen
 
-Kann später mit Datei → Projekt öffnen wieder geladen werden.
+Beim Laden überschreiben die Projekt-Einstellungen temporär die globalen Defaults. Beim Schließen des Projekts werden die Globals wiederhergestellt — die Projekt-Werte bleiben nur im Projekt.
+
+Siehe [[Projektdatei-Format]] für die vollständige XML-Spezifikation. Kann später mit Datei → Projekt öffnen wieder geladen werden.
 
 ## 6. Automatische Schnittpunkte (Landezonen)
 
