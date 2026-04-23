@@ -29,8 +29,8 @@ Einstellungen für die Re-Encodierung an den Schnittpunkten:
 
 ![Schnittdialog — Multiplexen](images/ttcutng-cutdlg-muxing.png)
 
-- **Ausgabeformat**: MKV (Standard) oder MP4
-- **Kapitelmarken**: Automatische Kapitelmarken an Schnittgrenzen
+- **Ausgabeformat**: MKV (Standard) oder MPG (nur MPEG-2-Quellen)
+- **Kapitelmarken**: Automatische Kapitelmarken an Schnittgrenzen (nur MKV)
 
 ## Schnittvorgang
 

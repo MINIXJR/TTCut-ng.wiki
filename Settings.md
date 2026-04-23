@@ -60,8 +60,8 @@ Material: `show_deu.ac3`, `show_deu.mp2`, `show_eng.ac3`, `show_fra.mp2`
 
 ![Einstellungen — Multiplexen](images/ttcutng-settings-muxing.png)
 
-- **Ausgabeformat**: MKV (Standard) oder MP4 (via ffmpeg)
-- **Kapitelmarken**: Automatische Kapitel an jedem Schnittpunkt einfügen
+- **Ausgabeformat**: MKV (Standard, via libav matroska muxer) oder MPG (nur MPEG-2, via mplex)
+- **Kapitelmarken**: Automatische Kapitel an jedem Schnittpunkt einfügen (nur MKV)
 
 ---
 ◀ [[Keyboard Shortcuts]] | [[Home]] | [[Schnittdialog]] ▶

@@ -21,7 +21,6 @@ sudo apt install ffmpeg mpv mjpegtools
 |-------|-------|-------------|
 | `libmpeg2-4` | MPEG-2 Decoding | Ja |
 | `libavformat` / `libavcodec` / `libavutil` / `libswscale` | H.264/H.265 Smart Cut, Audio-Cutting, MKV-Muxing | Ja |
-| `ffmpeg` | MP4-Output-Container (Stream-Copy) | Optional |
 | `mpv` | Video-Vorschau mit Audio | Empfohlen |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 
