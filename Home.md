@@ -16,6 +16,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
 - **Audio-Delay & Audio-Drift** — Editierbarer per-Track Audio-Delay, Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
+- **Nur-Audio-Schnitt** — separater Schnitt ohne Video mit Auswahl des Ausgabeformats (Original-ES, Matroska Audio MKA, MP3/AAC reserviert für künftige Re-Encode-Stufe)
 - **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
 - **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
