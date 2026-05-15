@@ -98,7 +98,6 @@ SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das 
 | Endung | Zweck | Erzeugt von |
 |--------|-------|-------------|
 | `.info` | Framerate, Auflösung, Audio-Tracks, A/V-Offset, VDR-Marks | `ttcut-demux` |
-| `.idd` | Frame-Index-Cache | TTCut-ng |
 | `.ttcut` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng (`.prj` wird weiterhin unterstützt) |
 
 ## Stream Point Erkennung (Landezonen)

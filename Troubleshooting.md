@@ -83,7 +83,6 @@ Falls dennoch Stutter auftritt:
 
 ### Frame-Anzeige stimmt nicht
 
-- Die `.idd` Index-Cache-Datei kann veraltet sein — löschen und Video neu laden
 - Bei H.264/H.265: Frame-Threading des Decoders ist deaktiviert (single-threaded) um PTS-Korrektheit zu garantieren
 
 ### A/V Desync bei defekten MPEG-2 Aufnahmen
