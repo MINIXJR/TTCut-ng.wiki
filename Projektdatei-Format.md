@@ -87,9 +87,9 @@ Ein Schnittbereich (Cut-In bis Cut-Out):
 - **`<CutIn>`** — Start-Frame (Display-Order, 0-basiert)
 - **`<CutOut>`** — End-Frame (Display-Order, 0-basiert, inklusiv)
 
-### `<Marker>`-Unterblock (Legacy)
+### `<Marker>`-Unterblock
 
-Manuelle Marker (alte Projekte — neuere nutzen `<StreamPoint>` auf Top-Level):
+Manuelle Marker:
 
 ```xml
 <Marker>
@@ -209,7 +209,6 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
 - **Fehlende `<Settings>`** → globale Defaults bleiben aktiv
 - **Fehlende `<Language>` in `<Audio>`/`<Subtitle>`** → Sprache wird aus Dateiname (`_deu.ac3`) oder `.info`-Datei abgeleitet
 - **Fehlende `<Delay>` in `<Audio>`** → Delay = 0
-- **Legacy `<Marker>`-Elemente im `<Video>`-Block** werden als `ManualMarker`-StreamPoints importiert, wenn keine Top-Level-`<StreamPoint>`-Elemente vorhanden sind
 
 ## Vollständiges Beispiel
 
