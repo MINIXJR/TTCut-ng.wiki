@@ -83,7 +83,7 @@ Die erkannten Landezonen werden paarweise zu Schnittpunkten kombiniert:
 
 ## Projektpersistenz
 
-Erkannte Landezonen werden in der Projektdatei (`.ttcut` / `.prj`) gespeichert und beim nächsten Öffnen des Projekts wiederhergestellt. Eine erneute Analyse ist nicht nötig.
+Erkannte Landezonen werden in der Projektdatei (`.ttcut`-Datei) gespeichert und beim nächsten Öffnen des Projekts wiederhergestellt. Eine erneute Analyse ist nicht nötig.
 
 ## Navigation
 
