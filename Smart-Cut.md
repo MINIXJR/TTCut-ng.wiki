@@ -42,7 +42,7 @@ Mit aktiviertem Encoder (Standard) kann an **jeder Frame-Position** geschnitten 
 
 | Einstellung | Bereich | Standard | Empfehlung |
 |------------|---------|----------|------------|
-| qscale | 2-31 | 2 | 2 (beste Qualität) |
+| qscale | 2-31 | 2 | 2-6 (2 = beste Qualität) |
 
 Konfigurierbar unter Einstellungen → Encoder.
 

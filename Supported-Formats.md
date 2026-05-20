@@ -1,4 +1,4 @@
-# Supported Formats
+# Unterstützte Formate
 
 ## Eingabeformat: Elementary Streams
 
@@ -11,9 +11,11 @@ TTCut-ng arbeitet ausschließlich mit **Elementary Streams** (demuxte A/V-Dateie
 
 ## Video-Codecs
 
-| Codec | Dateiendungen | Decoder | Smart Cut |
-|-------|--------------|---------|-----------|
-| **MPEG-2** | `.m2v` | libmpeg2 (nativ) | Re-Encode an Schnittpunkten (ffmpeg) |
+Alle Codecs werden nach dem gleichen Smart-Cut-Prinzip geschnitten: Nur die Frames direkt an den Schnittpunkten werden re-encoded, der Rest wird byte-genau kopiert. Details: [[Smart Cut]].
+
+| Codec | Dateiendungen | Decoder | Schnitt-Engine |
+|-------|--------------|---------|----------------|
+| **MPEG-2** | `.m2v`, `.mpv` | libmpeg2 (nativ) | TTTranscodeProvider — Re-Encode nur an Schnittpunkten (libavcodec `mpeg2video`) |
 | **H.264/AVC** | `.h264`, `.264` | FFmpeg/libav | TTESSmartCut (nativ) |
 | **H.265/HEVC** | `.h265`, `.265`, `.hevc` | FFmpeg/libav | TTESSmartCut (nativ) |
 
@@ -23,10 +25,10 @@ TTCut-ng arbeitet ausschließlich mit **Elementary Streams** (demuxte A/V-Dateie
 |---------|--------|---------|
 | Frame-Vorschau | Ja | Nativer libmpeg2 Decoder |
 | I/P/B Frame Navigation | Ja | |
-| Cut an beliebiger Stelle | Ja | Re-Encode via ffmpeg |
-| Qualität | qscale 2-31 | Niedriger = besser |
+| Cut an beliebiger Stelle | Ja | Re-Encode via libavcodec (`mpeg2video` C-API, kein CLI) |
+| Qualität | qscale 2-31 | Standard: 2 (beste Qualität), empfohlen 2-6 |
 | Interlace-Erkennung | Ja | Automatisch, wird an Encoder weitergegeben |
-| Output | mplex (TS/PS) oder libav matroska muxer (MKV) | |
+| Output | mplex (MPEG-PS) oder libav matroska muxer (MKV) | |
 
 **Schnittpunkt-Einschränkungen (ohne Re-Encode):**
 - Cut-In: Nur I-Frames
@@ -91,14 +93,17 @@ SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das 
 | Container | Tool | Kapitel | Bemerkung |
 |-----------|------|---------|-----------|
 | **MKV** | libav matroska muxer | Ja | Empfohlen |
-| **MPEG TS/PS** | mplex | Nein | Nur MPEG-2 |
+| **MKA** (Matroska Audio) | libav matroska muxer | – | Nur-Audio-Schnitt — bündelt alle Audiospuren ohne Video |
+| **MPEG-PS** | mplex | Nein | Nur MPEG-2 (Ziele DVD/VCD/SVCD) |
+
+Beim **Nur-Audio-Schnitt** (Schnitt ohne Video) wird das Ausgabeformat separat gewählt: Original-Elementarstrom oder MKA. MP3/AAC sind für eine künftige Re-Encode-Stufe reserviert.
 
 ## Metadaten-Dateien
 
 | Endung | Zweck | Erzeugt von |
 |--------|-------|-------------|
 | `.info` | Framerate, Auflösung, Audio-Tracks, A/V-Offset, VDR-Marks | `ttcut-demux` |
-| `.ttcut` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng (`.prj` wird weiterhin unterstützt) |
+| `.ttcut` | Projektdatei (XML) mit Schnittpunkten | TTCut-ng (`.prj` nur lesend, Legacy-Format) |
 
 ## Stream Point Erkennung (Landezonen)
 
