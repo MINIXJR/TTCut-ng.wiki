@@ -2,8 +2,6 @@
 
 Die Logo-Erkennung findet Stellen im Video, an denen das Senderlogo erscheint oder verschwindet. Da Sender ihr Logo während der Werbung ausblenden, lassen sich damit Werbegrenzen zuverlässig lokalisieren.
 
-![Logo-Erkennung Buttons](images/ttcutng-logo-detection.png)
-
 ## Funktionsweise
 
 Die Suche vergleicht einen gespeicherten Logo-Fingerabdruck (Kantenprofil) mit dem aktuellen Frame. Wenn sich der Logo-Status ändert (vorhanden → verschwunden oder umgekehrt), wird die Position als Treffer gemeldet.

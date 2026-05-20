@@ -67,7 +67,7 @@ Die Frame-Nummern entsprechen den Werten aus der TTCut-ng Schnittliste (0-basier
 
 ## Abhängigkeiten
 
-- **Erforderlich:** ffmpeg (8.0+), ffprobe, mkvmerge, python3 (3.8+)
+- **Erforderlich:** ffmpeg (8.0+), ffprobe, python3 (3.8+); mkvmerge (nur für die Tests `visual` und `avsync`)
 - **Optional:** numpy (für A/V-Sync und Audio-Waveform), syncstart (`pip install syncstart`, genauere A/V-Sync-Messung)
 
 Ohne numpy werden Tests 5 und 6 mit WARN übersprungen.

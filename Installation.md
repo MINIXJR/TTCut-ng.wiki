@@ -8,7 +8,8 @@ TTCut-ng ist ein Linux-only Projekt, entwickelt und getestet auf [Siduction](htt
 
 ```bash
 sudo apt install qt5-qmake qtbase5-dev libmpeg2-4-dev \
-  libavformat-dev libavcodec-dev libavutil-dev libswscale-dev
+  libavformat-dev libavcodec-dev libavutil-dev libswscale-dev \
+  libavfilter-dev libswresample-dev
 ```
 
 ### Laufzeit-Abhängigkeiten
@@ -20,7 +21,7 @@ sudo apt install ffmpeg mpv mjpegtools
 | Paket | Zweck | Erforderlich |
 |-------|-------|-------------|
 | `libmpeg2-4` | MPEG-2 Decoding | Ja |
-| `libavformat` / `libavcodec` / `libavutil` / `libswscale` | H.264/H.265 Smart Cut, Audio-Cutting, MKV-Muxing | Ja |
+| `libavformat` / `libavcodec` / `libavutil` / `libswscale` / `libavfilter` / `libswresample` | H.264/H.265 Smart Cut, Audio-Cutting, MKV-Muxing | Ja |
 | `mpv` | Video-Vorschau mit Audio | Empfohlen |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 

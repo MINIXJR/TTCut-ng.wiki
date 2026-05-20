@@ -34,7 +34,7 @@ QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
 ```
 
 1. **Video öffnen**: Datei → Video öffnen → `.264` / `.265` / `.m2v` auswählen
-2. **Audio hinzufügen**: Datei → Audio hinzufügen → `.ac3` / `.mp2` auswählen
+2. **Audio öffnen**: Datei → Audio öffnen → `.ac3` / `.mp2` auswählen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
 In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
@@ -57,15 +57,15 @@ Das **Navigation**-Panel (rechts) enthält Buttons zum Springen nach Frame-Typ:
 - **P◀ / P▶**: Vorheriger / Nächster P- oder I-Frame
 - **B◀ / B▶**: Vorheriger / Nächster Frame (B, P oder I)
 
-Alternativ per Tastatur: `j`/`k` (Frame), `I`/`Ctrl+I` (I-Frame), `Ctrl+Pfeiltaste` (200 Frames).
+Alternativ per Tastatur: `j`/`k` (Frame), `I`/`Ctrl+I` (I-Frame), `Ctrl+Pfeiltaste` (Standard 200 Frames).
 
-Alle Tastaturkürzel: [[Keyboard Shortcuts]] oder `?` im Programm.
+Alle Tastaturkürzel: [[Keyboard Shortcuts]] oder im Programm über das Menü **Hilfe → Tastenkürzel**.
 
 ### Schnittpunkte setzen
 
 1. Zum gewünschten **Cut-In** navigieren → `[` drücken (oder **Cut-In setzen** Button)
 2. Zum gewünschten **Cut-Out** navigieren → `]` drücken (oder **Cut-Out setzen** Button)
-3. **Bereich zur Schnittliste hinzufügen** klicken (oder automatisch bei `]`)
+3. **Bereich zur Schnittliste hinzufügen** klicken
 4. Der Schnitt erscheint in der Schnittliste
 
 Wiederholen für weitere Segmente (z.B. Werbepausen überspringen).
@@ -91,7 +91,7 @@ Die **Audio-Drift**-Spalte zeigt den akkumulierten Audio-Frame-Boundary-Drift pr
 
 ## 4. Schneiden und MKV erzeugen
 
-**Audio/Video schneiden** (rechts neben der Schnittliste) → startet den [[Schnittdialog]]:
+**A/V schneiden** (rechts neben der Schnittliste) → startet den [[Schnittdialog]]:
 
 - **H.264/H.265**: Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode an Grenzen)
 - **MPEG-2**: Re-Encode an Schnittpunkten, Stream-Copy dazwischen
@@ -133,7 +133,7 @@ Die erkannten Punkte werden im Landezonen-Widget angezeigt. Aus den erkannten Pu
 Der **Zeitsprung**-Browser zeigt Thumbnails aller Keyframes:
 - Seitenweise Navigation durch das gesamte Video
 - Dynamische Seitenverhältnisanpassung der Thumbnails
-- Intervallfilter (z.B. jeden 5./10./30. Keyframe anzeigen)
+- Intervallfilter (z.B. alle 5/10/30 Sekunden)
 - Doppelklick auf ein Thumbnail springt zum entsprechenden Frame
 
 ---

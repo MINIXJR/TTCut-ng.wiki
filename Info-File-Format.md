@@ -96,8 +96,8 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 
 | Feld | Typ | Beschreibung |
 |------|-----|-------------|
-| `first_video_pts` | Float | Erster Video-PTS (in PTS-Ticks, Zeitbasis 90kHz) |
-| `first_audio_pts` | Float | Erster Audio-PTS (in PTS-Ticks, Zeitbasis 90kHz) |
+| `first_video_pts` | Float | Erster Video-PTS (in Sekunden) |
+| `first_audio_pts` | Float | Erster Audio-PTS (in Sekunden) |
 | `audio_trimmed_ms` | Integer | Audio-Trim am Anfang für A/V-Sync (ms) |
 | `video_duration_ms` | Integer | Video-Gesamtdauer (ms) |
 | `audio_duration_ms` | Integer | Audio-Gesamtdauer (ms) |
@@ -117,6 +117,10 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 | `audio_N_file` | String | Dateiname des Audio-Tracks (N = 0, 1, 2, ...) |
 | `audio_N_codec` | String | Codec: `ac3`, `mp2`, `eac3`, `aac`, `mp3` |
 | `audio_N_lang` | String | ISO 639-2 Sprachcode (z.B. `deu`, `eng`, `und`) |
+| `audio_N_first_pts` | Float | Erster PTS dieses Audio-Tracks (in Sekunden) |
+| `audio_N_trimmed_ms` | Integer | Audio-Trim am Anfang dieses Tracks für A/V-Sync (ms) |
+| `audio_N_ac3_fixed` | Boolean | `true` wenn die AC3-Header dieses Tracks repariert wurden (nur AC3) |
+| `audio_N_ac3_fixed_frames` | Integer | Anzahl der reparierten AC3-Frames (nur wenn `audio_N_ac3_fixed=true`) |
 
 ### [subtitles]
 
@@ -174,6 +178,14 @@ Wird von ttcut-demux erzeugt wenn Stream-Integritätsprobleme erkannt wurden.
 
 Extra-Frames entstehen durch TS-Korruption und haben im PTS-Grid eine halbe Frame-Dauer. TTCut-ng nutzt diese Information um Audio-Schnittzeiten zu korrigieren und bietet den Import als gruppierte Landezonen an.
 
+**Audio-Lücken:**
+
+| Feld | Beispiel | Beschreibung |
+|------|---------|-------------|
+| `audio_gap_frames` | `3120,3121,3122` | Kommaseparierte Liste der Frame-Indices erkannter Audio-Lücken |
+
+Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fügt an der Lückenposition Stille ein. Die Frame-Indices markieren den betroffenen Bereich, analog zu `es_extra_frames`.
+
 **Dekodierungsfehler (Legacy):**
 
 | Feld | Beispiel | Beschreibung |
@@ -183,7 +195,7 @@ Extra-Frames entstehen durch TS-Korruption und haben im PTS-Grid eine halbe Fram
 | `recommend_projectx` | `true` | ProjectX wird empfohlen |
 | `error_region_N` | `9901\|06:36.04\|102` | Frame\|Zeitstempel\|Fehleranzahl pro Region |
 
-TTCut-ng zeigt einen Warndialog beim Laden von Streams mit Dekodierungsfehlern.
+Diese Felder werden von aktuellen ttcut-demux-Versionen **nicht mehr erzeugt**. Der Parser liest sie nur noch aus alten `.info`-Dateien ein; beim Laden solcher Streams zeigt TTCut-ng einen Warndialog wegen der Dekodierungsfehler.
 
 ---
 ◀ [[VDR Demux Workflow]] | [[Home]] | [[ttcut-quality-check]] ▶

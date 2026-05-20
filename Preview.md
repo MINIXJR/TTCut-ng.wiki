@@ -7,7 +7,7 @@ Die Vorschau-Funktion ermöglicht es, Schnitte vor dem endgültigen Schneidvorga
 1. Schnitt in der Schnittliste auswählen
 2. **Vorschau** klicken
 3. Der ausgewählte Schnitt wird temporär geschnitten und in mpv abgespielt
-4. Mit **Zurück** / **Vorwärts** kann zwischen den Schnitten navigiert werden
+4. Mit **Zurück** / **Vor** kann zwischen den Schnitten navigiert werden
 
 ## Play-Button
 
@@ -17,7 +17,7 @@ Für H.264/H.265 muss hierfür eine temporäre MKV-Datei erzeugt werden (Video-E
 
 ## Audio-Burst-Warnung
 
-Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragment am Schnittende), zeigt die Vorschau eine Warnung an. Mit **-1 Frame verschieben** kann der Cut-Out um einen Frame zurückgesetzt werden, um den Burst zu vermeiden.
+Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragment an einer Schnittgrenze), zeigt die Vorschau eine Warnung an. Ein Burst kann sowohl am Cut-Out als auch am Cut-In auftreten. Mit dem Korrektur-Button lässt sich der betroffene Schnittpunkt um einen Frame verschieben, um den Burst zu vermeiden: bei einem Burst am Cut-Out heißt der Button **Shift -1 Frame**, bei einem Burst am Cut-In **Shift +1 Frame**.
 
 ## AC3-Normalisierung
 

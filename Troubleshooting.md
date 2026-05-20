@@ -45,7 +45,7 @@ TTCut-ng schreibt zwei voneinander unabhängige Log-Streams:
   Cut-Pipeline-Status, Warnungen/Fehler mit Datei:Zeile-Hinweis.
 - **Console-Output** (`qDebug`, `qWarning`):
   Erscheint auf stderr, kann mit `tee` mitgeschnitten werden. Enthält
-  z.B. FFmpeg-Decoder-Traces (nur wenn unter Einstellungen → Dateien
+  z.B. FFmpeg-Decoder-Traces (nur wenn unter Einstellungen → Logging
   die Option **„FFmpeg decoder information"** aktiviert ist).
 
 Beide gleichzeitig erfassen:
@@ -76,7 +76,7 @@ TTCut-ng behandelt mehrere Ursachen automatisch:
 - EOS NAL an jeder Transition für DPB-Flush
 
 Falls dennoch Stutter auftritt:
-1. Settings → Dateien: „FFmpeg decoder information" aktivieren
+1. Einstellungen → Logging: „FFmpeg decoder information" aktivieren
 2. Debug-Log mitschneiden: `QT_QPA_PLATFORM=xcb ttcut-ng 2>&1 | tee debug.log`
 3. Nach „Case A" / „Case B" im Log suchen
 4. `ffmpeg -v warning -i output.mkv -f null -` für Decoder-Warnungen

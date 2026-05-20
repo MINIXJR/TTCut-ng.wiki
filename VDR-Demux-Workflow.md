@@ -67,8 +67,8 @@ cp tools/vdr-demux-example.sh ~/bin/vdr-demux.sh
 chmod +x ~/bin/vdr-demux.sh
 
 # Pfade im Skript editieren:
-#   IN_PFAD="$HOME/Videos/VDR"       → Quellverzeichnis mit VDR-Aufnahmen
-#   OUT_PFAD="$HOME/Videos/TTCut"    → Zielverzeichnis für ES-Dateien
+#   IN_PFAD="$HOME/Videos/VDR"              → Quellverzeichnis mit VDR-Aufnahmen
+#   OUT_PFAD="$HOME/Videos/TTCut_Output"    → Zielverzeichnis für ES-Dateien
 
 # Ausführen
 ~/bin/vdr-demux.sh

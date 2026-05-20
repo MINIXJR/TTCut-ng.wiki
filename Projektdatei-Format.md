@@ -162,6 +162,9 @@ Projekt-spezifische Einstellungen. Überschreiben beim Projekt-Laden temporär d
   <MkvCreateChapters>true</MkvCreateChapters>
   <MkvChapterInterval>5</MkvChapterInterval>
   <MuxDeleteES>true</MuxDeleteES>
+  <MuxMode>0</MuxMode>
+  <Mpeg2Target>8</Mpeg2Target>
+  <AudioOnlyFormat>0</AudioOnlyFormat>
   <EncoderPreset>5</EncoderPreset>
   <EncoderCrf>18</EncoderCrf>
   <EncoderProfile>2</EncoderProfile>
@@ -179,14 +182,24 @@ Projekt-spezifische Einstellungen. Überschreiben beim Projekt-Laden temporär d
 - **`<OutputContainer>`** — Muxer-Auswahl entsprechend des Einstellungsdialogs:
   - `0` = Mplex (MPEG-2 → MPEG-TS, nur für MPEG-2 Video)
   - `1` = libav Matroska Muxer (MKV) — Default
-  - `2` = FFmpeg (MP4 bei MPEG-2, MPEG-TS bei H.264/H.265)
 - **`<MkvCreateChapters>`** — `true`/`false`: Kapitelmarken erzeugen (nur bei MKV)
 - **`<MkvChapterInterval>`** — Kapitel-Intervall in Minuten (nur bei MKV)
 - **`<MuxDeleteES>`** — `true`/`false`: Elementary Streams nach Mux löschen
+- **`<MuxMode>`** — Mux-Verarbeitung (nur bei Mplex relevant):
+  - `0` = direkt muxen
+  - `1` = Mux-Skript erstellen
+- **`<Mpeg2Target>`** — mplex-Format-Index `0`–`8`: `0`=Generic MPEG1, `1`=VCD,
+  `2`=user-rate VCD, `3`=Generic MPEG2, `4`=SVCD, `5`=user-rate SVCD,
+  `6`=VCD Stills, `7`=DVD mit NAV-Sektoren, `8`=DVD
+- **`<AudioOnlyFormat>`** — Format beim reinen Audio-Schnitt:
+  - `0` = Original-ES (Stream-Copy, eine Datei pro Spur)
+  - `1` = Matroska Audio (`.mka`, eine Multi-Track-Datei, Stream-Copy)
+  - `2` = MP3 (Re-Encode, eine `.mp3` pro Spur)
+  - `3` = AAC (Re-Encode, eine `.m4a` pro Spur)
 
 ### Encoder (codec-agnostisch)
 
-Die Werte beziehen sich auf den aktiven Codec, der sich aus dem Video-Stream-Typ ergibt (MPEG-2/H.264/H.265). Der Codec selbst wird **nicht** gespeichert. Beim Laden werden die Werte auf die codec-spezifischen Felder gemappt (`mpeg2Preset`/`mpeg2Crf`/`mpeg2Profile`, `h264*`, `h265*`).
+Die Werte beziehen sich auf den aktiven Codec, der sich aus dem Video-Stream-Typ ergibt (MPEG-2/H.264/H.265). Der Codec selbst wird **nicht** gespeichert. Beim Laden werden die Werte direkt in die transienten Arbeitswerte des Encoders übernommen (`EncoderPreset`/`EncoderCrf`/`EncoderProfile`) und gelten so für den Codec des geladenen Streams. Die persistenten, codec-spezifischen App-Defaults aus dem Einstellungsdialog bleiben unberührt — ein Projekt überschreibt sie nicht.
 
 - **`<EncoderPreset>`** — libx264/libx265-Preset-Index:
   - `0`=ultrafast, `1`=superfast, `2`=veryfast, `3`=faster, `4`=fast
@@ -265,6 +278,9 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
     <MkvCreateChapters>true</MkvCreateChapters>
     <MkvChapterInterval>5</MkvChapterInterval>
     <MuxDeleteES>true</MuxDeleteES>
+    <MuxMode>0</MuxMode>
+    <Mpeg2Target>8</Mpeg2Target>
+    <AudioOnlyFormat>0</AudioOnlyFormat>
     <EncoderPreset>5</EncoderPreset>
     <EncoderCrf>18</EncoderCrf>
     <EncoderProfile>2</EncoderProfile>

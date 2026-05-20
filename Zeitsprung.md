@@ -17,11 +17,9 @@ Den Zeitsprung-Dialog öffnet man über den **Zeitsprung**-Button im Hauptfenste
 - Der Keyframe der aktuellen Frame-Position wird mit einem **blauen Rahmen** hervorgehoben und in der **Mitte** des Dialogs angezeigt
 
 ### Intervallfilter
-Mit dem **Intervall**-Spinner unten links kann die Anzeige gefiltert werden:
-- **0 s** — alle Keyframes anzeigen (detailliert)
-- **5 s** — Keyframes im 5-Sekunden-Abstand
-- **10 s** — Keyframes im 10-Sekunden-Abstand
-- **30 s** — Keyframes im 30-Sekunden-Abstand (Übersicht)
+Mit dem **Intervall**-Spinner unten links kann die Anzeige gefiltert werden. Das Intervall ist frei einstellbar von **0 bis 600 Sekunden**:
+- **0 s** — zeigt alle Keyframes an (im Spinner als "All" dargestellt, detailliert)
+- größere Werte zeigen nur Keyframes im entsprechenden Sekunden-Abstand, z.B. 5 s, 10 s oder 30 s für eine grobe Übersicht
 
 Das Intervall wird **vom aktuellen Frame ausgehend** berechnet: Der nächstgelegene Keyframe zur aktuellen Position ist immer sichtbar, und die Abstände strahlen von dort in beide Richtungen aus.
 
@@ -46,7 +44,7 @@ Größere Intervalle eignen sich für lange Aufnahmen, um schnell eine bestimmte
 
 ## Fenstergeometrie
 
-Die Fenstergröße und -position wird gespeichert und beim nächsten Öffnen wiederhergestellt.
+Die Fenstergröße wird gespeichert und beim nächsten Öffnen wiederhergestellt.
 
 ---
 ◀ [[Logo-Erkennung]] | [[Home]] | [[Tastaturkürzel|Keyboard Shortcuts]] ▶

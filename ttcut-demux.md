@@ -15,6 +15,7 @@ ttcut-demux -e Aufnahme.ts
 | `-e` | Elementary Streams extrahieren (für TTCut-Workflow) |
 | `-A` | AC3-Header-Reparatur deaktivieren (Standard: aktiv) |
 | `-n NAME` | Ausgabe-Basisnamen setzen (Standard: Eingabedateiname) |
+| `-h` | Zeigt die Hilfe an |
 
 ### Beispiele
 
@@ -41,9 +42,13 @@ ttcut-demux -eA input.ts output_dir/
 Aufnahme.264          # Video Elementary Stream (oder .265 für HEVC)
 Aufnahme_deu.ac3      # Audio (deutsch)
 Aufnahme_eng.ac3      # Audio (englisch, falls vorhanden)
+Aufnahme_deu.srt      # Text-Untertitel (falls vorhanden)
+Aufnahme_deu.sup      # DVB-Bitmap-Untertitel (falls vorhanden)
 Aufnahme.info         # Metadaten
 Aufnahme.logo.pgm     # markad Senderlogo (falls vorhanden)
 ```
+
+Im ES-Modus extrahiert ttcut-demux auch vorhandene Untertitelspuren: Text-Untertitel werden als `<Basename>_<lang>.srt` geschrieben, DVB-Bitmap-Untertitel als `<Basename>_<lang>.sup`.
 
 Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`, `Tatort.logo.pgm`.
 
@@ -85,9 +90,9 @@ Ausgabe:
 
 ### Technischer Hintergrund
 
-ttcut-demux nutzt das ffmpeg **concat-Protokoll** (`concat:00001.ts|00002.ts|00003.ts`), um alle Segmente als einen durchgehenden Stream zu behandeln. Es wird keine temporäre Datei erstellt.
+ttcut-demux nutzt den ffmpeg **concat-Demuxer**, um alle Segmente als einen durchgehenden Stream zu behandeln. Dazu wird eine temporäre Listendatei im Ausgabeverzeichnis angelegt, in der die absoluten Pfade der Segmente stehen; sie wird nach dem Demux wieder entfernt. Der concat-Demuxer wird dem `concat:`-Protokoll vorgezogen, weil dieses PTS-Resets an den Segmentgrenzen falsch behandelt (Audio-Pakete werden verworfen, wenn die DTS scheinbar zurückspringt).
 
-Die Dauer wird durch Summierung der Einzelsegment-Dauern berechnet (ffprobe liefert beim concat-Protokoll nur die Dauer des ersten Segments).
+Die Dauer wird durch Summierung der Einzelsegment-Dauern berechnet (ffprobe liefert beim Verketten nur die Dauer des ersten Segments).
 
 ## .info Datei
 
@@ -120,7 +125,7 @@ Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automa
 - **VDR Multi-File**: Automatische Erkennung und Verkettung von VDR-Split-Aufnahmen
 - **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
 - **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
-- **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert Drift von 372ms auf 8ms. Nutzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding, um AC3 per-Frame acmod-Informationen (Stereo/5.1-Wechsel) zu erhalten.
+- **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert den A/V-Drift deutlich. Nutzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding, um AC3 per-Frame acmod-Informationen (Stereo/5.1-Wechsel) zu erhalten.
 - **Duration-Mismatch-Erkennung**: Wird in `.info` dokumentiert
 - **VDR-Marks**: Lädt `.marks`-Datei automatisch
 - **Bitrate-Autoerkennung**: ffprobe-basiert für Original-Bitrate/Channels

@@ -1,6 +1,6 @@
 # Tastaturkürzel
 
-Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastaturkürzel** erreichbar.
+Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastenkürzel** erreichbar.
 
 ## Navigation
 
@@ -53,10 +53,12 @@ Diese Buttons befinden sich im Navigationswidget und durchsuchen den Stream ab d
 |--------|----------|
 | ◀ ◧ | Vorheriges Schwarzbild suchen |
 | ◧ ▶ | Nächstes Schwarzbild suchen |
+| ◀ ⬨ | Vorherigen Szenenwechsel suchen |
+| ⬨ ▶ | Nächsten Szenenwechsel suchen |
 
 ## Sprungweiten anpassen
 
-Die Sprungweiten (Standard: Strg=200, Umschalt=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Allgemein" geändert werden.
+Die Sprungweiten (Standard: Strg=200, Umschalt=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Navigation" geändert werden.
 
 ---
 ◀ [[Zeitsprung]] | [[Home]] | [[Einstellungen|Settings]] ▶
