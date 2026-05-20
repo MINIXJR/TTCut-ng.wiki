@@ -1,36 +1,39 @@
 # Schnittdialog
 
-Der Schnittdialog wird über **Audio/Video schneiden** in der Schnittliste geöffnet. Er enthält drei Tabs mit den Schnittparametern.
+Der Schnittdialog wird über **Audio/Video schneiden** in der Schnittliste geöffnet. Er enthält zwei Tabs mit den Schnittparametern. Am unteren Rand zeigt er den freien Speicherplatz auf der Root- und der Zielpartition an.
 
-## Allgemein
+Ein **Auf Standard zurücksetzen**-Knopf stellt die Vorgabewerte des Dialogs wieder her.
 
-![Schnittdialog — Allgemein](images/ttcutng-cutdlg-common.png)
+## Schnitt
 
-- **Ausgabedatei**: Dateiname für das geschnittene Video (Endung wird automatisch angepasst)
-- **Ausgabepfad**: Zielverzeichnis für die Schnittergebnisse
-- **Suffix "_cut" anhängen**: Fügt dem Dateinamen automatisch `_cut` hinzu
-- **Freier Speicherplatz**: Zeigt verfügbaren Speicher auf Root- und Zielpartition
-- **Schnitt-Optionen**:
-  - Max. Bitrate in erste Sequenz schreiben (MPEG-2)
-  - Sequenz-Ende-Code schreiben (MPEG-2)
+![Schnittdialog — Schnitt](images/ttcutng-cutdlg-common.png)
 
-## Encodierung
+**Ausgabe-Optionen**
 
-![Schnittdialog — Encodierung](images/ttcutng-cutdlg-encoding.png)
+- **Ausgabedatei**: Dateiname für das geschnittene Video (Endung wird automatisch an den Container angepasst)
+- **Ausgabepfad**: Zielverzeichnis für das Schnittergebnis
+- **Suffix „_cut" an Dateinamen anhängen**: Hängt dem Dateinamen automatisch `_cut` an
+- **Container**: Zielcontainer für die Ausgabe (MKV via libav, MPG via mplex nur für MPEG-2-Quellen)
 
-Einstellungen für die Re-Encodierung an den Schnittpunkten:
+**Multiplexen-Optionen**
 
-- **Codec**: MPEG-2, H.264 oder H.265
-- **Qualitätsparameter**: Bitrate/CRF für die Re-Encoding-Abschnitte
+- **MKV-Kapitel erstellen** mit **Intervall (Min)**: Fügt automatische Kapitelmarken im gewählten Minutenabstand ein (nur MKV)
+- **ES-Dateien nach Mux löschen**: Entfernt die temporären Elementarstrom-Dateien nach erfolgreichem Multiplexen
 
-> **Hinweis:** Bei H.264/H.265 Smart Cut werden nur ~0,5% der Frames neu kodiert (die GOPs an den Schnittkanten). Der Rest wird verlustfrei kopiert.
+## Encodieren
 
-## Multiplexen
+![Schnittdialog — Encodieren](images/ttcutng-cutdlg-encoding.png)
 
-![Schnittdialog — Multiplexen](images/ttcutng-cutdlg-muxing.png)
+Einstellungen für die Neu-Encodierung an den Schnittpunkten:
 
-- **Ausgabeformat**: MKV (Standard) oder MPG (nur MPEG-2-Quellen)
-- **Kapitelmarken**: Automatische Kapitelmarken an Schnittgrenzen (nur MKV)
+- **Encoder-Modus verwenden**: Aktiviert die Neu-Encodierung an Schnittpunkten
+- **Codec**: Wird vom Quellmaterial bestimmt und nur angezeigt
+- **Voreinstellung** und **Profil**: libx264/libx265-Preset und -Profil (bei H.264/H.265)
+- **Qualität (CRF)**: Niedrigere Werte bedeuten bessere Qualität und größere Dateien
+
+> **Hinweis:** Bei H.264/H.265 Smart Cut werden nur ~0,5 % der Frames neu kodiert (die GOPs an den Schnittkanten). Der Rest wird verlustfrei kopiert.
+
+Die Vorgabewerte stammen aus der Encoder-Kategorie der [[Einstellungen|Settings]]; Änderungen im Schnittdialog gelten nur für den aktuellen Schnitt und verändern die anwendungsweiten Vorgaben nicht.
 
 ## Schnittvorgang
 
@@ -40,7 +43,7 @@ Nach dem Klick auf **Starten**:
 2. Audio wird geschnitten (Stream-Copy, optional mit AC3-Normalisierung)
    - Ein in der Audio-Liste gesetzter **Delay** (ms) verschiebt die Audio-Schnittgrenzen entsprechend
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
-4. Alles wird in eine MKV-Datei gemultiplext
+4. Alles wird in den gewählten Container gemultiplext
 
 Ein Fortschrittsbalken zeigt den Status an.
 

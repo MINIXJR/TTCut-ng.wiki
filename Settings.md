@@ -1,15 +1,48 @@
 # Einstellungen
 
-Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet und enthält vier Tabs.
+Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet. Eine Seitenleiste links wählt eine von sieben Kategorien; die zuletzt geöffnete Kategorie wird beim nächsten Öffnen wiederhergestellt.
 
-## Allgemein
+Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschließlich die Werte der aktuellen Kategorie auf die Vorgaben zurücksetzt.
 
-![Einstellungen — Allgemein](images/ttcutng-settings-common.png)
+## Navigation
 
-- **Logdatei erstellen**: Aktiviert eine Logdatei im Programmverzeichnis
-- **Konsolenausgabe**: Ausführliche Meldungen in der Konsole
-- **Erweiterte Logs**: Zusätzliche Debug-Informationen
-- **AC3 Kanalformat normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
+![Einstellungen — Navigation](images/ttcutng-settings-navigation.png)
+
+**Schrittweiten (Frames)** — wie viele Frames die jeweilige Eingabe vor- bzw. zurückspringt:
+
+- **Pfeiltasten**, **Slider-Klick**, **Bild auf/ab**, **Alt-Taste**, **Strg-Taste**, **Mausrad**
+
+**Zeitsprung** — Intervall in Sekunden für den Keyframe-Thumbnail-Browser (`0` = alle Keyframes anzeigen).
+
+**Position-Slider** — *Beim Ziehen nur zu I-Frames springen*: begrenzt das Ziehen des Positionssliders auf I-Frames.
+
+## Suche & Vorschau
+
+![Einstellungen — Suche & Vorschau](images/ttcutng-settings-search.png)
+
+**Suche**
+
+- **Suchbereich (Sekunden)**: Zeitfenster, das die Schwarzbild-/Szenenwechsel-/Logo-Suche um die aktuelle Position absucht
+- **Such-Worker-Threads**: Anzahl paralleler Dekoder für die Suche (`0` = automatisch)
+
+**Vorschau**
+
+- **Vorschau-Länge (Sekunden)**: Dauer der Schnittvorschau-Clips
+- **Encoder-Preset (nur H.264/H.265)**: libx264/libx265-Preset für die Vorschau-Erzeugung
+
+**Gruppierung defekter Frames**
+
+- **Gruppierungsabstand (Sekunden)**: defekte Frames innerhalb dieses Abstands werden zu einer Region zusammengefasst
+- **Start-Offset (Sekunden)**: Offset vor dem Beginn einer defekten Region
+
+## Audio & Sprache
+
+![Einstellungen — Audio & Sprache](images/ttcutng-settings-audio.png)
+
+**Audio-Optionen**
+
+- **AC3 Kanalformat an Schnitten normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
+- **Audio-Burst-Schwellwert (dB)**: Pegelschwelle für die Erkennung von Audio-Bursts an Werbeübergängen (`0` = aus)
 
 ### Audio-Sprachpräferenz
 
@@ -41,27 +74,50 @@ Material: `show_deu.ac3`, `show_deu.mp2`, `show_eng.ac3`, `show_fra.mp2`
 | `eng,deu`      | `eng.ac3`, `deu.ac3`, `deu.mp2`, `fra.mp2` |
 | `fra`          | `deu.ac3`, `eng.ac3`, `fra.mp2`, `deu.mp2` *(AC3-Regel sticht Präferenz)* |
 
-## Dateien
+## Encoder
 
-![Einstellungen — Dateien](images/ttcutng-settings-files.png)
+![Einstellungen — Encoder](images/ttcutng-settings-encoder.png)
 
-- **Schnittverzeichnis**: Standardverzeichnis für Schnittergebnisse
-- **Temporäres Verzeichnis**: Verzeichnis für temporäre Dateien (Vorschau, Re-Encoding)
-- **Zuletzt geöffnete Dateien**: Maximale Anzahl in der Datei-Historie
+Parameter für die Neu-Encodierung an Schnittpunkten. Alle Codecs nutzen libavcodec (mpeg2video, libx264, libx265), unabhängig vom späteren Container-Format.
 
-## Encodierung
+- **Encoder-Modus verwenden**: Aktiviert die Neu-Encodierung an Schnittpunkten
+- **MPEG-2 — Qualität (qscale)**: Quantisierungsfaktor für den Re-Encoding-Abschnitt
+- **H.264/AVC** und **H.265/HEVC** — je **Voreinstellung** (libx264/libx265-Preset), **Profil** und **Qualität (CRF)**
 
-![Einstellungen — Encodierung](images/ttcutng-settings-encoding.png)
-
-- **Codec**: Auswahl zwischen MPEG-2, H.264 und H.265 für die Re-Encodierung an Schnittpunkten
-- **Qualitätsparameter**: Bitrate bzw. CRF-Wert für den Re-Encoding-Abschnitt
+Die hier gesetzten Werte sind die anwendungsweiten Vorgaben. Im [[Schnittdialog]] kann pro Schnitt davon abgewichen werden, ohne diese Vorgaben zu verändern.
 
 ## Multiplexen
 
-![Einstellungen — Multiplexen](images/ttcutng-settings-muxing.png)
+![Einstellungen — Multiplexen](images/ttcutng-settings-muxer.png)
 
-- **Ausgabeformat**: MKV (Standard, via libav matroska muxer) oder MPG (nur MPEG-2, via mplex)
-- **Kapitelmarken**: Automatische Kapitel an jedem Schnittpunkt einfügen (nur MKV)
+**Container je Codec** — Zielcontainer für MPEG-2, H.264 und H.265 getrennt wählbar (MKV via libav, MPG via mplex nur für MPEG-2).
+
+**Container-Optionen**
+
+- **MPG (mplex)** — *Mux-Ziel* (z.B. DVD mit NAV-Sektoren) und *Mux-Modus*
+- **MKV (libav)** — *Kapitel erstellen alle X Minuten*: fügt automatische Kapitelmarken im gewählten Intervall ein
+
+**Nach dem Multiplexen** — *ES-Dateien nach Mux löschen*: entfernt die temporären Elementarstrom-Dateien nach dem erfolgreichen Multiplexen.
+
+## Pfade
+
+![Einstellungen — Pfade](images/ttcutng-settings-paths.png)
+
+- **Tmp-Verzeichnis**: Verzeichnis für temporäre Dateien (Vorschau, Re-Encoding)
+- **Ausgabepfad**: Standard-Zielverzeichnis für Schnittergebnisse
+- **Logfile-Pfad**: Pfad der Logdatei (leer = Standard `~/.cache/ttcut-ng/logfile.log`)
+
+## Logging
+
+![Einstellungen — Logging](images/ttcutng-settings-logging.png)
+
+**Basis-Logging**
+
+- **Logfile erstellen**: Schreibt eine Logdatei (Pfad in der Kategorie *Pfade*)
+- **Ausgabe auf Konsole**: Meldungen zusätzlich auf der Konsole
+- **Erweiterte Meldungen**: Ausführlichere Meldungen
+
+**Erweiterte Logging-Optionen** — schaltet die `qDebug`-Trace-Ausgabe einzelner Teilsysteme frei: Video-Index, FFmpeg-Decoder, Smart-Cut-Engine, MKV-Mux, Cut-Pipeline, AV-Stream-Parser, UI-Ereignisse und libav-Decoder/Muxer. Alle Trace-Optionen sind standardmäßig aus; Fehlermeldungen werden unabhängig davon angezeigt.
 
 ---
 ◀ [[Keyboard Shortcuts]] | [[Home]] | [[Schnittdialog]] ▶

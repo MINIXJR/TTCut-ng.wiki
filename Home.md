@@ -32,7 +32,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 - [[Installation]] — Abhängigkeiten, Build, Debian-Paket
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
-- [[Einstellungen|Settings]] — Einstellungsdialog (Allgemein, Dateien, Encodierung, Muxing)
+- [[Einstellungen|Settings]] — Einstellungsdialog mit sieben Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Pfade, Logging)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
 - [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, etc.)
 - [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
