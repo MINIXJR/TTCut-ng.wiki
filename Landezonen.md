@@ -27,6 +27,19 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 5. Doppelklick auf einen Eintrag springt zum entsprechenden Frame
 6. Aus erkannten Punkten werden automatisch **Schnittvorschläge** abgeleitet und in die Schnittliste übernommen
 
+## Manuelle Marker
+
+Neben den automatisch erkannten Punkten lassen sich eigene Markierungen von Hand
+setzen. Der **Marker setzen**-Button im Hauptfenster legt an der aktuell
+angezeigten Frame-Position einen manuellen Marker an, der als **„Marker
+(manuell)"** in derselben Landezonen-Liste erscheint.
+
+Das ist nützlich für Stellen, die die automatische Erkennung nicht findet (z.B.
+ein Werbeübergang ohne Schwarzbild). Manuelle Marker werden wie erkannte Punkte
+behandelt — Doppelklick springt zum Frame, und sie fließen in die
+Schnittvorschläge ein. Manuelle Marker werden auch in der Projektdatei
+gespeichert.
+
 ## Einstellungen
 
 - **Stille — Schwellwert (dB):** Lautstärke unter der als Stille gilt (Standard: -40 dB)

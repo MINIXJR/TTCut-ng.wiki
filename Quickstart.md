@@ -87,6 +87,11 @@ Links das **Cut-Out Frame** (zeigt den Cut-Out des selektierten Schnitts), recht
 
 ![Cut-In/Cut-Out Frames und Navigation](images/ttcutng-frames.png)
 
+> **Gleichen Frame suchen:** Der **Suche**-Button unter dem Cut-Out-Frame sucht
+> ausgehend vom Cut-Out die Frame-Position im aktuellen Stream, die demselben
+> Bild entspricht. Praktisch, um an einer zweiten Stelle (oder in einer anderen
+> Aufnahme desselben Materials) den passenden Frame präzise wiederzufinden.
+
 Die **Positions-Leiste** zeigt Zeitcode, Frame-Nummer und Frame-Typ. Der Slider und die Segment-Leiste visualisieren die Schnittpunkte:
 
 ![Positions-Leiste, Slider und Segment-Anzeige](images/ttcutng-controls.png)
