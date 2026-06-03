@@ -47,4 +47,4 @@ Größere Intervalle eignen sich für lange Aufnahmen, um schnell eine bestimmte
 Die Fenstergröße wird gespeichert und beim nächsten Öffnen wiederhergestellt.
 
 ---
-◀ [[Logo-Erkennung]] | [[Home]] | [[Tastaturkürzel|Keyboard Shortcuts]] ▶
+◀ [[Logo-Erkennung]] | [[Home]] | [[Wiedergabe]] ▶

@@ -77,4 +77,4 @@ So steht das Logo beim Öffnen in TTCut-ng direkt zur Verfügung.
 - Abbruch jederzeit mit ✕-Button möglich
 
 ---
-◀ [[Zeitsprung]] | [[Home]] | [[Tastaturkürzel|Keyboard Shortcuts]] ▶
+◀ [[Landezonen]] | [[Home]] | [[Zeitsprung]] ▶

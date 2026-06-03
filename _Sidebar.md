@@ -6,6 +6,7 @@
 - [[Landezonen]]
 - [[Logo-Erkennung]]
 - [[Zeitsprung]]
+- [[Wiedergabe]]
 - [[Tastaturkürzel|Keyboard Shortcuts]]
 - [[Einstellungen|Settings]]
 - [[Schnittdialog]]

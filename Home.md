@@ -19,6 +19,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Nur-Audio-Schnitt** — separater Schnitt ohne Video mit Auswahl des Ausgabeformats (Original-ES, Matroska Audio MKA, MP3/AAC reserviert für künftige Re-Encode-Stufe)
 - **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
 - **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
+- **Wiedergabe** — Abspielen ab aktueller Position mit Play/Stop, schnellem Vor-/Rücklauf (±2×/±4×) und live mitlaufendem Timecode
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
 
 ## Workflow
@@ -31,6 +32,7 @@ DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
 
 - [[Installation]] — Abhängigkeiten, Build, Debian-Paket
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
+- [[Wiedergabe]] — Abspielen mit Play/Stop, schnellem Vor-/Rücklauf und Live-Timecode
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Einstellungen|Settings]] — Einstellungsdialog mit sieben Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Pfade, Logging)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
