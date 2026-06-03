@@ -30,7 +30,7 @@ projectx Aufnahme.ts
 ## 2. Dateien in TTCut-ng laden
 
 ```bash
-QT_QPA_PLATFORM=xcb ttcut-ng   # Unter Wayland
+ttcut-ng
 ```
 
 1. **Video öffnen**: Datei → Video öffnen → `.264` / `.265` / `.m2v` auswählen

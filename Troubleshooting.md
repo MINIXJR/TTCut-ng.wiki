@@ -2,13 +2,17 @@
 
 ## Wayland
 
-TTCut-ng benötigt das XCB-Backend unter Wayland-Systemen:
+Seit v0.71.0 läuft TTCut-ng nativ unter Wayland — die Wiedergabe nutzt ein
+in-process libmpv-Render-Backend (OpenGL), kein eingebettetes mpv-Fremdfenster
+mehr. Die früher nötige Umgebungsvariable `QT_QPA_PLATFORM=xcb` ist nicht mehr
+erforderlich.
+
+Sollte es auf einem bestimmten System dennoch zu Darstellungsproblemen kommen,
+lässt sich als Notlösung weiterhin das XCB-Backend erzwingen:
 
 ```bash
 QT_QPA_PLATFORM=xcb ttcut-ng
 ```
-
-Ohne diese Umgebungsvariable kann es zu Darstellungsproblemen oder Abstürzen kommen.
 
 ## Bekannte Limitierungen
 
@@ -26,7 +30,11 @@ Die Burst-Erkennung prüft die letzten 2 Audio-Frames am CutOut. Bei mehrfachen 
 
 ### Video-Wiedergabe-Verzögerung (H.264/H.265)
 
-Beim Abspielen von H.264/H.265 Video über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. MPEG-2 hat diese Einschränkung nicht.
+Beim erstmaligen Abspielen eines H.264/H.265-Videos über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. Seit v0.71.0 wird diese MKV zwischengespeichert: erneutes Abspielen derselben Datei startet sofort, ohne neue Verzögerung. MPEG-2 hat diese Einschränkung nicht.
+
+### Standbild-Versatz beim Stoppen (H.264/H.265/MPEG-2)
+
+Beim Stoppen der Wiedergabe kann das angezeigte Standbild um wenige Frames (~5 Frames / ~200 ms) gegenüber dem zuletzt sichtbaren Bild abweichen. Ursache ist eine feste Puffer-Tiefe des in-process libmpv-Render-Backends (seit v0.71.0, ermöglicht native Wayland-Wiedergabe): Die mpv-Wiedergabe-Uhr läuft dem tatsächlich angezeigten Bild um diesen Puffer voraus. Die Wiedergabe selbst ist flüssig, und die Schnitt-Position ist davon nicht betroffen — nur das eingefrorene Standbild. Der Versatz wurde von ursprünglich ~16 auf ~5 Frames reduziert; die verbleibenden Frames sind technisch bedingt.
 
 ### Nicht unterstützte Audio-Formate
 
@@ -51,7 +59,7 @@ TTCut-ng schreibt zwei voneinander unabhängige Log-Streams:
 Beide gleichzeitig erfassen:
 
 ```bash
-QT_QPA_PLATFORM=xcb ttcut-ng 2>&1 | tee debug.log
+ttcut-ng 2>&1 | tee debug.log
 # strukturiertes Log liegt parallel unter ~/.cache/ttcut-ng/logfile.log
 ```
 
@@ -77,7 +85,7 @@ TTCut-ng behandelt mehrere Ursachen automatisch:
 
 Falls dennoch Stutter auftritt:
 1. Einstellungen → Logging: „FFmpeg decoder information" aktivieren
-2. Debug-Log mitschneiden: `QT_QPA_PLATFORM=xcb ttcut-ng 2>&1 | tee debug.log`
+2. Debug-Log mitschneiden: `ttcut-ng 2>&1 | tee debug.log`
 3. Nach „Case A" / „Case B" im Log suchen
 4. `ffmpeg -v warning -i output.mkv -f null -` für Decoder-Warnungen
 

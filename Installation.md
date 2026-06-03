@@ -58,13 +58,15 @@ sudo dpkg -i ../ttcut-ng_*.deb
 
 ## Wayland
 
-TTCut-ng benötigt das XCB-Backend unter Wayland:
+Seit v0.71.0 läuft TTCut-ng nativ unter Wayland (in-process libmpv-Render-Backend).
+Die früher nötige Variable `QT_QPA_PLATFORM=xcb` ist nicht mehr erforderlich.
+
+Falls auf einem System dennoch Darstellungsprobleme auftreten, lässt sich als
+Notlösung weiterhin das XCB-Backend erzwingen:
 
 ```bash
 QT_QPA_PLATFORM=xcb ttcut-ng
 ```
-
-Alternativ als Desktop-Eintrag mit `Exec=env QT_QPA_PLATFORM=xcb ttcut-ng`.
 
 ---
 ◀ [[Home]] | [[Home]] | [[Quickstart]] ▶
