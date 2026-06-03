@@ -30,8 +30,21 @@ projectx Aufnahme.ts
 ## 2. Dateien in TTCut-ng laden
 
 ```bash
-ttcut-ng
+ttcut-ng                       # leer starten
+ttcut-ng film.264              # Video- oder Projektdatei direkt öffnen
+ttcut-ng --project film.ttcut  # Projektdatei laden
+ttcut-ng --help                # alle Optionen anzeigen
 ```
+
+**Kommandozeilenoptionen:**
+
+| Option | Wirkung |
+|--------|---------|
+| `<datei>` | Positionsargument: öffnet eine Video- (`.264`/`.265`/`.m2v`) oder Projektdatei (`.ttcut`) |
+| `--project <datei>` | Lädt eine `.ttcut`-Projektdatei |
+| `--help` | Zeigt die Hilfe mit allen Optionen |
+
+> Die Flags `--screenshots` und `--auto-cut` sind interne Entwickler-/QC-Optionen und nicht für den normalen Gebrauch gedacht.
 
 1. **Video öffnen**: Datei → Video öffnen → `.264` / `.265` / `.m2v` auswählen
 2. **Audio öffnen**: Datei → Audio öffnen → `.ac3` / `.mp2` auswählen
