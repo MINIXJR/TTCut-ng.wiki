@@ -42,7 +42,7 @@ Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschlie
 **Audio-Optionen**
 
 - **AC3 Kanalformat an Schnitten normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
-- **Audio-Burst-Schwellwert (dB)**: Pegelschwelle für die Erkennung von Audio-Bursts an Werbeübergängen (`0` = aus)
+- **Minimaler Burst-Sprung über der Umgebung (dB, 0 = aus)**: Wie viele Dezibel ein Audio-Fragment an einer Schnittgrenze über seiner unmittelbaren Umgebung liegen muss, damit es als Werbe-Burst gemeldet wird. Höhere Werte = unempfindlicher; `0` schaltet den Filter ab (nur die Detektor-Entscheidung zählt). Standard: 20. Ersetzt den früheren absoluten Pegel-Schwellwert.
 
 ### Audio-Sprachpräferenz
 
