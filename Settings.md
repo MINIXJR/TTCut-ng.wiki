@@ -54,6 +54,8 @@ Kommaseparierte Liste bevorzugter Audiosprachen (z.B. `deu,eng,fra`). Bestimmt d
 2. **Sprach-Präferenz** — innerhalb der Codec-Gruppe gewinnt die Sprache mit dem niedrigsten Index in der Liste
 3. **Entdeckungs-Reihenfolge** — alphabetisch nach Dateinamen
 
+**Standardspur im Ausgabe-MKV:** Alle Audiospuren werden in der fertigen MKV-Datei als Standardspur (Default-Track) markiert. Die tatsächliche Auswahl beim Abspielen überlässt TTCut-ng damit dem Player, der die Spur nach seinen eigenen Sprach- und Codec-Einstellungen wählt.
+
 Wenn das Feld leer ist, wird die System-Locale als Präferenz verwendet (bei deutschem Desktop → `deu` zuerst).
 
 **Akzeptierte Eingabeformate:**
