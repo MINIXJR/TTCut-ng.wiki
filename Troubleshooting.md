@@ -24,9 +24,16 @@ Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order 
 
 DVB-Werbe-Audio kann ~28ms vor dem Video-Übergang beginnen. An CutOut-Punkten kann ein einzelner Audio-Frame der Werbung hörbar sein. TTCut-ng zeigt ein Burst-Icon in der Cut-Liste und bietet in der Preview einen "Shift -1 Frame" Button.
 
-### Multi-Frame Audio-Burst
+### Grenzen der Burst-Erkennung
 
-Die Burst-Erkennung prüft die letzten 2 Audio-Frames am CutOut. Bei mehrfachen Burst-Frames muss mehrmals geshiftet werden.
+Die Burst-Erkennung ist ein **Hinweis, kein Urteil**. Sie meldet zuverlässig, wofür sie gebaut wurde: einen lauten Werbe-Burst, der die Schnittgrenze erreicht, während das Programm leise ist. Außerhalb dieses Falls ist ihre Auflösung begrenzt. **Eine fehlende Warnung bedeutet nicht, dass der Schnitt sauber ist** — prüfe im Zweifel die Vorschau mit den Ohren.
+
+- **Zeitliche Auflösung: ein Audioframe (32 ms bei AC3).** Ein sehr kurzer Knacks von wenigen Millisekunden geht im Mittelwert unter und wird nicht erkannt.
+- **Geprüft wird nur der äußerste Rand** (etwa 64 ms) des 200 ms langen Analysefensters: am Cut-Out die letzten beiden Audioframes, am Cut-In die ersten beiden. Ein lautes Fragment weiter innen wird nicht gemeldet — und es hebt zusätzlich den Vergleichspegel an, wodurch die Erkennung am Rand sogar *unempfindlicher* wird.
+- **Ein kurzer Knacks und ein dauerhafter Pegelsprung werden nicht unterschieden.** Beide lösen dieselbe Warnung aus.
+- **Sehr leise Bursts werden verworfen.** Unterhalb von −40 dB gilt ein Fragment als praktisch unhörbar, gleich wie stark es aus seiner Umgebung heraussticht. Reale Werbe-Bursts liegen teils nur knapp über dieser Grenze.
+
+Ein Burst, der sich über mehrere Frames erstreckt, erfordert weiterhin mehrfaches Schieben in der Vorschau — der Korrektur-Button bewegt den Schnitt um jeweils einen Videoframe.
 
 ### Video-Wiedergabe-Verzögerung (H.264/H.265)
 

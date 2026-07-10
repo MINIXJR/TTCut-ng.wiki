@@ -96,11 +96,18 @@ Die **Positions-Leiste** zeigt Zeitcode, Frame-Nummer und Frame-Typ. Der Slider 
 
 ![Positions-Leiste, Slider und Segment-Anzeige](images/ttcutng-controls.png)
 
-Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge und Audio-Drift:
+Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge, Audio-Drift und Hinweis:
 
 ![Schnittliste mit 4 Segmenten](images/ttcutng-cutlist-detail.png)
 
 Die **Audio-Drift**-Spalte zeigt den akkumulierten Audio-Frame-Boundary-Drift pro Schnitt (berechnet bei der Vorschau, bezogen auf die erste Audiospur). Vor der Vorschau steht dort "—".
+
+Die **Hinweis**-Spalte warnt vor zwei Auffälligkeiten an den Schnittgrenzen. Der Tooltip nennt jeweils die Details; treten beide zugleich auf, stehen sie nebeneinander (z.B. `Burst Ende + AC3 Ende`).
+
+| Eintrag | Bedeutung |
+|---|---|
+| `Burst Anfang` / `Burst Ende` / `Burst Anfang+Ende` | Ein lautes Audio-Fragment (Werbe-Burst) liegt am Cut-In, am Cut-Out oder an beiden. Der Tooltip nennt Pegel und Umgebungspegel in dB. Korrigieren lässt sich das in der [[Vorschau|Preview]]. Siehe [[Grenzen der Burst-Erkennung|Troubleshooting#grenzen-der-burst-erkennung]]. |
+| `AC3 Anfang` / `AC3 Ende` / `AC3 Anfang+Ende` | Das AC3-Kanalformat am Rand des Schnitts weicht vom Format des übrigen Segments ab (z.B. Stereo statt 5.1, weil der Sender zu früh umgeschaltet hat). Der Tooltip nennt den Wechsel, etwa `Audioformatwechsel am Ende: 3/2 → 2/0`. Ist [[AC3 Kanalformat normalisieren|Settings]] aktiv, ergänzt er `(Wird beim Schnitt normalisiert)`. |
 
 ### Vorschau
 

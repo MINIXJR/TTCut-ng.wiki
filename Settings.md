@@ -42,7 +42,7 @@ Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschlie
 **Audio-Optionen**
 
 - **AC3 Kanalformat an Schnitten normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
-- **Minimaler Burst-Sprung über der Umgebung (dB, 0 = aus)**: Wie viele Dezibel ein Audio-Fragment an einer Schnittgrenze über seiner unmittelbaren Umgebung liegen muss, damit es als Werbe-Burst gemeldet wird. Höhere Werte = unempfindlicher; `0` schaltet den Filter ab (nur die Detektor-Entscheidung zählt). Standard: 20. Ersetzt den früheren absoluten Pegel-Schwellwert.
+- **Minimaler Burst-Sprung über der Umgebung (dB, 0 = aus)**: Wie viele Dezibel ein Audio-Fragment an einer Schnittgrenze über seiner unmittelbaren Umgebung liegen muss, damit es als Werbe-Burst gemeldet wird. Höhere Werte = unempfindlicher. `0` schaltet die Burst-Erkennung vollständig ab — es erscheinen dann weder Icons in der Schnittliste noch Warnungen in Vorschau und Schnittdialog. Standard: 20. Siehe auch [[Grenzen der Burst-Erkennung|Troubleshooting#grenzen-der-burst-erkennung]].
 
 ### Audio-Sprachpräferenz
 
