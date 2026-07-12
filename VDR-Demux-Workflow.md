@@ -26,12 +26,12 @@ Manuell jede Aufnahme einzeln zu demuxen ist umständlich. Das Beispielskript `t
 ## Workflow
 
 ```
-VDR-Aufnahmen → Auswahldialog → ttcut-demux -e -n → ES-Dateien → TTCut-ng
+VDR-Aufnahmen → Auswahldialog → ttcut-demux -n → ES-Dateien → TTCut-ng
 ```
 
 1. **Aufnahmen suchen**: Findet alle `.rec`-Verzeichnisse im Quellpfad
 2. **Auswahldialog**: kdialog/dialog Checklist zur Auswahl (alle vorausgewählt)
-3. **Demuxen**: Für jede Aufnahme wird `ttcut-demux -e -n "Sendungsname" 00001.ts` aufgerufen
+3. **Demuxen**: Für jede Aufnahme wird `ttcut-demux -n "Sendungsname" 00001.ts` aufgerufen
 4. **Aufräumen**: Optionales Löschen unerwünschter Audio-Spuren
 5. **TTCut starten**: Optional TTCut-ng mit den demuxten Dateien starten
 
