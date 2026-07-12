@@ -151,7 +151,7 @@ Am Re-Encode→Stream-Copy Übergang zeigen 2-3 Frames (~80-120ms) leichte Artef
 
 ```bash
 # PAFF-Streams mit ttcut-demux demuxen
-ttcut-demux -e -n "Filmname" /pfad/zum/recording.ts
+ttcut-demux -n "Filmname" /pfad/zum/recording.ts
 
 # Ergebnis: Filmname.264 + Filmname.info + Audio-Dateien
 # .info enthält: frame_rate=25/1, av_offset_ms, Audio-Sprachen

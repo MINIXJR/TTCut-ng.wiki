@@ -69,12 +69,12 @@ Die erkannten Szenenwechsel erscheinen in der Landezonen-Liste und können über
 
 ## Defekte Frames (Extra-Frames)
 
-Bei defekten DVB-Aufnahmen kann `ttcut-demux` Extra-Frames per PTS-Analyse erkennen. Diese werden in der `.info`-Datei gespeichert und beim Öffnen des Videos als Landezonen importiert.
+`ttcut-demux` erkennt Bilder mit doppelter PTS per PTS-Analyse. Diese werden in der `.info`-Datei gespeichert und beim Öffnen des Videos als Landezonen importiert. Doppelte PTS haben zwei mögliche Ursachen: legitime Feldpaar-Bilder (MPEG-2 field-picture-Encoding) oder TS-Korruption.
 
 - **Erkennung:** Frames mit halbem PTS-Abstand (off-grid im PTS-Raster) werden als Extra-Frames identifiziert
-- **Gruppierung:** Einzelne Extra-Frames werden zu Defect Regions zusammengefasst (Einstellungen: Gruppierung und Vorlauf, siehe unten)
-- **Audio-Korrektur:** TTCut-ng korrigiert die Audio-Schnittzeiten automatisch (`(frame - extras_vor_frame) / fps`)
-- **Beim Schnitt:** Der MPEG-2 Cutter entfernt Extra-Frames aus der geschnittenen ES
+- **Klassifikation:** Beim Öffnen gleicht TTCut-ng die Positionen mit dem eigenen MPEG-2-Parser ab. Vom Parser bestätigte Feldpaare werden still importiert und als „Feldpaare:" beschriftet; nur unbestätigte Positionen (mögliche TS-Korruption) erscheinen als „Defekt:" mit Warndialog
+- **Gruppierung:** Einzelne Extra-Frames werden zu Regionen zusammengefasst (Einstellungen: Gruppierung und Vorlauf, siehe unten)
+- **Audio-Korrektur:** TTCut-ng korrigiert die Audio-Schnittzeiten automatisch (`(frame - extras_vor_frame) / fps`). Die Extra-Frames selbst bleiben im Video enthalten — korrigiert wird nur die Zeitrechnung für den Audio-Schnitt
 
 ### Einstellungen (Defekte Frames)
 

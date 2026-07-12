@@ -9,7 +9,7 @@ DVB-Aufnahmen liegen als MPEG-TS (Transport Stream) vor. TTCut-ng arbeitet mit E
 ### H.264/H.265 (empfohlen: ttcut-demux)
 
 ```bash
-ttcut-demux -e Aufnahme.ts
+ttcut-demux Aufnahme.ts
 ```
 
 Erzeugt:
@@ -25,7 +25,7 @@ Siehe [[ttcut-demux]] für alle Optionen.
 projectx Aufnahme.ts
 ```
 
-> **Hinweis:** ProjectX erzeugt keine `.info`-Datei. Funktionen wie A/V-Sync-Korrektur stehen ohne `.info` nicht zur Verfügung. `ttcut-demux -e` wird auch für MPEG-2 empfohlen.
+> **Hinweis:** ProjectX erzeugt keine `.info`-Datei. Funktionen wie A/V-Sync-Korrektur stehen ohne `.info` nicht zur Verfügung. `ttcut-demux` wird auch für MPEG-2 empfohlen.
 
 ## 2. Dateien in TTCut-ng laden
 

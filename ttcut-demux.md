@@ -5,14 +5,16 @@ Demux-Tool für H.264/H.265 TS-Dateien und empfohlene Alternative zu ProjectX f�
 ## Verwendung
 
 ```bash
-ttcut-demux -e Aufnahme.ts
+ttcut-demux Aufnahme.ts
 ```
+
+ttcut-demux extrahiert Elementary Streams (Video + Audio + Untertitel + `.info`-Metadaten) — das ist der einzige Betriebsmodus.
 
 ### Optionen
 
 | Option | Beschreibung |
 |--------|-------------|
-| `-e` | Elementary Streams extrahieren (für TTCut-Workflow) |
+| `-e` | Ohne Funktion — ES-Extraktion ist der Standard. Wird aus Kompatibilität zu bestehenden Skripten weiter akzeptiert. |
 | `-A` | AC3-Header-Reparatur deaktivieren (Standard: aktiv) |
 | `-n NAME` | Ausgabe-Basisnamen setzen (Standard: Eingabedateiname) |
 | `-h` | Zeigt die Hilfe an |
@@ -20,20 +22,17 @@ ttcut-demux -e Aufnahme.ts
 ### Beispiele
 
 ```bash
-# MKV-Ausgabe (Standard)
-ttcut-demux input.ts
-
 # Elementary Streams extrahieren
-ttcut-demux -e input.ts output_dir/
+ttcut-demux input.ts output_dir/
 
 # VDR-Aufnahme (Multi-File wird automatisch erkannt)
-ttcut-demux -e /video/rec/00001.ts .
+ttcut-demux /video/rec/00001.ts .
 
 # VDR-Aufnahme mit benutzerdefiniertem Ausgabenamen
-ttcut-demux -e -n Tatort /video/rec/00001.ts output_dir/
+ttcut-demux -n Tatort /video/rec/00001.ts output_dir/
 
-# ES ohne AC3-Header-Reparatur
-ttcut-demux -eA input.ts output_dir/
+# Ohne AC3-Header-Reparatur
+ttcut-demux -A input.ts output_dir/
 ```
 
 ### Ausgabedateien
@@ -48,7 +47,7 @@ Aufnahme.info         # Metadaten
 Aufnahme.logo.pgm     # markad Senderlogo (falls vorhanden)
 ```
 
-Im ES-Modus extrahiert ttcut-demux auch vorhandene Untertitelspuren: Text-Untertitel werden als `<Basename>_<lang>.srt` geschrieben, DVB-Bitmap-Untertitel als `<Basename>_<lang>.sup`.
+Vorhandene Untertitelspuren werden mit extrahiert: Text-Untertitel als `<Basename>_<lang>.srt`, DVB-Bitmap-Untertitel als `<Basename>_<lang>.sup`.
 
 Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`, `Tatort.logo.pgm`.
 
@@ -76,7 +75,7 @@ Wenn die Eingabedatei dem VDR-Namensschema entspricht, erkennt ttcut-demux autom
 
 ```bash
 # Einfach das erste Segment übergeben — der Rest wird automatisch gefunden
-ttcut-demux -e -n Tatort /video/Tatort/2025-01-15.20.15.rec/00001.ts output/
+ttcut-demux -n Tatort /video/Tatort/2025-01-15.20.15.rec/00001.ts output/
 ```
 
 Ausgabe:
@@ -106,7 +105,7 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 | A/V-Offset | Audio-Video Sync-Offset in Millisekunden |
 | Duration Mismatch | Unterschied zwischen Video- und Audio-Dauer |
 | VDR Marks | Markierungen aus `.marks`-Datei (falls vorhanden) |
-| Extra-Frames | Defekte Frame-Indices aus PTS-Analyse (falls erkannt) |
+| Extra-Frames | Frame-Indices mit doppelter PTS aus der PTS-Analyse — Feldpaar-Bilder oder TS-Korruption (falls erkannt) |
 
 ## Interne Tools
 
@@ -114,7 +113,7 @@ ttcut-demux nutzt intern zwei weitere Tools die automatisch mitinstalliert werde
 
 | Tool | Aufgabe |
 |------|---------|
-| **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames via PTS-Grid-Analyse. Extra-Frames entstehen durch TS-Korruption und inflationieren die Frame-Anzahl. Die erkannten Frame-Indices werden in der `.info`-Datei gespeichert (`es_extra_frames`), damit TTCut-ng die Audio-Schnittzeiten korrekt berechnen kann. |
+| **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Frame-Indices werden in der `.info`-Datei gespeichert (`es_extra_frames`); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. |
 | **ttcut-ac3fix** | Repariert defekte AC3-Header in DVB-Streams. Einige Sender senden inkonsistente `acmod`-Felder. Das Tool erkennt und korrigiert dies automatisch (kann mit `-A` deaktiviert werden). |
 
 Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.

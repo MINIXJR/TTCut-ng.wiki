@@ -102,9 +102,9 @@ Falls dennoch Stutter auftritt:
 
 ### A/V Desync bei defekten MPEG-2 Aufnahmen
 
-Defekte DVB-Aufnahmen können Extra-Frames enthalten (Frames mit anomaler PTS). Diese verursachen A/V-Desync, weil die Video-Frame-Anzahl nicht der realen Zeitdauer entspricht.
+DVB-Aufnahmen können Extra-Frames enthalten (Bilder mit doppelter PTS) — legitime Feldpaar-Bilder oder TS-Korruption. In beiden Fällen entspricht die Video-Frame-Anzahl nicht der realen Zeitdauer, was ohne Korrektur A/V-Desync verursacht.
 
-**Lösung:** `ttcut-demux` mit der Option `-e` verwenden — erkennt Extra-Frames automatisch per PTS-Analyse und speichert sie in der `.info`-Datei. TTCut-ng liest die Extra-Frame-Liste und korrigiert die Audio-Schnittzeiten automatisch.
+**Lösung:** `ttcut-demux` verwenden — erkennt Extra-Frames automatisch per PTS-Analyse und speichert sie in der `.info`-Datei. TTCut-ng klassifiziert die Positionen beim Öffnen (bestätigte Feldpaare: stiller Import als „Feldpaare:"; unbestätigte: „Defekt:"-Warnung) und korrigiert die Audio-Schnittzeiten automatisch.
 
 Falls der A/V-Sync trotzdem nicht stimmt:
 1. Prüfen ob die `.info`-Datei `es_extra_frames=...` enthält

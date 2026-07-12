@@ -25,7 +25,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 ## Workflow
 
 ```
-DVB-Aufnahme (TS) → ttcut-demux -e → ES-Dateien + .info → TTCut-ng → MKV
+DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 ```
 
 ## Wiki-Inhalt

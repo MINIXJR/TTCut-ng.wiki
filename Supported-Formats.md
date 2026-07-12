@@ -6,8 +6,8 @@ TTCut-ng arbeitet ausschließlich mit **Elementary Streams** (demuxte A/V-Dateie
 
 | Preprocessing | Tool |
 |--------------|------|
-| MPEG-2 | ProjectX oder `ttcut-demux -e` |
-| H.264/H.265 | `ttcut-demux -e` (empfohlen) |
+| MPEG-2 | ProjectX oder `ttcut-demux` |
+| H.264/H.265 | `ttcut-demux` (empfohlen) |
 
 ## Video-Codecs
 

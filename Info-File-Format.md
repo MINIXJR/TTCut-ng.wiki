@@ -99,7 +99,7 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 | `first_video_pts` | Float | Erster Video-PTS (in Sekunden) |
 | `first_audio_pts` | Float | Erster Audio-PTS (in Sekunden) |
 | `audio_trimmed_ms` | Integer | Audio-Trim am Anfang für A/V-Sync (ms) |
-| `video_duration_ms` | Integer | Video-Gesamtdauer (ms) |
+| `video_duration_ms` | Integer | Video-Gesamtdauer (ms), gemessen aus der Video-PTS-Spanne: erstes dekodierbares Bild bis letzte PTS plus eine Frame-Dauer (nicht die Container-Dauer) |
 | `audio_duration_ms` | Integer | Audio-Gesamtdauer (ms) |
 | `duration_drift_ms` | Integer | Differenz Video- minus Audio-Dauer (ms) |
 | `drift_rate_ms_per_min` | Float | Drift-Rate pro Minute (ms/min) |
@@ -176,7 +176,7 @@ Wird von ttcut-demux erzeugt wenn Stream-Integritätsprobleme erkannt wurden.
 |------|---------|-------------|
 | `es_extra_frames` | `5842,5843,10652` | Kommaseparierte Liste der Extra-Frame-Indices |
 
-Extra-Frames entstehen durch TS-Korruption und haben im PTS-Grid eine halbe Frame-Dauer. TTCut-ng nutzt diese Information um Audio-Schnittzeiten zu korrigieren und bietet den Import als gruppierte Landezonen an.
+Extra-Frames sind Bilder mit doppelter PTS (halbe Frame-Dauer im PTS-Grid) — entweder legitime Feldpaar-Bilder (MPEG-2 field-picture-Encoding) oder Folge von TS-Korruption. TTCut-ng gleicht die Positionen beim Öffnen mit dem eigenen MPEG-2-Parser ab: bestätigte Feldpaare werden still importiert („Feldpaare:"), nur unbestätigte Positionen erscheinen als „Defekt:"-Warnung. Die Information korrigiert die Audio-Schnittzeiten; der Import als gruppierte Landezonen wird angeboten.
 
 **Audio-Lücken:**
 
