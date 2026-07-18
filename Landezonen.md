@@ -17,6 +17,8 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Seitenverhältnis | 4:3 ↔ 16:9 Wechsel (nur MPEG-2) | Video |
 | Pillarbox | 4:3 Inhalt in 16:9 Container (schwarze Balken links/rechts) | Video |
 | Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
+| Videoverlust / Signalverlust | Bildlücken durch TS-Korruption oder Signalausfall (ttcut-demux-Reparatur) | Video/Audio |
+| Bildstörungen | Erhaltene, aber als beschädigt erkannte Bildbereiche (ttcut-demux-Reparatur) | Video |
 
 ## Verwendung
 
@@ -82,6 +84,16 @@ Die erkannten Szenenwechsel erscheinen in der Landezonen-Liste und können über
 |-------------|-------------|----------|
 | Gruppierung (Sekunden) | Max. Abstand zwischen Extra-Frames für eine Region | 5 |
 | Vorlauf (Sekunden) | Zeitliche Verschiebung des Regionsstarts nach vorn | 2 |
+
+## Videoverlust und Bildstörungen (Demux-Defektreparatur)
+
+`ttcut-demux` erkennt und repariert beim Demux Löcher aus TS-Paket-Korruption oder VDR-Signalverlust (siehe [[ttcut-demux]], Abschnitt „Defekt-Erkennung und -Reparatur"). Die gefundenen Bereiche werden beim Öffnen des Videos automatisch als Landezonen importiert:
+
+- **„Videoverlust: X–Y (T s) — Audio angepasst"**: An dieser Stelle fehlen Videobilder; die Audiospur wurde bereits passend gekürzt, damit Bild und Ton synchron bleiben.
+- **„Signalverlust-Ende (≈T s fehlen)"**: Zusätzlicher Marker am Ende einer größeren Lücke (über 2 Sekunden), damit auch das Ende eines längeren Signalausfalls als eigener Punkt sichtbar ist.
+- **„Bildstörungen: X–Y"**: Bildbereich ist vorhanden, wurde aber beim Demux als beschädigt erkannt (z.B. sichtbare Blockartefakte).
+
+Diese Marker sind reine Information — sie leiten keine automatischen Schnittvorschläge ab, helfen aber, beschädigte Stellen beim Sichten schnell zu finden.
 
 ## Schnittvorschläge
 

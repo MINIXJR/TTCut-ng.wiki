@@ -107,6 +107,37 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 | VDR Marks | Markierungen aus `.marks`-Datei (falls vorhanden) |
 | Extra-Frames | Frame-Indices mit doppelter PTS aus der PTS-Analyse — Feldpaar-Bilder oder TS-Korruption (falls erkannt) |
 
+## Defekt-Erkennung und -Reparatur
+
+Beschädigte Aufnahmen — etwa durch TS-Paket-Korruption oder einen VDR-Signalverlust an einer Segmentgrenze — erkennt und repariert `ttcut-demux` automatisch beim Demux, statt sie unbemerkt durchzureichen.
+
+### Was passiert
+
+ttcut-demux sucht in allen Segmenten der Aufnahme (bei VDR-Mehrteil-Aufnahmen auch an den Segmentnähten) nach Zeitstempel-Sprüngen im Video- und Audiostrom. Wird ein Loch gefunden, wird es zeitachsen-treu repariert:
+
+- **Reines Audioloch** (z.B. kurzer Empfangsaussetzer nur im Ton): Es wird passgenau Stille eingefügt — mit der korrekten Kanalbelegung der Aufnahme (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
+- **Videoloch** (Bilder fehlen, meist bei Signalverlust): Der entsprechende Audio-Abschnitt wird herausgeschnitten, damit Bild und Ton weiterhin synchron bleiben.
+
+Die Reparatur arbeitet ohne erneutes Kodieren (Stream-Copy) — erhaltene Audio-Abschnitte bleiben bitgenau unverändert, nur an den Lochstellen wird geschnitten bzw. Stille eingefügt.
+
+### Meldungen und .info-Felder
+
+Jede gefundene und reparierte Stelle wird in der .info-Datei vermerkt:
+
+| Feld | Bedeutung |
+|------|-----------|
+| `es_missing_frames` / `es_missing_ranges` | Video-Bildlücken (Frame-Bereiche, die in der Aufnahme fehlen) |
+| `corrupt_frame_ranges` | Bildbereiche, die zwar vorhanden, aber als beschädigt erkannt sind |
+| `audio_N_silence_ms` / `audio_N_removed_ms` | Pro Audiospur: wie viel Stille eingefügt bzw. wie viel Audio entfernt wurde |
+
+Zusätzlich prüft ttcut-demux die Gesamtzahl der Bilder im Ergebnis gegen die erwartete Anzahl und warnt laut, falls ein stilles Loch (ohne erkennbaren Zeitstempel-Sprung) übrig geblieben sein sollte.
+
+### Anzeige in TTCut-ng
+
+Beim Öffnen des Videos importiert TTCut-ng diese Bereiche automatisch als [[Landezonen]] — siehe dort den Abschnitt „Videoverlust und Bildstörungen" für die genauen Marker-Texte und ihre Bedeutung.
+
+Bei sauberen, unbeschädigten Aufnahmen ändert sich nichts — die Erkennung findet nichts und die Ausgabe ist byte-identisch zu einer Aufnahme ohne diese Prüfung.
+
 ## Interne Tools
 
 ttcut-demux nutzt intern zwei weitere Tools die automatisch mitinstalliert werden:
