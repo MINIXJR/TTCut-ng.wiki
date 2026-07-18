@@ -20,6 +20,10 @@ QT_QPA_PLATFORM=xcb ttcut-ng
 
 Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order CutIn über die Stream-Copy-Grenze verschiebt) können bis zu `reorder_delay` Frames (~3-4 Frames / ~120-160ms) vom vorherigen Segment sichtbar sein. Dies betrifft nur Streams ohne IDR-Frames an den Schnittpunkten und ist visuell kaum wahrnehmbar.
 
+### Schnittpunkt-Artefakte bei Aufnahmen ohne IDR-Frames (H.264/H.265)
+
+Bei Streams, die keine IDR-Frames enthalten (gemessen an Das Erste HD und ONE HD, 720p50 — dort fand sich in den geprüften Aufnahmen kein einziger IDR), können unmittelbar am Übergang vom neu kodierten Schnittanfang zur Stream-Kopie wenige Frames fehlerhaft sein: Bei H.264 sind bis zu 3–4 Frames (~60–120 ms) sichtbar gestört, bei H.265 fehlen die entsprechenden Frames stattdessen ganz. Ursache sind Bildreferenzen des ersten kopierten Keyframes auf Material vor der Schnittstelle, die nach dem Übergang nicht mehr existieren. Betroffen ist nur der unmittelbare Schnittpunkt; der Rest des Segments ist bit-identisch zur Quelle. Ein Fix ist in Arbeit.
+
 ### Audio-Boundary-Burst
 
 DVB-Werbe-Audio kann ~28ms vor dem Video-Übergang beginnen. An CutOut-Punkten kann ein einzelner Audio-Frame der Werbung hörbar sein. TTCut-ng zeigt ein Burst-Icon in der Cut-Liste und bietet in der Preview einen "Shift -1 Frame" Button.
@@ -115,9 +119,9 @@ Falls der A/V-Sync trotzdem nicht stimmt:
 
 Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN (übersprungen). Ursache: die Extra-Frames verursachen eine Frame-Zählung-Divergenz zwischen mkvmerge (Referenz-MKV) und TTCut-ng. Der visuelle Vergleich ist in diesem Fall nicht zuverlässig möglich. Alle anderen Tests (A/V Sync, PTS, Duration, Waveform) funktionieren korrekt.
 
-### PAFF Smart Cut: Kurzfristiges Artefakt am Schnittpunkt (1080i50)
+### PAFF Smart Cut: Kurzfristiges Artefakt am Schnittpunkt (1080i)
 
-Bei H.264 PAFF-Quellen (1080i50, z.B. kabel eins, ProSieben) können 2-3 Frames (~80-120ms) am Re-Encode→Stream-Copy Übergang leichte visuelle Artefakte zeigen. Danach ist der Stream bit-identisch mit dem Original.
+Bei H.264 PAFF-Quellen (1080i, getestet mit DF1 HD) können 2-3 Frames (~80-120ms) am Re-Encode→Stream-Copy Übergang leichte visuelle Artefakte zeigen. Danach ist der Stream bit-identisch mit dem Original.
 
 **Ursache:** x264 produziert MBAFF-Ausgabe (frame-basiertes Interlacing), die Quell-Streams sind aber PAFF (field-basiertes Interlacing). Am Übergang hat der Decoder MBAFF-Referenzen im DPB, die PAFF-B-Frames erwarten aber PAFF-Referenzen. Nach 3 Frames hat der DPB die MBAFF-Frames verdrängt und alles ist korrekt.
 
