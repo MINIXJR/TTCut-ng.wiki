@@ -17,7 +17,7 @@ Für H.264/H.265 muss hierfür eine temporäre MKV-Datei erzeugt werden (Video-E
 
 ## Audio-Burst-Warnung
 
-Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragment an einer Schnittgrenze), zeigt die Vorschau eine Warnung an. Ein Burst kann sowohl am Cut-Out als auch am Cut-In auftreten. Mit dem Korrektur-Button lässt sich der betroffene Schnittpunkt um einen Frame verschieben, um den Burst zu vermeiden: bei einem Burst am Cut-Out heißt der Button **Shift -1 Frame**, bei einem Burst am Cut-In **Shift +1 Frame**.
+Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragment an einer Schnittgrenze), zeigt die Vorschau eine Warnung an. Ein Burst kann sowohl am Cut-Out als auch am Cut-In auftreten. Die Warnung steht in einer eigenen Zeile unterhalb der Bedienleiste und nennt den gemessenen Pegel. Rechts daneben steht der Knopf **1 Frame**: Er verschiebt den betroffenen Schnittpunkt um einen Frame, um den Burst zu vermeiden — bei einem Burst am Cut-In nach hinten (Pfeil nach rechts), bei einem Burst am Cut-Out nach vorn (Pfeil nach links). Der Tooltip des Knopfes nennt den betroffenen Schnittpunkt und die Richtung.
 
 ## AC3-Normalisierung
 
