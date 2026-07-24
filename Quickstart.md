@@ -112,7 +112,8 @@ Die **Hinweis**-Spalte warnt vor zwei Auffälligkeiten an den Schnittgrenzen. De
 ### Vorschau
 
 - **Einzelner Schnitt**: Schnitt in der Liste anklicken → **Vorschau** Button
-- **Play-Button** (▶): In der Positions-Leiste → spielt ab aktueller Position mit Audio (via mpv)
+- Die Vorschau öffnet mit einem Standbild, **Start** spielt ab. **Vor** wechselt zum nächsten Schnitt und spielt ihn gleich ab; **Zurück** springt an den Anfang und beim nächsten Klick zum vorherigen Schnitt, beides als Standbild. Am Ende eines Clips bleibt das Bild auf dem letzten Frame stehen. Einzelheiten: [[Vorschau|Preview]]
+- Die Wiedergabe im Hauptfenster ist unter [[Wiedergabe]] beschrieben
 
 ## 4. Schneiden und MKV erzeugen
 

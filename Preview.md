@@ -6,14 +6,37 @@ Die Vorschau-Funktion ermöglicht es, Schnitte vor dem endgültigen Schneidvorga
 
 1. Schnitt in der Schnittliste auswählen
 2. **Vorschau** klicken
-3. Der ausgewählte Schnitt wird temporär geschnitten und in mpv abgespielt
-4. Mit **Zurück** / **Vor** kann zwischen den Schnitten navigiert werden
+3. Der ausgewählte Schnitt wird temporär geschnitten; die Vorschau öffnet sich und zeigt den ersten Frame als Standbild
+4. **Start** spielt den Clip ab, mit Audio (via mpv)
 
-## Play-Button
+## Bedienleiste
 
-Der Play-Button (▶) in der Positions-Leiste spielt ab der aktuellen Position mit Audio ab (via mpv).
+Die Leiste unter dem Vorschau-Bild enthält von links nach rechts:
 
-Für H.264/H.265 muss hierfür eine temporäre MKV-Datei erzeugt werden (Video-ES + Audio → MKV). Dies verursacht eine kurze Verzögerung vor der Wiedergabe.
+| Element | Funktion |
+|---------|----------|
+| Auswahlliste | Wählt den Schnitt aus; der gewählte Clip wird geladen und abgespielt |
+| ◀ Zurück | Zurück zum Anfang, bei erneutem Klick zum vorherigen Schnitt (siehe unten) |
+| ▶ Start / ⏹ Stop | Wiedergabe starten; während der Wiedergabe Pause (der Knopf wechselt Text und Symbol) |
+| Vor ▶ | Zum nächsten Schnitt; dieser wird geladen und abgespielt |
+| Beenden | Schließt die Vorschau |
+
+## Navigation zwischen den Schnitten
+
+**Vor** wechselt zum nächsten Schnitt und spielt ihn sofort ab — dasselbe gilt, wenn ein Schnitt über die Auswahlliste gewählt wird.
+
+**Zurück** arbeitet in zwei Stufen, wie die Sprungtaste an einem CD-Spieler:
+
+1. Der erste Klick springt an den **Anfang des aktuellen Clips**
+2. Steht die Wiedergabe schon am Anfang, führt der nächste Klick zum **vorherigen Schnitt**
+
+Beide Stufen zeigen ein Standbild — **Zurück** startet nie von selbst die Wiedergabe. So hängt die Wirkung des Knopfes nicht davon ab, an welcher Stelle die Wiedergabe gerade steht. Zum Hören genügt danach ein Klick auf **Start**.
+
+Beim ersten Schnitt bleibt **Zurück** benutzbar: Der Sprung an den Anfang ist dort genauso nützlich, ein Weiterspringen gibt es naturgemäß nicht.
+
+## Ende der Wiedergabe
+
+Läuft ein Clip durch, bleibt das Bild auf dem **letzten Frame** stehen. So lässt sich das Ende einer Schnittnaht in Ruhe betrachten. Ein Klick auf **Start** spielt den Clip erneut von vorn ab.
 
 ## Audio-Burst-Warnung
 
@@ -22,6 +45,10 @@ Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragm
 ## AC3-Normalisierung
 
 In der Vorschau wird die AC3-Kanalformat-Normalisierung angewendet, sofern in den [[Einstellungen|Settings]] aktiviert. So sieht und hört man genau das, was der finale Schnitt produzieren wird.
+
+---
+
+Die Wiedergabe im Hauptfenster ist unter [[Wiedergabe]] beschrieben.
 
 ---
 ◀ [[Schnittdialog]] | [[Home]] | [[Smart Cut]] ▶
