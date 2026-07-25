@@ -2,7 +2,7 @@
 
 Der Schnittdialog wird über **Audio/Video schneiden** in der Schnittliste geöffnet. Er enthält zwei Tabs mit den Schnittparametern. Am unteren Rand zeigt er den freien Speicherplatz auf der Root- und der Zielpartition an.
 
-Ein **Auf Standard zurücksetzen**-Knopf stellt die Vorgabewerte des Dialogs wieder her.
+Ein **Auf Standard zurücksetzen**-Knopf stellt die Vorgabewerte des Dialogs wieder her. Rechts unten liegen **Abbrechen** und **Starten**; **Starten** ist die vorbelegte Aktion und wird auch von der Eingabetaste (Enter) ausgelöst.
 
 ## Schnitt
 

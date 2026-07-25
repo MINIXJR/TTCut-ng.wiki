@@ -4,6 +4,8 @@ Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet. Eine 
 
 Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschließlich die Werte der aktuellen Kategorie auf die Vorgaben zurücksetzt.
 
+Unten im Dialog liegen **Speichern** und **Abbrechen**. **Speichern** übernimmt alle Änderungen sofort — einen getrennten Übernehmen-Schritt gibt es nicht — und schließt den Dialog; **Abbrechen** (ebenso die Esc-Taste) verwirft sie. Die Eingabetaste (Enter) speichert bewusst **nicht**, damit ein Enter beim Bearbeiten eines Feldes nicht versehentlich den ganzen Dialog beendet; zum Speichern den **Speichern**-Knopf anklicken.
+
 ## Navigation
 
 ![Einstellungen — Navigation](images/ttcutng-settings-navigation.png)

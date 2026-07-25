@@ -21,6 +21,8 @@ Die Leiste unter dem Vorschau-Bild enthält von links nach rechts:
 | Vor ▶ | Zum nächsten Schnitt; dieser wird geladen und abgespielt |
 | Beenden | Schließt die Vorschau |
 
+Die Eingabetaste (Enter) löst **Start/Stop** aus.
+
 ## Navigation zwischen den Schnitten
 
 **Vor** wechselt zum nächsten Schnitt und spielt ihn sofort ab — dasselbe gilt, wenn ein Schnitt über die Auswahlliste gewählt wird.
