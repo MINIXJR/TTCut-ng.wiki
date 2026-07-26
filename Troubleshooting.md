@@ -22,7 +22,28 @@ Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order 
 
 ### Schnittpunkt-Artefakte bei Aufnahmen ohne IDR-Frames (H.264/H.265)
 
-Bei Streams, die keine IDR-Frames enthalten (gemessen an Das Erste HD und ONE HD, 720p50 — dort fand sich in den geprüften Aufnahmen kein einziger IDR), können unmittelbar am Übergang vom neu kodierten Schnittanfang zur Stream-Kopie wenige Frames fehlerhaft sein: Bei H.264 sind bis zu 3–4 Frames (~60–120 ms) sichtbar gestört, bei H.265 fehlen die entsprechenden Frames stattdessen ganz. Ursache sind Bildreferenzen des ersten kopierten Keyframes auf Material vor der Schnittstelle, die nach dem Übergang nicht mehr existieren. Betroffen ist nur der unmittelbare Schnittpunkt; der Rest des Segments ist bit-identisch zur Quelle. Ein Fix ist in Arbeit.
+Bei Streams ohne IDR-Frames (gemessen an Das Erste HD und ONE HD, 720p50 —
+dort fand sich in den geprüften Aufnahmen kein einziger IDR) waren früher
+unmittelbar am Übergang vom neu kodierten Schnittanfang zur Stream-Kopie
+wenige Bilder betroffen: bei H.264 3–4 sichtbar gestörte Bilder
+(~60–120 ms), bei H.265 fehlten die entsprechenden Bilder ganz
+(~100–200 ms Standbild). Ursache waren Bildreferenzen des ersten kopierten
+Keyframes auf Material vor der Schnittstelle.
+
+**Beides ist behoben.** Bei H.264 wird die Naht an solchen Stellen so
+aufbereitet, dass die Referenzen aufgehen; bei H.265 bleibt das Bildfenster
+nach der Naht erhalten (siehe [[Smart Cut|Smart-Cut]], Abschnitt
+„Segment-Transitionen").
+
+Zwei Randfälle bleiben:
+
+- **H.265:** Lässt sich die Quelle nicht zur Deckung bringen, schneidet
+  TTCut-ng wie früher und meldet die betroffene Naht im Schnitt-Fortschritt.
+  Dort — und nur dort — bleibt das kurze Standbild.
+- **H.264:** Auf Material mit regelmäßigen Referenz-Umschaltungen kann pro
+  Naht eine `mmco: unref short failure`-Zeile im Decoder-Log stehen. Sie ist
+  harmlos: die Referenzkette setzt an dieser Stelle neu auf, das Bild ändert
+  sich dadurch nicht.
 
 ### Audio-Boundary-Burst
 
@@ -111,9 +132,25 @@ DVB-Aufnahmen können Extra-Frames enthalten (Bilder mit doppelter PTS) — legi
 **Lösung:** `ttcut-demux` verwenden — erkennt Extra-Frames automatisch per PTS-Analyse und speichert sie in der `.info`-Datei. TTCut-ng klassifiziert die Positionen beim Öffnen (bestätigte Feldpaare: stiller Import als „Feldpaare:"; unbestätigte: „Defekt:"-Warnung) und korrigiert die Audio-Schnittzeiten automatisch.
 
 Falls der A/V-Sync trotzdem nicht stimmt:
-1. Prüfen ob die `.info`-Datei `es_extra_frames=...` enthält
+1. Prüfen ob die `.info`-Datei `es_doubled_pts_aus=...` enthält (bei älteren Demux-Ergebnissen hieß das Feld `es_extra_frames`)
 2. `ttcut-quality-check` mit `--info` ausführen — A/V Sync sollte ≤ 50ms sein
 3. Der Defect Regions Test zeigt welche Extra-Frames im Schnitt enthalten sind
+
+### Warnung „Stream Integrity Warning" beim Öffnen
+
+Meldet TTCut-ng beim Öffnen eine Anzahl Dekodierungsfehler mit einer Liste
+betroffener Regionen, stammt diese Angabe aus der `.info`-Datei einer
+**älteren** `ttcut-demux`-Version — aktuelle Fassungen schreiben das
+zugehörige Feld nicht mehr, der Hinweis erscheint also nur bei alten
+Demux-Ergebnissen.
+
+Der empfohlene Weg ist, die Aufnahme mit dem aktuellen `ttcut-demux` neu zu
+demuxen: es erkennt Lücken aus TS-Korruption und Signalverlust und repariert
+sie zeitachsen-treu (siehe [[ttcut-demux]]). Über **Als Landezonen
+übernehmen** lassen sich die gemeldeten Stellen alternativ direkt in die
+[[Landezonen]] importieren, um sie beim Schneiden gezielt anzusteuern.
+
+![Warnung zur Stream-Integrität](images/ttcutng-integrity-warning.png)
 
 ### Quality-Check: Visual WARN bei defekten Streams
 

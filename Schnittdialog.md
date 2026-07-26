@@ -47,5 +47,12 @@ Nach dem Klick auf **Starten**:
 
 Ein Fortschrittsbalken zeigt den Status an.
 
+Zum Schluss meldet ein Dialog den Ausgabepfad und die Längen: die Dauer der
+Quelle, die Dauer des Ergebnisses und wie viel dazwischen weggefallen ist. So
+lässt sich ohne Nachmessen prüfen, ob ungefähr die erwartete Menge entfernt
+wurde. Bei einem reinen Audio-Schnitt erscheint dieselbe Angabe.
+
+![Meldung nach dem Schnitt](images/ttcutng-cut-complete.png)
+
 ---
 ◀ [[Einstellungen|Settings]] | [[Home]] | [[Unterstützte Formate|Supported Formats]] ▶

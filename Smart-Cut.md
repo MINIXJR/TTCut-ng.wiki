@@ -91,15 +91,42 @@ An jeder Transition von Re-Encode zu Stream-Copy:
 2. **SPS/PPS** werden geschrieben — Parameter Sets für das nächste Segment
 3. **SPS-Inline-Patching**: `max_num_reorder_frames` wird in kopierten SPS-NALs gepatcht
 
-### B-Frame Reorder Boundary Crossing
+#### H.265: Bilder direkt nach der Naht bleiben erhalten
 
-Bei Streams mit B-Frame Reorder Delay kann der Display-Order CutIn über die Stream-Copy-Grenze (Keyframe) hinaus verschoben werden. Dies wird durch zwei Cases behandelt:
+Viele HD-Sender senden H.265 mit offenen GOPs: der Keyframe ist ein CRA-Bild,
+und die unmittelbar danach folgenden Bilder (RASL) greifen auf Material vor
+dem Keyframe zurück. Setzt man die Naht dort an, verwirft ein regelkonformer
+Decoder genau diese Bilder — sichtbar als kurzes Standbild von etwa 100 bis
+200 Millisekunden an jedem Schnitt.
 
-**Case A** (`realStartAU == streamCopyLimit`): Die Re-Encode-Range wird zum nächsten Keyframe erweitert. Stream-Copy beginnt ab dem nächsten Keyframe.
+TTCut-ng erhält dieses Fenster: die Naht kommt an solchen Stellen ohne das
+abschließende EOB-Signal aus, verwendet die Parametersätze der Quelle und
+richtet die neu kodierten Bilder so aus, dass die nachfolgenden Bilder
+weiterhin aufgehen.
 
-**Case B** (`realStartAU > streamCopyLimit`): Re-Encode-Extension wird übersprungen, um einen POC-Domain-Mismatch zu vermeiden. Ein kleiner Leak von wenigen Frames ist akzeptabel.
+Wenn die Quelle sich dafür nicht eignet — etwa weil sich die Encoder-Parameter
+nicht zur Deckung bringen lassen —, schneidet TTCut-ng wie bisher und **meldet
+die betroffene Naht** im Schnitt-Fortschritt und im Log
+(„Naht bei Frame N: RASL-Erhalt nicht möglich … kurzes Standbild"). Das ist
+kein Fehler, sondern der Hinweis, dass an dieser einen Stelle das kurze
+Standbild bleibt. Material ohne solche Bilder an der Naht (reine IDR-Streams)
+und sämtliches H.264-Schneiden sind davon nicht berührt.
 
-> **Technischer Hintergrund:** EOS flusht den DPB, kann aber den POC-State (`prevPicOrderCntMsb/Lsb`) nicht zurücksetzen — nur IDR kann das. Ein Re-Encode→Stream-Copy Übergang mit Non-IDR I-Frame erzeugt sonst `co located POCs unavailable` Fehler bei B-Frames mit temporal_direct Prediction.
+### Schnitte mitten im GOP bei B-Frame-Reorder
+
+Zeigen Bilder in anderer Reihenfolge an, als sie kodiert sind (B-Frame-Reorder),
+liegt der gewünschte Cut-In manchmal hinter der Stelle, ab der TTCut-ng
+verlustfrei kopieren kann. TTCut-ng verschiebt die Grenze zwischen Neu-Kodieren
+und Kopieren dann automatisch: entweder kodiert es bis zum nächsten Keyframe
+neu, oder es belässt die Grenze und nimmt einige wenige Bilder in Kauf, die
+weiterhin aus dem kopierten Teil stammen. Beides ist bildgenau — der Unterschied
+liegt nur darin, wie viel Material neu kodiert wird.
+
+> **Technischer Hintergrund:** Das Endesignal am Übergang leert zwar den
+> Bildspeicher des Decoders, setzt aber die Bildzählung nicht zurück — das kann
+> nur ein IDR-Bild. Ohne die genannte Behandlung meldet der Decoder an einem
+> Non-IDR-Übergang `co located POCs unavailable` für B-Bilder mit
+> temporal-direct-Prädiktion.
 
 ## Qualitätseinstellungen
 

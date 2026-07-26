@@ -96,6 +96,19 @@ Die **Positions-Leiste** zeigt Zeitcode, Frame-Nummer und Frame-Typ. Der Slider 
 
 ![Positions-Leiste, Slider und Segment-Anzeige](images/ttcutng-controls.png)
 
+### Zu einem Frame oder Zeitpunkt springen
+
+Ein Klick auf die Positionsanzeige öffnet einen kleinen Dialog mit zwei
+Feldern, die miteinander gekoppelt sind: der Frame-Nummer und dem Zeitcode.
+Wer eines der beiden ändert, sieht das andere sofort mitlaufen — man kann also
+`63376` eintippen oder `01:28:01` und landet beim selben Bild. Ein deutsches
+Dezimalkomma (`01:28:01,500`) wird ebenso akzeptiert wie der Punkt. Werte
+hinter dem Ende der Aufnahme werden auf den letzten Frame begrenzt.
+
+![Zu Frame oder Zeitpunkt springen](images/ttcutng-goto-frame.png)
+
+Vorbelegt ist die Position, von der aus der Dialog geöffnet wurde.
+
 Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge, Audio-Drift und Hinweis:
 
 ![Schnittliste mit 4 Segmenten](images/ttcutng-cutlist-detail.png)

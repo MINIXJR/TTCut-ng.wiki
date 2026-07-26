@@ -174,9 +174,21 @@ Wird von ttcut-demux erzeugt wenn Stream-Integritätsprobleme erkannt wurden.
 
 | Feld | Beispiel | Beschreibung |
 |------|---------|-------------|
-| `es_extra_frames` | `5842,5843,10652` | Kommaseparierte Liste der Extra-Frame-Indices |
+| `es_total_aus` | `89800` | Gesamtzahl der analysierten Zugriffseinheiten (AUs) — Prüfwert |
+| `es_doubled_pts_aus` | `5842,5843,10652` | Kommaseparierte Liste der AUs mit doppelter PTS |
 
-Extra-Frames sind Bilder mit doppelter PTS (halbe Frame-Dauer im PTS-Grid) — entweder legitime Feldpaar-Bilder (MPEG-2 field-picture-Encoding) oder Folge von TS-Korruption. TTCut-ng gleicht die Positionen beim Öffnen mit dem eigenen MPEG-2-Parser ab: bestätigte Feldpaare werden still importiert („Feldpaare:"), nur unbestätigte Positionen erscheinen als „Defekt:"-Warnung. Die Information korrigiert die Audio-Schnittzeiten; der Import als gruppierte Landezonen wird angeboten.
+Gemeint sind Bilder mit doppelter PTS (halbe Frame-Dauer im PTS-Grid) — entweder legitime Feldpaar-Bilder (MPEG-2 field-picture-Encoding) oder Folge von TS-Korruption. TTCut-ng gleicht die Positionen beim Öffnen mit dem eigenen MPEG-2-Parser ab: bestätigte Feldpaare werden still importiert („Feldpaare:"), nur unbestätigte Positionen erscheinen als „Defekt:"-Warnung. Die Information korrigiert die Audio-Schnittzeiten; der Import als gruppierte Landezonen wird angeboten.
+
+> **Zählweise beachten:** Beide Felder zählen **rohe AUs** — eine je
+> PES-Paket, bei PAFF zählen oberes und unteres Halbbild getrennt. Das ist
+> nicht zwangsläufig dieselbe Nummerierung, die TTCut-ng anzeigt. Ein
+> Konsument muss deshalb erst `es_total_aus` gegen seine eigene AU-Zählung
+> prüfen und die Positionen dann übersetzen; stimmt der Prüfwert nicht,
+> ist die Liste nicht verwendbar.
+>
+> Das frühere Feld `es_extra_frames` ist **entfallen** — seine Nummerierung
+> war mehrdeutig. `.info`-Dateien älterer Fassungen können es noch enthalten;
+> TTCut-ng liest es bewusst nicht mehr.
 
 **Audio-Lücken:**
 
@@ -184,7 +196,7 @@ Extra-Frames sind Bilder mit doppelter PTS (halbe Frame-Dauer im PTS-Grid) — e
 |------|---------|-------------|
 | `audio_gap_frames` | `3120,3121,3122` | Kommaseparierte Liste der Frame-Indices erkannter Audio-Lücken |
 
-Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fügt an der Lückenposition Stille ein. Die Frame-Indices markieren den betroffenen Bereich, analog zu `es_extra_frames`.
+Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fügt an der Lückenposition Stille ein. Die Frame-Indices markieren den betroffenen Bereich.
 
 **Dekodierungsfehler (Legacy):**
 
