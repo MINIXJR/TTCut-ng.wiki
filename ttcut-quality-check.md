@@ -74,12 +74,19 @@ Ohne numpy werden Tests 5 und 6 mit WARN übersprungen.
 
 ## Extra-Frame-Korrektur
 
-Bei defekten MPEG-2 DVB-Aufnahmen kann `ttcut-demux` Extra-Frames erkennen und in der `.info`-Datei als `es_extra_frames=...` speichern. Wenn `--info` angegeben wird, berücksichtigt das Quality-Check-Tool diese Extra-Frames automatisch:
+Bei MPEG-2 DVB-Aufnahmen kann `ttcut-demux` Bilder mit doppelter PTS erkennen und in der `.info`-Datei als `es_doubled_pts_aus=...` speichern (ältere Fassungen schrieben `es_extra_frames=...`; beide werden gelesen). Wenn `--info` angegeben wird, berücksichtigt das Quality-Check-Tool diese Positionen automatisch:
 
 - **A/V Sync, Audio Waveform:** Zeitberechnungen werden korrigiert (`(frame - extras_vor_frame) / fps`)
 - **Stream Metadata:** Frame-Count-Erwartung wird angepasst (MPEG-2 Cutter entfernt Extra-Frames)
 - **Visual Comparison:** Wird mit WARN übersprungen, da defekte Streams eine Frame-Zählung-Divergenz zwischen mkvmerge und TTCut-ng verursachen
 - **Defect Regions:** Zeigt welche defekten Frames im finalen Schnitt enthalten sind, gruppiert in Regionen
+
+> **Nur MPEG-2.** Die Positionen sind in rohen Zugriffseinheiten nummeriert.
+> Bei MPEG-2 ist das dieselbe Zählung wie die der Schnitt-Frames (an realem
+> Material gegengeprüft), bei PAFF-H.264 dagegen nicht — dort ist jedes
+> Halbbild eine eigene Einheit. Auf PAFF-Material verwirft das Werkzeug die
+> Liste deshalb und gibt eine Warnung aus, statt um einen falschen Betrag zu
+> korrigieren.
 
 ### Defect Region Settings
 
