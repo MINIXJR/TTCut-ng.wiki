@@ -15,7 +15,7 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Audioformatwechsel | AC3-Kanalzahl-Wechsel, etwa Stereo ↔ 5.1 | Audio |
 | Szenenwechsel | Histogramm-basierte Erkennung | Video |
 | Seitenverhältnis | 4:3 ↔ 16:9 Wechsel (nur MPEG-2) | Video |
-| Pillarbox | 4:3 Inhalt in 16:9 Container (schwarze Balken links/rechts) | Video |
+| Pillarbox | 4:3 Inhalt in 16:9 Container (schwarze Balken links/rechts, alle Codecs) | Video |
 | Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
 | Videoverlust / Signalverlust | Bildlücken durch TS-Korruption oder Signalausfall (ttcut-demux-Reparatur) | Video/Audio |
 | Bildstörungen | Erhaltene, aber als beschädigt erkannte Bildbereiche (ttcut-demux-Reparatur) | Video |
@@ -50,8 +50,11 @@ gespeichert.
 - **Audioformatwechsel:** Erkennung von Änderungen der AC3-Kanalzahl (z.B. Stereo → 5.1 bei Werbeübergängen). Ausgelöst wird ein Punkt, wenn sich die tatsächliche Kanalzahl ändert — nicht bei jedem acmod-Feldwechsel.
 - **Szenenwechsel:** Histogramm-Vergleich aufeinanderfolgender Frames (siehe [Szenenwechsel-Erkennung](#szenenwechsel-erkennung))
 - **Seitenverhältnis:** Erkennung von Aspect Ratio Änderungen in MPEG-2 Sequence Headers
-- **Pillarbox-Erkennung:** Erkennung von 4:3-Inhalt in 16:9-Containern anhand schwarzer Balken (Unteroption von Seitenverhältnis)
-- **Pillarbox — Schwellwert (Luminanz):** Luminanz-Wert unter dem ein Pixel als schwarz gilt (Standard: 20)
+- **Pillarbox-Erkennung:** Erkennung von 4:3-Inhalt in 16:9-Containern anhand der schwarzen Balken. Arbeitet auf dem Bild und damit bei MPEG-2, H.264 und H.265 — unabhängig von der Seitenverhältnis-Erkennung, die nur MPEG-2-Sequenzköpfe auswertet. Beide lassen sich getrennt ein- und ausschalten.
+- **Pillarbox — Schwellwert (Luminanz):** Luminanz-Wert unter dem ein Pixel als schwarz gilt (Standard: 20). Höhere Werte erkennen mehr, riskieren aber Fehltreffer in dunklen Szenen.
+- **Pillarbox — Stichprobenabstand (s):** Abstand zwischen zwei untersuchten Bildern (Standard: 1,0 s). Kleinere Werte verlängern den Suchlauf; die gemeldete Position ist in beiden Fällen bildgenau, weil der gefundene Wechsel anschließend nachgeschärft wird.
+
+Ein Wechsel wird erst gemeldet, wenn der neue Zustand rund zehn Sekunden anhält — ein kurzer Einschub im anderen Format löst also keinen Punkt aus. Bilder, die keine Aussage zulassen (Schwarzbild, ungewöhnlich breite Balken durch dunklen Bildinhalt am Rand, Dekodierfehler), werden übersprungen statt als „kein Pillarbox" gewertet; eine dunkle Nachtszene beendet einen laufenden Abschnitt daher nicht.
 
 ## Szenenwechsel-Erkennung
 

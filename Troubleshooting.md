@@ -14,6 +14,28 @@ lässt sich als Notlösung weiterhin das XCB-Backend erzwingen:
 QT_QPA_PLATFORM=xcb ttcut-ng
 ```
 
+### Standbild bleibt stehen (KWin, fraktionale Skalierung)
+
+Unter KWin mit einer fraktionalen Bildschirmskalierung (150 %, 175 %) und
+**maximiertem** Fenster frischt der Compositor große gezeichnete Flächen nicht
+auf: Das Standbild zeigt weiter das vorherige Bild, während Bildnummer und
+Zeitcode weiterlaufen. Kleine Flächen kommen normal an, und Dialoge über dem
+betroffenen Bereich scheinen zu zittern. Das sieht aus wie eine eingefrorene
+Oberfläche, ist aber ein Fehler der Fensterverwaltung, nicht der Anwendung.
+
+**Schnelltest:** Die Fenstervorschau beim Umschalten mit Alt-Tab zeigt das
+**richtige** Bild, während der Bildschirm das alte zeigt. Der Bildspeicher
+stimmt also — nur seine Darstellung nicht.
+
+**Auswege:**
+
+- ganzzahlige Skalierung verwenden (100 %, 200 %)
+- das Fenster nicht maximieren
+- oder das XCB-Backend erzwingen: `QT_QPA_PLATFORM=xcb ttcut-ng`
+
+Tritt es erneut auf, lohnt zuerst ein Blick auf eine neuere KWin-Version
+(`apt policy kwin-wayland`).
+
 ## Bekannte Limitierungen
 
 ### B-Frame Reorder Leak (Case B)
