@@ -4,7 +4,7 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 
 | Erkannte Landezonen | Einstellungen |
 |:---:|:---:|
-| ![Landezonen](images/ttcutng-landezonen.png) | ![Einstellungen](images/ttcutng-landezonen-settings.png) |
+| ![Landezonen](images/ttcutng-landezonen.png) | ![Einstellungen](images/ttcutng-settings-streampoints.png) |
 
 ## Erkannte Typen
 
@@ -23,7 +23,9 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 ## Verwendung
 
 1. Video und Audio laden
-2. Im **Landezonen**-Widget rechts die gewünschten Erkennungstypen aktivieren (Haken setzen)
+2. Über das Symbol neben der Überschrift **Landezonen** die Einstellungen öffnen
+   und die gewünschten Erkennungstypen aktivieren (Haken setzen) — sie stehen im
+   Einstellungsdialog unter **Landezonen**
 3. **Analyse starten** klicken
 4. Erkannte Punkte erscheinen in der Liste
 5. Doppelklick auf einen Eintrag springt zum entsprechenden Frame
