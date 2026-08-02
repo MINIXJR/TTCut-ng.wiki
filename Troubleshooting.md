@@ -2,10 +2,9 @@
 
 ## Wayland
 
-Seit v0.71.0 läuft TTCut-ng nativ unter Wayland — die Wiedergabe nutzt ein
-in-process libmpv-Render-Backend (OpenGL), kein eingebettetes mpv-Fremdfenster
-mehr. Die früher nötige Umgebungsvariable `QT_QPA_PLATFORM=xcb` ist nicht mehr
-erforderlich.
+TTCut-ng läuft nativ unter Wayland — die Wiedergabe nutzt ein in-process
+libmpv-Render-Backend (OpenGL), kein eingebettetes mpv-Fremdfenster. Die
+Umgebungsvariable `QT_QPA_PLATFORM=xcb` ist nicht erforderlich.
 
 Sollte es auf einem bestimmten System dennoch zu Darstellungsproblemen kommen,
 lässt sich als Notlösung weiterhin das XCB-Backend erzwingen:
@@ -53,24 +52,20 @@ Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order 
 
 ### Schnittpunkt-Artefakte bei Aufnahmen ohne IDR-Frames (H.264/H.265)
 
-Bei Streams ohne IDR-Frames (gemessen an Das Erste HD und ONE HD, 720p50 —
-dort fand sich in den geprüften Aufnahmen kein einziger IDR) waren früher
-unmittelbar am Übergang vom neu kodierten Schnittanfang zur Stream-Kopie
-wenige Bilder betroffen: bei H.264 3–4 sichtbar gestörte Bilder
-(~60–120 ms), bei H.265 fehlten die entsprechenden Bilder ganz
-(~100–200 ms Standbild). Ursache waren Bildreferenzen des ersten kopierten
-Keyframes auf Material vor der Schnittstelle.
-
-**Beides ist behoben.** Bei H.264 wird die Naht an solchen Stellen so
-aufbereitet, dass die Referenzen aufgehen; bei H.265 bleibt das Bildfenster
-nach der Naht erhalten (siehe [[Smart Cut|Smart-Cut]], Abschnitt
-„Segment-Transitionen").
+Streams ohne IDR-Frames (etwa Das Erste HD und ONE HD, 720p50 — dort fand sich
+in den geprüften Aufnahmen kein einziger IDR) sind am Übergang vom neu
+kodierten Schnittanfang zur Stream-Kopie heikel: Der erste kopierte Keyframe
+verweist auf Material vor der Schnittstelle. TTCut-ng bereitet die Naht
+deshalb auf — bei H.264 so, dass die Referenzen aufgehen, bei H.265 so, dass
+das Bildfenster nach der Naht erhalten bleibt (siehe
+[[Smart Cut|Smart-Cut]], Abschnitt „Segment-Transitionen").
 
 Zwei Randfälle bleiben:
 
-- **H.265:** Lässt sich die Quelle nicht zur Deckung bringen, schneidet
-  TTCut-ng wie früher und meldet die betroffene Naht im Schnitt-Fortschritt.
-  Dort — und nur dort — bleibt das kurze Standbild.
+- **H.265:** Lässt sich die Quelle nicht zur Deckung bringen, fällt TTCut-ng
+  auf das einfache Nahtverfahren zurück und meldet die betroffene Naht im
+  Schnitt-Fortschritt. Dort — und nur dort — bleibt ein kurzes Standbild von
+  ~100–200 ms.
 - **H.264:** Auf Material mit regelmäßigen Referenz-Umschaltungen kann pro
   Naht eine `mmco: unref short failure`-Zeile im Decoder-Log stehen. Sie ist
   harmlos: die Referenzkette setzt an dieser Stelle neu auf, das Bild ändert
@@ -93,11 +88,11 @@ Ein Burst, der sich über mehrere Frames erstreckt, erfordert weiterhin mehrfach
 
 ### Video-Wiedergabe-Verzögerung (H.264/H.265)
 
-Beim erstmaligen Abspielen eines H.264/H.265-Videos über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. Seit v0.71.0 wird diese MKV zwischengespeichert: erneutes Abspielen derselben Datei startet sofort, ohne neue Verzögerung. MPEG-2 hat diese Einschränkung nicht.
+Beim erstmaligen Abspielen eines H.264/H.265-Videos über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. Die MKV wird zwischengespeichert: erneutes Abspielen derselben Datei startet sofort, ohne neue Verzögerung. MPEG-2 hat diese Einschränkung nicht.
 
 ### Standbild-Versatz beim Stoppen (H.264/H.265/MPEG-2)
 
-Beim Stoppen der Wiedergabe kann das angezeigte Standbild um wenige Frames (~5 Frames / ~200 ms) gegenüber dem zuletzt sichtbaren Bild abweichen. Ursache ist eine feste Puffer-Tiefe des in-process libmpv-Render-Backends (seit v0.71.0, ermöglicht native Wayland-Wiedergabe): Die mpv-Wiedergabe-Uhr läuft dem tatsächlich angezeigten Bild um diesen Puffer voraus. Die Wiedergabe selbst ist flüssig, und die Schnitt-Position ist davon nicht betroffen — nur das eingefrorene Standbild. Der Versatz wurde von ursprünglich ~16 auf ~5 Frames reduziert; die verbleibenden Frames sind technisch bedingt.
+Beim Stoppen der Wiedergabe kann das angezeigte Standbild um wenige Frames (~5 Frames / ~200 ms) gegenüber dem zuletzt sichtbaren Bild abweichen. Ursache ist eine feste Puffer-Tiefe des in-process libmpv-Render-Backends, das die native Wayland-Wiedergabe ermöglicht: Die mpv-Wiedergabe-Uhr läuft dem tatsächlich angezeigten Bild um diesen Puffer voraus. Die Wiedergabe selbst ist flüssig, und die Schnitt-Position ist davon nicht betroffen — nur das eingefrorene Standbild. Die verbleibenden Frames sind technisch bedingt und ohne einen eigenen Render-Thread nicht zu beseitigen.
 
 ### Nicht unterstützte Audio-Formate
 
