@@ -26,7 +26,8 @@ Zweieinhalbfache der Aufnahmegröße frei sein.
 ### Build-Abhängigkeiten
 
 ```bash
-sudo apt install qt5-qmake qtbase5-dev libqt5opengl5-dev libmpeg2-4-dev \
+sudo apt install cmake ninja-build qtbase5-dev qttools5-dev-tools \
+  libqt5opengl5-dev libmpeg2-4-dev \
   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev \
   libavfilter-dev libswresample-dev libmpv-dev
 ```
@@ -51,16 +52,16 @@ sudo apt install ffmpeg mjpegtools python3-numpy
 ```bash
 git clone https://github.com/MINIXJR/TTCut-ng.git
 cd TTCut-ng
-qmake ttcut-ng.pro
-make -j$(nproc)
+cmake -B build -G Ninja
+cmake --build build
 ```
 
-Die ausführbare Datei `ttcut-ng` wird im Projektverzeichnis erstellt.
+Die ausführbare Datei wird als `build/ttcut-ng` erstellt.
 
 ### Full Rebuild
 
 ```bash
-make clean && qmake ttcut-ng.pro && make -j$(nproc)
+rm -rf build && cmake -B build -G Ninja && cmake --build build
 ```
 
 ## Debian-Paket
