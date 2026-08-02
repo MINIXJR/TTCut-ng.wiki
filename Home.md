@@ -34,7 +34,7 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 - [[Quickstart]] — Schritt für Schritt: Demux → Laden → Schneiden → MKV
 - [[Wiedergabe]] — Abspielen mit Play/Stop, schnellem Vor-/Rücklauf und Live-Timecode
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
-- [[Einstellungen|Settings]] — Einstellungsdialog mit sieben Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Pfade, Logging)
+- [[Einstellungen|Settings]] — Einstellungsdialog mit acht Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Landezonen, Pfade, Logging)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
 - [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, etc.)
 - [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
@@ -43,9 +43,13 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert
 - [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
 - [[VDR Demux Workflow]] — Beispielskript für automatisiertes VDR-Demuxing
-- [["info" Dateiformat|Info File Format]] — .info Dateiformat (für eigene Demux-Tools)
-- [[Projektdatei-Format]] — .ttcut Projektdatei-Format (XML-Struktur aller Elemente)
 - [[ttcut-quality-check]] — Automatisierte Qualitätsprüfung für geschnittene Videos
+
+### Dateiformate
+
+- [[Projektdatei-Format]] — `.ttcut`-Projektdatei (XML-Struktur aller Elemente)
+- [[".info" Dateiformat|Info File Format]] — `.info`-Metadaten (für eigene Demux-Tools)
+- [[Konfigurationsdatei]] — `TTCut-ng.conf`: Einstellungen, Fenstergeometrie, Schwellwerte
 - [[Fehlerbehebung|Troubleshooting]] — Wayland, bekannte Limitierungen
 - [[Changelog]] — Versionshistorie
 

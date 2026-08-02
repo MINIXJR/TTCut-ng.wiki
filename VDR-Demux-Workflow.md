@@ -105,4 +105,4 @@ TTCUT_DEMUX="ttcut-demux"               # ttcut-demux Binary
 - [[Quickstart]] — TTCut-ng Schnellstart
 
 ---
-◀ [[ttcut-demux]] | [[Home]] | [["info" Dateiformat|Info File Format]] ▶
+◀ [[ttcut-demux]] | [[Home]] | [[Projektdatei-Format]] ▶

@@ -15,8 +15,15 @@
 - [[Smart Cut]]
 - [[ttcut-demux]]
 - [[VDR Demux Workflow]]
-- [["info" Dateiformat|Info File Format]]
+
+**Dateiformate**
+
 - [[Projektdatei-Format]]
+- [["info" Dateiformat|Info File Format]]
+- [[Konfigurationsdatei]]
+
+**Weiteres**
+
 - [[ttcut-quality-check]]
 - [[Fehlerbehebung|Troubleshooting]]
 - [[Changelog]]

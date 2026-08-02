@@ -289,4 +289,4 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
 ```
 
 ---
-◀ [[".info" Dateiformat|Info File Format]] | [[Home]] | [[ttcut-quality-check]] ▶
+◀ [[VDR Demux Workflow]] | [[Home]] | [[".info" Dateiformat|Info File Format]] ▶

@@ -210,4 +210,4 @@ Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fü
 Diese Felder werden von aktuellen ttcut-demux-Versionen **nicht mehr erzeugt**. Der Parser liest sie nur noch aus alten `.info`-Dateien ein; beim Laden solcher Streams zeigt TTCut-ng einen Warndialog wegen der Dekodierungsfehler.
 
 ---
-◀ [[VDR Demux Workflow]] | [[Home]] | [[ttcut-quality-check]] ▶
+◀ [[Projektdatei-Format]] | [[Home]] | [[Konfigurationsdatei]] ▶

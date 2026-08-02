@@ -108,4 +108,4 @@ Tests 4 und 5 erstellen eine Referenz-MKV aus dem Original-ES (ungefähr gleiche
 `ttcut-quality-check` ist im Debian-Paket enthalten und wird automatisch nach `/usr/bin/ttcut-quality-check` installiert.
 
 ---
-◀ [["info" Dateiformat|Info File Format]] | [[Home]] | [[Fehlerbehebung|Troubleshooting]] ▶
+◀ [[Konfigurationsdatei]] | [[Home]] | [[Fehlerbehebung|Troubleshooting]] ▶
