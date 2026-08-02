@@ -54,5 +54,9 @@ wurde. Bei einem reinen Audio-Schnitt erscheint dieselbe Angabe.
 
 ![Meldung nach dem Schnitt](images/ttcutng-cut-complete.png)
 
+Schlägt der Schnitt fehl — etwa weil sich die Ausgabedatei nicht anlegen lässt
+oder das Multiplexen scheitert —, erscheint stattdessen eine Warnung, die den
+Grund nennt. Ausführlicheres steht dann in der Logdatei.
+
 ---
 ◀ [[Einstellungen|Settings]] | [[Home]] | [[Unterstützte Formate|Supported Formats]] ▶

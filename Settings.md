@@ -1,6 +1,6 @@
 # Einstellungen
 
-Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet. Eine Seitenleiste links wählt eine von sieben Kategorien; die zuletzt geöffnete Kategorie wird beim nächsten Öffnen wiederhergestellt.
+Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet. Eine Seitenleiste links wählt eine von acht Kategorien; die zuletzt geöffnete Kategorie wird beim nächsten Öffnen wiederhergestellt.
 
 Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschließlich die Werte der aktuellen Kategorie auf die Vorgaben zurücksetzt.
 
@@ -102,6 +102,21 @@ Die hier gesetzten Werte sind die anwendungsweiten Vorgaben. Im [[Schnittdialog]
 - **MKV (libav)** — *Kapitel erstellen alle X Minuten*: fügt automatische Kapitelmarken im gewählten Intervall ein
 
 **Nach dem Multiplexen** — *ES-Dateien nach Mux löschen*: entfernt die temporären Elementarstrom-Dateien nach dem erfolgreichen Multiplexen.
+
+## Landezonen
+
+![Einstellungen — Landezonen](images/ttcutng-settings-streampoints.png)
+
+Die Erkennungsparameter für Landezonen — Stille, Audioformat-Wechsel,
+Bildformat, Pillarbox, Schwarzbilder, Szenenwechsel und defekte Frames. Der
+Navigationsbereich im Hauptfenster zeigt nur die gefundenen Punkte; eingestellt
+wird hier.
+
+Erreichbar auch direkt aus dem Navigationsbereich: über das Symbol neben der
+Überschrift **Landezonen** springt der Dialog sofort in diese Kategorie.
+
+Die einzelnen Werte und ihre Wirkung sind bei den [[Landezonen]] beschrieben —
+dort steht auch, welche Erkennung für welchen Codec arbeitet.
 
 ## Pfade
 

@@ -16,9 +16,9 @@ QT_QPA_PLATFORM=xcb ttcut-ng
 
 ### Standbild bleibt stehen (KWin, fraktionale Skalierung)
 
-Unter KWin mit einer fraktionalen Bildschirmskalierung (150 %, 175 %) und
-**maximiertem** Fenster frischt der Compositor große gezeichnete Flächen nicht
-auf: Das Standbild zeigt weiter das vorherige Bild, während Bildnummer und
+Unter KWin mit einer fraktionalen Bildschirmskalierung (150 %, 175 %) frischt
+der Compositor ab einer bestimmten Fenstergröße große gezeichnete Flächen nicht
+mehr auf: Das Standbild zeigt weiter das vorherige Bild, während Bildnummer und
 Zeitcode weiterlaufen. Kleine Flächen kommen normal an, und Dialoge über dem
 betroffenen Bereich scheinen zu zittern. Das sieht aus wie eine eingefrorene
 Oberfläche, ist aber ein Fehler der Fensterverwaltung, nicht der Anwendung.
@@ -27,10 +27,19 @@ Oberfläche, ist aber ein Fehler der Fensterverwaltung, nicht der Anwendung.
 **richtige** Bild, während der Bildschirm das alte zeigt. Der Bildspeicher
 stimmt also — nur seine Darstellung nicht.
 
+**Ab welcher Größe?** Bei Skalierung 150 % wurde die Grenze ausgemessen (jeder
+Punkt mehrfach bestätigt): Bei einer Fensterbreite von **1774** bleibt das Bild
+in jeder getesteten Höhe sauber; bei **1819** tritt der Fehler ab einer Höhe von
+1128 auf, darunter nicht. Es hängt also an **beiden** Kantenlängen — weder die
+Breite allein noch die Fläche allein erklärt es. Wichtig: Maximieren ist nicht
+die Bedingung, ein ausreichend großes *nicht* maximiertes Fenster zeigt den
+Fehler ebenso.
+
 **Auswege:**
 
+- das Fenster schmaler als etwa 1800 Punkte halten (bei 150 % Skalierung); die
+  Höhe darf dabei voll ausgenutzt werden
 - ganzzahlige Skalierung verwenden (100 %, 200 %)
-- das Fenster nicht maximieren
 - oder das XCB-Backend erzwingen: `QT_QPA_PLATFORM=xcb ttcut-ng`
 
 Tritt es erneut auf, lohnt zuerst ein Blick auf eine neuere KWin-Version
