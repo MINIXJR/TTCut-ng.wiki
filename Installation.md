@@ -8,7 +8,7 @@ TTCut-ng ist ein Linux-only Projekt, entwickelt und getestet auf [Siduction](htt
 |---|---|
 | Betriebssystem | Linux |
 | Architektur | `linux-any` — der Quelltext enthält keinen architekturabhängigen Code; getestet wird ausschließlich auf x86_64 |
-| Qt | 5.15 (Qt 6 wird nicht unterstützt), C++17 |
+| Qt | 6.7+ (entwickelt gegen 6.10), C++17 |
 | libav/ffmpeg | 5.1 oder neuer — genutzt wird die `AVChannelLayout`-API, die ältere Versionen nicht kennen. Entwickelt gegen 8.x |
 | libmpeg2 | 0.5.1 |
 | Grafik | OpenGL für die Videoausgabe (libmpv rendert in ein `QOpenGLWidget`) |
@@ -26,8 +26,8 @@ Zweieinhalbfache der Aufnahmegröße frei sein.
 ### Build-Abhängigkeiten
 
 ```bash
-sudo apt install cmake ninja-build qtbase5-dev qttools5-dev-tools \
-  libqt5opengl5-dev libmpeg2-4-dev \
+sudo apt install cmake ninja-build qt6-base-dev qt6-l10n-tools \
+  libmpeg2-4-dev \
   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev \
   libavfilter-dev libswresample-dev libmpv-dev
 ```
