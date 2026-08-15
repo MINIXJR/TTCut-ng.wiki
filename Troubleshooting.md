@@ -86,6 +86,14 @@ Die Burst-Erkennung ist ein **Hinweis, kein Urteil**. Sie meldet zuverlässig, w
 
 Ein Burst, der sich über mehrere Frames erstreckt, erfordert weiterhin mehrfaches Schieben in der Vorschau — der Korrektur-Button bewegt den Schnitt um jeweils einen Videoframe.
 
+### Navigation auf UHD-Material wirkt zäh
+
+Auf 4K/UHD-HEVC dauert das Dekodieren des exakten Zielbilds nach dem
+Loslassen des Sliders je nach GOP-Länge spürbar (Größenordnung zwei bis
+drei Sekunden) — das ist die ehrliche Dekodierzeit einer ganzen
+Bildergruppe in 4K, kein Hänger. Während des Ziehens folgt die Vorschau in
+Keyframe-Schritten mit etwa zehn Bildern pro Sekunde.
+
 ### Video-Wiedergabe-Verzögerung (H.264/H.265)
 
 Beim erstmaligen Abspielen eines H.264/H.265-Videos über den Play-Button muss TTCut-ng zuerst eine temporäre MKV-Datei erstellen (Video + Audio muxen). Dies verursacht eine kurze Verzögerung. Die MKV wird zwischengespeichert: erneutes Abspielen derselben Datei startet sofort, ohne neue Verzögerung. MPEG-2 hat diese Einschränkung nicht.

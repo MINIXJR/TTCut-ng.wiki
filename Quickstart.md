@@ -94,6 +94,12 @@ Links das **Cut-Out Frame** (zeigt den Cut-Out des selektierten Schnitts), recht
 
 Die **Positions-Leiste** zeigt Zeitcode, Frame-Nummer und Frame-Typ. Der Slider und die Segment-Leiste visualisieren die Schnittpunkte:
 
+Beim **Ziehen** des Sliders folgt das Bild in Keyframe-Schritten — schnell
+genug, um die Position live zu verfolgen. Beim **Loslassen** wird das exakte
+Zielbild dekodiert und angezeigt; die Positionsanzeige zeigt immer das
+tatsächlich dargestellte Bild. Übersprungene Zwischenpositionen werden nicht
+dekodiert — auch ein weiter Sprung kostet nur einen Dekodiervorgang.
+
 ![Positions-Leiste, Slider und Segment-Anzeige](images/ttcutng-controls.png)
 
 ### Zu einem Frame oder Zeitpunkt springen

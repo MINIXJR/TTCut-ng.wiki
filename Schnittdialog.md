@@ -45,7 +45,28 @@ Nach dem Klick auf **Starten**:
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
 4. Alles wird in den gewählten Container gemultiplext
 
-Ein Fortschrittsbalken zeigt den Status an.
+## Der Fortschrittsdialog
+
+Während des Schnitts zeigt ein eigener Dialog den Verlauf:
+
+- **Balken und Prozentanzeige** folgen dem Gesamtfortschritt. Meldet ein
+  Arbeitsschritt länger als fünf Sekunden nichts, wechselt der Balken in einen
+  laufenden **Puls** — „arbeitet weiter, Ende offen" — und springt beim
+  nächsten Fortschritt zurück zur Prozentanzeige.
+- Die **Restzeit** erscheint im Uhrformat (etwa „noch ca. 01:30") und passt
+  sich dem tatsächlichen Tempo an; am Ende steht dort die Gesamtdauer. Die
+  Schätzung lernt pro Rechner aus früheren Läufen.
+- Der aufklappbare **Detailbereich** protokolliert jeden Schritt mit
+  Zeitstempel: was gerade läuft, übersprungene Analysen samt Grund und die
+  Abschlussmeldungen. Wiederholte gleichlautende Meldungen erscheinen nur
+  einmal. Der Bereich lässt sich nach dem Ende offen halten, um das Protokoll
+  zu lesen.
+- **Abbrechen** (auch Fenster-Schließen oder Esc) stoppt den Vorgang an der
+  nächsten möglichen Stelle — auch mitten in einem langen Einzelschnitt.
+  Ein Abbruch räumt die Dateien dieses Laufs wieder weg. Ein **Fehlschlag**
+  dagegen lässt die bereits fertigen Elementarströme absichtlich liegen,
+  damit ein zweiter Anlauf nicht von vorn beginnen muss; die Fehlermeldung
+  nennt den Grund.
 
 Zum Schluss meldet ein Dialog den Ausgabepfad und die Längen: die Dauer der
 Quelle, die Dauer des Ergebnisses und wie viel dazwischen weggefallen ist. So
