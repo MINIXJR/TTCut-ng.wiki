@@ -84,7 +84,7 @@ Audio wird via libav stream-copy geschnitten (verlustfrei, ~32ms Genauigkeit).
 
 | Format | Dateiendungen | Features |
 |--------|--------------|----------|
-| **SRT** (SubRip) | `.srt` | Auto-Load, Vorschau-Overlay, Schnitt mit Video |
+| **SRT** (SubRip) | `.srt` | Auto-Load, Vorschau-Overlay, editierbare Verzögerung (±9999 ms), Schnitt mit Video |
 
 SRT-Dateien werden automatisch geladen wenn sie den gleichen Dateinamen wie das Video tragen.
 

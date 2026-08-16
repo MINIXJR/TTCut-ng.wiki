@@ -15,10 +15,10 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9) und defekten Frames mit Schnittvorschlägen
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
-- **Audio-Delay & Audio-Drift** — Editierbarer per-Track Audio-Delay, Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
+- **Audio-/Untertitel-Delay & Audio-Drift** — Editierbarer per-Track Delay für Ton- und Untertitelspuren (positiv = Spur später, mkvmerge-Konvention), Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
 - **Nur-Audio-Schnitt** — separater Schnitt ohne Video mit Auswahl des Ausgabeformats (Original-ES, Matroska Audio MKA, MP3/AAC reserviert für künftige Re-Encode-Stufe)
 - **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
-- **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur und Audio-Padding
+- **ttcut-demux** — Multi-Core TS-Demuxer mit A/V-Sync-Korrektur, Audio-Padding, Audio-ES-Reparatur und optionalem Untertitel-Export (`--subs`, inkl. OCR-Text-SRT)
 - **Wiedergabe** — Abspielen ab aktueller Position mit Play/Stop, schnellem Vor-/Rücklauf (±2×/±4×) und live mitlaufendem Timecode
 - **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
 

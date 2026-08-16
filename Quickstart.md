@@ -51,10 +51,12 @@ ttcut-ng --help                # alle Optionen anzeigen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
 In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
-- **Verzögerung** (±9999 ms): Manuelle A/V-Sync-Korrektur, wird beim Audio-Schnitt angewendet
+- **Verzögerung** (±9999 ms): Manuelle A/V-Sync-Korrektur, wird beim Audio-Schnitt angewendet — positiv = Ton spielt später (mkvmerge-Konvention)
 - **Sprache**: ISO 639-2/B Code (`deu`, `eng`, ...) — wird automatisch aus Dateinamen (`_deu.ac3`) oder `.info`-Datei erkannt
 
 Beide Werte werden in der `.ttcut`-Projektdatei gespeichert.
+
+In der **Untertitel-Liste** (Tab *Untertitel*) gibt es ebenfalls eine editierbare **Verzögerung** (±9999 ms): Sie verschiebt die Untertitel im Vorschau-Overlay, bei der Wiedergabe und im Schnitt — positiv = Untertitel erscheinen später (mkvmerge-Konvention). Auch dieser Wert wird in der `.ttcut`-Projektdatei gespeichert.
 
 ![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)
 
@@ -154,7 +156,7 @@ Datei → Projekt speichern → `.ttcut`-Datei. Enthält:
 - Alle Schnittpunkte
 - Marker und Landezonen
 - Logo-Profil
-- Per-Track Audio-Delay und Sprache
+- Per-Track Audio- und Untertitel-Delay, Sprache
 - Projekt-spezifische Einstellungen: Ausgabepfad, Dateiname, Encoder- und Muxer-Optionen
 
 Beim Laden überschreiben die Projekt-Einstellungen temporär die globalen Defaults. Beim Schließen des Projekts werden die Globals wiederhergestellt — die Projekt-Werte bleiben nur im Projekt.

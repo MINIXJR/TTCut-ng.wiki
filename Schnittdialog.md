@@ -41,8 +41,9 @@ Nach dem Klick auf **Starten**:
 
 1. Video wird geschnitten (Stream-Copy + Re-Encode an Grenzen)
 2. Audio wird geschnitten (Stream-Copy, optional mit AC3-Normalisierung)
-   - Ein in der Audio-Liste gesetzter **Delay** (ms) verschiebt die Audio-Schnittgrenzen entsprechend
+   - Ein in der Audio-Liste gesetzter **Delay** (ms) wird dabei eingerechnet — positiv = Spur spielt später (mkvmerge-Konvention)
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
+   - Ein in der Untertitel-Liste gesetzter **Delay** (ms) wird in die Zeitstempel der geschnittenen SRT eingerechnet (gleiche Konvention)
 4. Alles wird in den gewählten Container gemultiplext
 
 ## Der Fortschrittsdialog

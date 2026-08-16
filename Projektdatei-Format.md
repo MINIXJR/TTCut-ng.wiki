@@ -55,7 +55,7 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Mark
 - **`<Order>`** — Reihenfolge (0-basiert)
 - **`<Name>`** — Absoluter Pfad zur Audio-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode (`deu`, `eng`, `fra`, ...). Optional
-- **`<Delay>`** — Per-Track Audio-Delay in Millisekunden (±9999). Optional. Wird beim Audio-Schnitt als PTS-Offset angewendet. Fehlt wenn 0.
+- **`<Delay>`** — Per-Track Audio-Delay in Millisekunden (±9999). Optional. Wird beim Audio-Schnitt als PTS-Offset angewendet; positiv = Spur spielt später (mkvmerge-Konvention). Fehlt wenn 0.
 
 ### `<Subtitle>`-Unterblock
 
@@ -64,12 +64,14 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Mark
   <Order>0</Order>
   <Name>/media/video/Film.srt</Name>
   <Language>deu</Language>
+  <Delay>120</Delay>
 </Subtitle>
 ```
 
 - **`<Order>`** — Reihenfolge
 - **`<Name>`** — Absoluter Pfad zur SRT-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode. Optional
+- **`<Delay>`** — Per-Track Untertitel-Delay in Millisekunden (±9999). Optional; positiv = Untertitel erscheinen später (mkvmerge-Konvention). Wirkt auf Vorschau-Overlay, Wiedergabe und Schnitt. Fehlt wenn 0.
 
 ### `<Cut>`-Unterblock
 
@@ -221,7 +223,7 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
 - **`.prj`-Dateien** werden weiterhin geladen — gleiche XML-Struktur, andere Endung
 - **Fehlende `<Settings>`** → globale Defaults bleiben aktiv
 - **Fehlende `<Language>` in `<Audio>`/`<Subtitle>`** → Sprache wird aus Dateiname (`_deu.ac3`) oder `.info`-Datei abgeleitet
-- **Fehlende `<Delay>` in `<Audio>`** → Delay = 0
+- **Fehlende `<Delay>` in `<Audio>`/`<Subtitle>`** → Delay = 0
 
 ## Vollständiges Beispiel
 

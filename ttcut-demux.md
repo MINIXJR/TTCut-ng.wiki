@@ -17,6 +17,7 @@ ttcut-demux extrahiert Elementary Streams (Video + Audio + Untertitel + `.info`-
 | `-e` | Ohne Funktion — ES-Extraktion ist der Standard. Wird aus Kompatibilität zu bestehenden Skripten weiter akzeptiert. |
 | `-A` | AC3-Header-Reparatur deaktivieren (Standard: aktiv) |
 | `-n NAME` | Ausgabe-Basisnamen setzen (Standard: Eingabedateiname) |
+| `--subs` / `--no-subs` | Untertitel-Export ein-/ausschalten (Standard: aus) — siehe [Untertitel-Export](#untertitel-export) |
 | `-h` | Zeigt die Hilfe an |
 
 ### Beispiele
@@ -41,13 +42,13 @@ ttcut-demux -A input.ts output_dir/
 Aufnahme.264          # Video Elementary Stream (oder .265 für HEVC)
 Aufnahme_deu.ac3      # Audio (deutsch)
 Aufnahme_eng.ac3      # Audio (englisch, falls vorhanden)
-Aufnahme_deu.srt      # Text-Untertitel (falls vorhanden)
-Aufnahme_deu.sup      # DVB-Bitmap-Untertitel (falls vorhanden)
+Aufnahme_deu.srt      # Text- oder OCR-Untertitel (nur mit --subs)
+Aufnahme_deu.mks      # DVB-Bitmap-Untertitel, Matroska (nur mit --subs)
 Aufnahme.info         # Metadaten
 Aufnahme.logo.pgm     # markad Senderlogo (falls vorhanden)
 ```
 
-Vorhandene Untertitelspuren werden mit extrahiert: Text-Untertitel als `<Basename>_<lang>.srt`, DVB-Bitmap-Untertitel als `<Basename>_<lang>.sup`.
+Untertitelspuren werden nur auf Wunsch exportiert (`--subs`) — Details siehe [Untertitel-Export](#untertitel-export).
 
 Mit `-n Tatort` werden die Dateien entsprechend benannt: `Tatort.264`, `Tatort_deu.ac3`, `Tatort.info`, `Tatort.logo.pgm`.
 
@@ -117,6 +118,7 @@ ttcut-demux sucht in allen Segmenten der Aufnahme (bei VDR-Mehrteil-Aufnahmen au
 
 - **Reines Audioloch** (z.B. kurzer Empfangsaussetzer nur im Ton): Es wird passgenau Stille eingefügt — mit der korrekten Kanalbelegung der Aufnahme (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
 - **Videoloch** (Bilder fehlen, meist bei Signalverlust): Der entsprechende Audio-Abschnitt wird herausgeschnitten, damit Bild und Ton weiterhin synchron bleiben.
+- **Strukturschäden im Audio-ES** (Fremdbytes zwischen gültigen Frames, CRC-defekte Frames): `ttcut-audiofix` läuft pro Tonspur über den extrahierten Elementary Stream, entfernt Fremdbytes und meldet CRC-defekte Frames, ohne sie zu verändern. Ohne diese Bereinigung konnte ein Bruch in der Frame-Kette den libav-Demuxer die Spur vorzeitig aufgeben lassen — der Ton endete dann weit vor dem Bild.
 
 Die Reparatur arbeitet ohne erneutes Kodieren (Stream-Copy) — erhaltene Audio-Abschnitte bleiben bitgenau unverändert, nur an den Lochstellen wird geschnitten bzw. Stille eingefügt.
 
@@ -129,6 +131,7 @@ Jede gefundene und reparierte Stelle wird in der .info-Datei vermerkt:
 | `es_missing_frames` / `es_missing_ranges` | Video-Bildlücken (Frame-Bereiche, die in der Aufnahme fehlen) |
 | `corrupt_frame_ranges` | Bildbereiche, die zwar vorhanden, aber als beschädigt erkannt sind |
 | `audio_N_silence_ms` / `audio_N_removed_ms` | Pro Audiospur: wie viel Stille eingefügt bzw. wie viel Audio entfernt wurde |
+| `audio_N_corrupt_ranges` / `audio_N_junk_bytes` / `audio_N_dropped_frames` | Pro Audiospur: Video-Frame-Bereiche mit Audio-Strukturschäden (`S-E,...`, ≤2 s gebündelt), entfernte Fremdbytes, dabei verworfene Audio-Frames |
 
 Zusätzlich prüft ttcut-demux die Gesamtzahl der Bilder im Ergebnis gegen die erwartete Anzahl und warnt laut, falls ein stilles Loch (ohne erkennbaren Zeitstempel-Sprung) übrig geblieben sein sollte.
 
@@ -136,18 +139,53 @@ Zusätzlich prüft ttcut-demux die Gesamtzahl der Bilder im Ergebnis gegen die e
 
 Beim Öffnen des Videos importiert TTCut-ng diese Bereiche automatisch als [[Landezonen]] — siehe dort den Abschnitt „Videoverlust und Bildstörungen" für die genauen Marker-Texte und ihre Bedeutung.
 
+Audio-Strukturschäden erscheinen dabei als eigene Marker „Tonstörungen: X–Y (Spur N)" — korrekt der Tonspur zugeordnet statt als Bildfehler.
+
 Bei sauberen, unbeschädigten Aufnahmen ändert sich nichts — die Erkennung findet nichts und die Ausgabe ist byte-identisch zu einer Aufnahme ohne diese Prüfung.
+
+## Untertitel-Export
+
+Mit `--subs` exportiert ttcut-demux die Untertitelspuren der Aufnahme (Standard: aus). Quelle ist der Original-TS — die reparierte Zwischenfassung führt keine Untertitelströme.
+
+- **DVB-Bitmap-Untertitel** → `<Basename>_<lang>.mks` (Matroska, Stream-Copy, verlustfrei) und zusätzlich — wenn `ccextractor` installiert ist — eine per OCR erzeugte, schneidbare Text-SRT `<Basename>_<lang>.srt`. TTCut-ng lädt die SRT automatisch für Vorschau-Overlay und Schnitt.
+- **Eingebettete Text-Untertitel (SubRip)** → `<Basename>_<lang>.srt`.
+
+Beide Ausgaben liegen auf der Zeitleiste der Elementary Streams (erster Video-PTS = 0) und passen damit direkt zu den demuxten Streams.
+
+### OCR und Glyph-Reparatur
+
+Die OCR läuft über ccextractor mit dem deutschen tesseract-Sprachmodell. Zeichen außerhalb des tesseract-Zeichensatzes — etwa die Note ♪, die die OCR zu `>`, `}` oder `$` verstümmelt — repariert der Helfer `ttcut-ocr-glyphs` deterministisch: Er vergleicht die Randglyphen jeder Untertitelzeile pixelweise mit einer Template-Bibliothek (`/usr/share/ttcut-ng/ocr-glyphs/`). Neue Glyphen lassen sich ohne Code-Änderung mit dem `learn`-Modus des Helfers als PNG-Template ergänzen.
+
+### Voraussetzungen: Installation von ccextractor und tesseract
+
+Der Untertitel-Export braucht keine eigene Konfiguration — die Werkzeuge müssen nur installiert sein. ttcut-demux findet sie über den `PATH`; das deutsche tesseract-Sprachmodell nutzt ccextractor automatisch.
+
+| Paket | Zweck | Quelle |
+|-------|-------|--------|
+| `ccextractor` | OCR der DVB-Bitmap-Untertitel | nicht in Debian main — [deb-multimedia.org](https://www.deb-multimedia.org/) |
+| `tesseract-ocr-deu` | deutsches OCR-Sprachmodell | Debian |
+| `python3-pil` | Glyph-Reparatur | Debian |
+
+Für ccextractor zuerst das deb-multimedia-Repository einrichten — die aktuellen Schritte (Keyring-Paket installieren, Repo-Eintrag unter `/etc/apt/sources.list.d/` anlegen) beschreibt die [Startseite von deb-multimedia.org](https://www.deb-multimedia.org/). Danach:
+
+```bash
+sudo apt install ccextractor tesseract-ocr-deu python3-pil
+```
+
+Fehlt eines der Pakete, entfällt nur der jeweilige Schritt (mit Hinweis im Log): ohne ccextractor wird nur die verlustfreie `.mks` geschrieben, ohne PIL entfällt die Glyph-Reparatur. Der übrige Demux läuft unverändert.
 
 ## Interne Tools
 
-ttcut-demux nutzt intern zwei weitere Tools die automatisch mitinstalliert werden:
+ttcut-demux nutzt intern weitere Tools, die automatisch mitinstalliert werden:
 
 | Tool | Aufgabe |
 |------|---------|
 | **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Positionen werden in der `.info`-Datei gespeichert (`es_doubled_pts_aus`, dazu `es_total_aus` als Prüfwert — siehe [[Info-Datei-Format|Info-File-Format]]); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. |
 | **ttcut-ac3fix** | Repariert defekte AC3-Header in DVB-Streams. Einige Sender senden inkonsistente `acmod`-Felder. Das Tool erkennt und korrigiert dies automatisch (kann mit `-A` deaktiviert werden). |
+| **ttcut-audiofix** | Frame-Walk-Sanitizer für MP2/AC3/E-AC3-Audio-ES: entfernt Fremdbytes zwischen gültigen Frames, meldet CRC-defekte Frames (siehe „Defekt-Erkennung und -Reparatur"). |
+| **ttcut-ocr-glyphs** | Deterministische Glyph-Reparatur für OCR-Untertitel (siehe „Untertitel-Export"). Läuft nur mit `--subs`. |
 
-Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.
+Die Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.
 
 ## Features
 
@@ -156,6 +194,8 @@ Beide Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automa
 - **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
 - **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
 - **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert den A/V-Drift deutlich. Nutzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding, um AC3 per-Frame acmod-Informationen (Stereo/5.1-Wechsel) zu erhalten.
+- **Audio-Sanitize**: Frame-Walk-Bereinigung defekter Audio-ES via ttcut-audiofix
+- **Untertitel-Export**: optional per `--subs` (verlustfreie `.mks` + OCR-Text-SRT)
 - **Duration-Mismatch-Erkennung**: Wird in `.info` dokumentiert
 - **VDR-Marks**: Lädt `.marks`-Datei automatisch
 - **Bitrate-Autoerkennung**: ffprobe-basiert für Original-Bitrate/Channels
