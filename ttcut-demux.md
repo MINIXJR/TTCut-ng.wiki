@@ -141,6 +141,8 @@ Beim Öffnen des Videos importiert TTCut-ng diese Bereiche automatisch als [[Lan
 
 Audio-Strukturschäden erscheinen dabei als eigene Marker „Tonstörungen: X–Y (Spur N)" — korrekt der Tonspur zugeordnet statt als Bildfehler.
 
+Dieselben Bereiche stehen zusätzlich direkt im Demux-Log — als Frame-Bereiche mit ungefährem Zeitstempel, z. B. `junk removed (418 bytes) at video frame(s) 224910-224910 (~1:14:58)` —, sodass sich Defekte auch ohne Blick in die `.info`-Datei einordnen lassen.
+
 Bei sauberen, unbeschädigten Aufnahmen ändert sich nichts — die Erkennung findet nichts und die Ausgabe ist byte-identisch zu einer Aufnahme ohne diese Prüfung.
 
 ## Untertitel-Export
