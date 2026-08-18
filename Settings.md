@@ -48,13 +48,22 @@ Unten im Dialog liegen **Speichern** und **Abbrechen**. **Speichern** übernimmt
 
 ### Audio-Sprachpräferenz
 
-Kommaseparierte Liste bevorzugter Audiosprachen (z.B. `deu,eng,fra`). Bestimmt die Reihenfolge der Audiospuren in der Audio-Liste.
+Kommaseparierte Liste bevorzugter Audiosprachen (z.B. `deu,eng,fra`). Bestimmt die Reihenfolge der Audiospuren in der Audio-Liste **beim Öffnen einer Aufnahme**.
 
 **Sortier-Priorität:**
 
 1. **AC3 vor anderen Codecs** — AC3-Spuren werden immer oberhalb von MP2/MP3 einsortiert
 2. **Sprach-Präferenz** — innerhalb der Codec-Gruppe gewinnt die Sprache mit dem niedrigsten Index in der Liste
 3. **Entdeckungs-Reihenfolge** — alphabetisch nach Dateinamen
+
+Die Sortierung wird nur einmal beim Laden angewendet. Danach gehört die
+Reihenfolge dem Benutzer: Wer die Spuren mit den Rauf-/Runter-Knöpfen der
+Audio-Liste umsortiert, behält diese Anordnung für die gesamte Sitzung —
+auch über Hintergrund-Operationen (Suche, Vorschau, Schnitt) hinweg. Beim
+Speichern eines Projekts wird die sichtbare Reihenfolge in die `.ttcut`-Datei
+übernommen und beim Wiederladen exakt wiederhergestellt; die Sprachpräferenz
+greift dann nicht mehr. Die erste Spur der Liste ist zugleich die Spur, auf
+der Burst-Erkennung und Audio-Drift-Anzeige arbeiten.
 
 **Standardspur im Ausgabe-MKV:** Alle Audiospuren werden in der fertigen MKV-Datei als Standardspur (Default-Track) markiert. Die tatsächliche Auswahl beim Abspielen überlässt TTCut-ng damit dem Player, der die Spur nach seinen eigenen Sprach- und Codec-Einstellungen wählt.
 

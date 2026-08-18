@@ -120,7 +120,9 @@ ttcut-demux sucht in allen Segmenten der Aufnahme (bei VDR-Mehrteil-Aufnahmen au
 - **Videoloch** (Bilder fehlen, meist bei Signalverlust): Der entsprechende Audio-Abschnitt wird herausgeschnitten, damit Bild und Ton weiterhin synchron bleiben.
 - **Strukturschäden im Audio-ES** (Fremdbytes zwischen gültigen Frames, CRC-defekte Frames): `ttcut-audiofix` läuft pro Tonspur über den extrahierten Elementary Stream, entfernt Fremdbytes und meldet CRC-defekte Frames, ohne sie zu verändern. Ohne diese Bereinigung konnte ein Bruch in der Frame-Kette den libav-Demuxer die Spur vorzeitig aufgeben lassen — der Ton endete dann weit vor dem Bild.
 
-Die Reparatur arbeitet ohne erneutes Kodieren (Stream-Copy) — erhaltene Audio-Abschnitte bleiben bitgenau unverändert, nur an den Lochstellen wird geschnitten bzw. Stille eingefügt.
+Die Reparatur arbeitet ohne erneutes Kodieren (Stream-Copy) — erhaltene Audio-Abschnitte bleiben bitgenau unverändert, nur an den Lochstellen wird geschnitten bzw. Stille eingefügt. Eingefügte Stille wird auf ganze Audio-Frames gerundet (der Rest ist kleiner als ein halber Frame und damit unhörbar).
+
+Nach jeder Reparatur prüft ttcut-demux die Gesamtdauer der Spur gegen den erwarteten Wert (Originaldauer plus Summe aller Eingriffe). Weicht sie ab, wird die reparierte Fassung verworfen und die Originalspur unangetastet gelassen — es erscheint dann eine Warnung im Log statt einer stillschweigend beschädigten Spur.
 
 ### Meldungen und .info-Felder
 

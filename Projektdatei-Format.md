@@ -52,7 +52,7 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Mark
 </Audio>
 ```
 
-- **`<Order>`** — Reihenfolge (0-basiert)
+- **`<Order>`** — Reihenfolge (0-basiert). Entspricht der sichtbaren Position in der Audio-Liste zum Zeitpunkt des Speicherns; beim Laden wird genau diese Reihenfolge wiederhergestellt (eine manuelle Umsortierung überlebt also Speichern und Wiederladen)
 - **`<Name>`** — Absoluter Pfad zur Audio-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode (`deu`, `eng`, `fra`, ...). Optional
 - **`<Delay>`** — Per-Track Audio-Delay in Millisekunden (±9999). Optional. Wird beim Audio-Schnitt als PTS-Offset angewendet; positiv = Spur spielt später (mkvmerge-Konvention). Fehlt wenn 0.

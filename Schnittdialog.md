@@ -4,6 +4,8 @@ Der Schnittdialog wird über **Audio/Video schneiden** in der Schnittliste geöf
 
 Ein **Auf Standard zurücksetzen**-Knopf stellt die Vorgabewerte des Dialogs wieder her. Rechts unten liegen **Abbrechen** und **Starten**; **Starten** ist die vorbelegte Aktion und wird auch von der Eingabetaste (Enter) ausgelöst.
 
+Mit **Starten** werden die im Dialog gemachten Einstellungen (Ausgabepfad, Suffix, Container-Wahl, Encoder-Werte) dauerhaft gespeichert — sie gelten damit auch für die nächste Aufnahme und den nächsten Programmstart. **Abbrechen** verwirft alle Änderungen.
+
 ## Schnitt
 
 ![Schnittdialog — Schnitt](images/ttcutng-cutdlg-common.png)
