@@ -19,6 +19,10 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Defekte Frames | Extra-Frames aus PTS-Analyse | Video |
 | Videoverlust / Signalverlust | Bildlücken durch TS-Korruption oder Signalausfall (ttcut-demux-Reparatur) | Video/Audio |
 | Bildstörungen | Erhaltene, aber als beschädigt erkannte Bildbereiche (ttcut-demux-Reparatur) | Video |
+| Tonanomalie | AC3-5.1-Übertragungsstörung: Center-Störimpuls zusammen mit einem LFE-Impuls in einer sonst digital stillen LFE-Spur (nur erste AC3-Spur, nur 48 kHz) | Audio |
+| Tonstörungen | Strukturschäden/CRC-fehlerhafte Frames, von `ttcut-audiofix` beim Demux gemeldet | Audio |
+
+> **Zur Begriffslage:** Die Einstellung im Dialog heißt **„Tonstörung (AC3 5.1)"**, der daraus erzeugte Marker **„Tonanomalie"**. Davon zu unterscheiden sind die unabhängigen **„Tonstörungen"**-Marker aus `ttcut-audiofix` (Strukturschäden, nicht Übertragungsstörungen) — beide Marker können nebeneinander auf demselben Stream erscheinen.
 
 ## Verwendung
 
@@ -57,6 +61,15 @@ gespeichert.
 - **Pillarbox — Stichprobenabstand (s):** Abstand zwischen zwei untersuchten Bildern (Standard: 1,0 s). Kleinere Werte verlängern den Suchlauf; die gemeldete Position ist in beiden Fällen bildgenau, weil der gefundene Wechsel anschließend nachgeschärft wird.
 
 Ein Wechsel wird erst gemeldet, wenn der neue Zustand rund zehn Sekunden anhält — ein kurzer Einschub im anderen Format löst also keinen Punkt aus. Bilder, die keine Aussage zulassen (Schwarzbild, ungewöhnlich breite Balken durch dunklen Bildinhalt am Rand, Dekodierfehler), werden übersprungen statt als „kein Pillarbox" gewertet; eine dunkle Nachtszene beendet einen laufenden Abschnitt daher nicht.
+
+- **Tonstörung (AC3 5.1):** Sucht in der ersten AC3-Spur nach kurzen Center-Störimpulsen, die zusammen mit einem LFE-Impuls in einer sonst digital stillen LFE-Spur auftreten — eine typische AC3-5.1-Übertragungsstörung. Standard: an. Arbeitet nur mit 48 kHz AC3-Material; andere Formate (Stereo, MP2) werden nicht untersucht. Ausschalten stoppt auch den automatischen Lauf nach dem Laden (siehe unten).
+- **LFE-Schwellwert (dB):** Lautstärke, ab der ein AC3-Frame als „LFE aktiv" gilt (Standard: -55 dB). Höhere Werte melden weniger.
+- **Center-Kontrastfaktor:** Wie deutlich der Center-Kanal-Sprung den lokalen Median überschreiten muss, um als Fund bestätigt zu werden (Standard: 4,0). Niedrigere Werte melden mehr.
+- **LFE-Stilleanteil (%):** Vorbedingung — mindestens dieser Anteil der 5.1-Frames muss eine stille LFE-Spur haben, sonst gilt die Spur als ungeeignet und es wird nichts gemeldet (Standard: 99 %).
+- **LFE-Mindestspitze (dB):** Ein Fund muss mindestens diese LFE-Spitzenlautstärke erreichen — verhindert, dass unhörbare Reste gemeldet werden (Standard: -22 dB).
+- **Auf Standard zurücksetzen:** Setzt nur die fünf Tonstörungs-Werte auf ihre Werkseinstellung zurück, nicht die übrigen Landezonen-Einstellungen. Wirksam erst nach OK.
+
+Der Tonstörungs-Scan läuft, sofern aktiviert, automatisch im Hintergrund direkt nach dem Laden von Video und Audio — kein manueller Start nötig. Er lässt sich wie jede Landezonen-Analyse jederzeit abbrechen und wird beim Laden eines Projekts übersprungen, das bereits Tonanomalie-Marker trägt (kein doppelter Satz beim Wiederöffnen).
 
 ## Szenenwechsel-Erkennung
 
@@ -127,4 +140,4 @@ Im Navigationswidget stehen zusätzliche Buttons zur Verfügung:
 Diese durchsuchen den Stream ab der aktuellen Position.
 
 ---
-◀ [[Quickstart]] | [[Home]] | [[Logo-Erkennung]] ▶
+◀ [[Quickstart]] | [[Home]] | [[Tonanomalie-Reparatur]] ▶

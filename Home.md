@@ -12,7 +12,8 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **H.264/H.265** — Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode)
 - **SRT-Untertitel** — automatisches Laden, Vorschau-Overlay, Schnitt zusammen mit dem Video
 - **MKV-Ausgabe** mit Kapitelmarken (via libav matroska muxer)
-- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9) und defekten Frames mit Schnittvorschlägen
+- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9), Tonanomalien (AC3-5.1-Übertragungsstörungen) und defekten Frames mit Schnittvorschlägen
+- **Tonanomalie-Reparatur** — gefundene AC3-5.1-Störimpulse lassen sich vor dem Schnitt planen (Kanalauswahl, Vorher/Nachher-Probehören) und werden beim Schnitt durch Stille mit Randüberblendung ersetzt
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation mit Intervallfilter
 - **Audio-/Untertitel-Delay & Audio-Drift** — Editierbarer per-Track Delay für Ton- und Untertitelspuren (positiv = Spur später, mkvmerge-Konvention), Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
@@ -36,7 +37,8 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Einstellungen|Settings]] — Einstellungsdialog mit acht Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Landezonen, Pfade, Logging)
 - [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
-- [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, etc.)
+- [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, Tonanomalie, etc.)
+- [[Tonanomalie-Reparatur]] — Geplante Reparatur von AC3-5.1-Übertragungsstörungen vor dem Schnitt
 - [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
 - [[Vorschau|Preview]] — Vorschau und Audio-Burst-Warnung
 - [[Unterstützte Formate|Supported Formats]] — Video, Audio, Untertitel, Container

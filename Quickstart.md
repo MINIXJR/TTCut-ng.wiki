@@ -56,6 +56,11 @@ In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
 
 Beide Werte werden in der `.ttcut`-Projektdatei gespeichert.
 
+Der Fenstertitel zeigt bei geöffnetem Projekt dessen Namen (`<Projekt> -
+TTCut-ng - <Version>`); ein Stern (`*`) hinter der Versionsnummer markiert
+ungespeicherte Änderungen. Ohne geöffnetes Projekt steht dort nur die
+Versionszeile (`TTCut-ng - <Version>`).
+
 In der **Untertitel-Liste** (Tab *Untertitel*) gibt es ebenfalls eine editierbare **Verzögerung** (±9999 ms): Sie verschiebt die Untertitel im Vorschau-Overlay, bei der Wiedergabe und im Schnitt — positiv = Untertitel erscheinen später (mkvmerge-Konvention). Auch dieser Wert wird in der `.ttcut`-Projektdatei gespeichert.
 
 ![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)

@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Quickstart]]
 - [[Landezonen]]
+- [[Tonanomalie-Reparatur]]
 - [[Logo-Erkennung]]
 - [[Zeitsprung]]
 - [[Wiedergabe]]

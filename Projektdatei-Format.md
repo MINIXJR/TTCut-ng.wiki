@@ -56,6 +56,25 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Mark
 - **`<Name>`** — Absoluter Pfad zur Audio-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode (`deu`, `eng`, `fra`, ...). Optional
 - **`<Delay>`** — Per-Track Audio-Delay in Millisekunden (±9999). Optional. Wird beim Audio-Schnitt als PTS-Offset angewendet; positiv = Spur spielt später (mkvmerge-Konvention). Fehlt wenn 0.
+- **`<Repair>`** — Geplante Tonanomalie-Reparatur auf dieser Spur (0+, siehe Abschnitt [`<Repair>`](#repair-unterblock) unten)
+
+### `<Repair>`-Unterblock
+
+Eine geplante Reparatur eines [[Tonanomalie-Fund|Tonanomalie-Reparatur]] auf
+dieser Audiospur (0 oder mehrfach je `<Audio>`):
+
+```xml
+<Repair>
+  <FrameFrom>18342</FrameFrom>
+  <FrameTo>18344</FrameTo>
+  <Channels>12</Channels>
+  <Method>silence-fade</Method>
+</Repair>
+```
+
+- **`<FrameFrom>`** / **`<FrameTo>`** — AC3-Frame-Bereich (32-ms-Raster), **beide Grenzen inklusiv**
+- **`<Channels>`** — Bitmaske der stummzuschaltenden Kanäle: Bit 0 = FL, Bit 1 = FR, Bit 2 = C, Bit 3 = LFE, Bit 4 = SL, Bit 5 = SR (Beispiel oben: `12` = Bit 2+3 = Center + LFE)
+- **`<Method>`** — Reparaturverfahren, aktuell immer `silence-fade`
 
 ### `<Subtitle>`-Unterblock
 
@@ -120,10 +139,11 @@ Alle erkannten Landezonen (aus der Landezonen-Analyse) werden als Top-Level-Elem
 ```
 
 - **`<Frame>`** — Frame-Index
-- **`<Type>`** — Stream-Point-Typ: `ManualMarker`, `VDRImportMarker`, `BlackFrame`, `Silence`, `AudioChange`, `SceneChange`, `AspectChange`, `PillarboxChange`, `Error`
+- **`<Type>`** — Stream-Point-Typ: `ManualMarker`, `VDRImportMarker`, `BlackFrame`, `Silence`, `AudioChange`, `SceneChange`, `AspectChange`, `PillarboxChange`, `AudioAnomaly`, `Error`
 - **`<Description>`** — Menschenlesbare Beschreibung
 - **`<Confidence>`** — Confidence-Wert (0.00–1.00)
 - **`<Duration>`** — Dauer in Sekunden (für zeitbasierte Punkte wie Silence)
+- **`<AudioFrameFrom>`** / **`<AudioFrameTo>`** — Optional, nur bei `AudioAnomaly`: der exakte AC3-Frame-Bereich des Funds (beide Grenzen inklusiv), wie ihn der Tonstörungs-Scan ermittelt hat. Fehlen sie (Marker aus einem älteren Projekt), greift beim Öffnen des [[Reparatur-Dialogs|Tonanomalie-Reparatur]] eine Schätzung aus Video-Frame und Dauer.
 
 ## `<LogoProfile>` (Top-Level, optional)
 
@@ -224,6 +244,8 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
 - **Fehlende `<Settings>`** → globale Defaults bleiben aktiv
 - **Fehlende `<Language>` in `<Audio>`/`<Subtitle>`** → Sprache wird aus Dateiname (`_deu.ac3`) oder `.info`-Datei abgeleitet
 - **Fehlende `<Delay>` in `<Audio>`/`<Subtitle>`** → Delay = 0
+- **`<Repair>`** wird von einer älteren TTCut-ng-Version beim Speichern kommentarlos verworfen — keine Migration; eine geplante Tonanomalie-Reparatur geht dabei verloren
+- **Fehlende `<AudioFrameFrom>`/`<AudioFrameTo>`** in `<StreamPoint>` → Rückfall auf die Video-Frame/Dauer-Schätzung
 
 ## Vollständiges Beispiel
 
