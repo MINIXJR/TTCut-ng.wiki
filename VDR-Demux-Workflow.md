@@ -88,7 +88,13 @@ TTCUT_DEMUX="ttcut-demux"               # ttcut-demux Binary
 ### Features
 
 - **kdialog/dialog-Unterstützung**: Grafischer Auswahldialog (KDE) oder Terminal-Dialog
-- **Fortschrittsanzeige**: kdialog-Fortschrittsbalken während des Demuxens
+- **Fortschrittsanzeige**: kdialog-Fortschrittsbalken während des Demuxens,
+  gespeist von ttcut-demux selbst — samt laufender Uhr und der jeweils
+  letzten Meldung, sodass auch die minutenlange Tonreparatur einer schwer
+  beschädigten Aufnahme sichtbar vorankommt
+- **Schadensmeldung**: Aufnahmen, die ttcut-demux als voraussichtlich
+  unbrauchbar einstuft, stehen am Ende im Abschlussdialog — mit fehlendem
+  Bildanteil und Tonlücken pro Minute (siehe [[ttcut-demux]])
 - **VDR-Marks-Erkennung**: Zeigt an welche Aufnahmen markad-Marker haben
 - **Log-Dateien**: Pro Aufnahme wird eine `.log`-Datei geschrieben
 - **TTCut-Start**: Optional TTCut-ng direkt nach dem Demuxen starten

@@ -137,6 +137,28 @@ Jede gefundene und reparierte Stelle wird in der .info-Datei vermerkt:
 
 Zusätzlich prüft ttcut-demux die Gesamtzahl der Bilder im Ergebnis gegen die erwartete Anzahl und warnt laut, falls ein stilles Loch (ohne erkennbaren Zeitstempel-Sprung) übrig geblieben sein sollte.
 
+### Wenn eine Aufnahme nicht mehr zu retten ist
+
+Übersteigt der Schaden ein Maß, bei dem das Ergebnis voraussichtlich unbrauchbar
+ist, meldet ttcut-demux das ausdrücklich — ausgelöst von einer der beiden
+Kennzahlen:
+
+- mehr als **5 % fehlende Bilder** (gezählt gegen die Bildzahl, die die
+  Zeitstempel-Spanne erwarten lässt), oder
+- mehr als **20 Tonlücken pro Minute und Tonspur**.
+
+Die Meldung steht im Demux-Log; wer über das Beispielskript
+([[VDR-Demux-Workflow]]) demuxt, bekommt sie am Ende zusätzlich im
+Abschlussdialog, mit den gemessenen Werten je Aufnahme.
+
+Der Lauf wird trotzdem zu Ende geführt und erzeugt seine Dateien. Ob eine
+Aufnahme noch brauchbar ist, entscheidest du am Ergebnis — das Werkzeug sagt
+nur, woran es zweifelt.
+
+Die Tonreparatur meldet währenddessen ihren Fortschritt je Spur. Bei einer
+Aufnahme mit tausenden Lücken dauert sie einige Minuten; die Prozentangabe
+zeigt, dass sie arbeitet und nicht hängt.
+
 ### Anzeige in TTCut-ng
 
 Beim Öffnen des Videos importiert TTCut-ng diese Bereiche automatisch als [[Landezonen]] — siehe dort den Abschnitt „Videoverlust und Bildstörungen" für die genauen Marker-Texte und ihre Bedeutung.
