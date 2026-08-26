@@ -155,6 +155,26 @@ Der Lauf wird trotzdem zu Ende geführt und erzeugt seine Dateien. Ob eine
 Aufnahme noch brauchbar ist, entscheidest du am Ergebnis — das Werkzeug sagt
 nur, woran es zweifelt.
 
+### Materialverlust
+
+Davon unabhängig meldet ttcut-demux, **wie viel Sendezeit im Ergebnis fehlt**,
+sobald es mehr als eine Sekunde ist:
+
+```
+[WARN] Material loss: 135.5 s missing at 1 position(s) - picture jumps there, audio stays in sync
+```
+
+Das ist keine Schadensbewertung, sondern eine Tatsache über das Material: an
+diesen Stellen sind Bilder nie aufgezeichnet worden, und das Bild springt dort.
+Der Ton bleibt synchron — für jede Störzone wird verrechnet, wie viel Bild und
+wie viel Ton verloren ging, und nur die Differenz ausgeglichen. Beide Angaben
+können zugleich zutreffen: eine Aufnahme kann Materialverlust haben und
+trotzdem als brauchbar durchgehen, oder umgekehrt.
+
+Der Wert steht als `es_lost_ms` in der `.info`-Datei (siehe
+[[Info-File-Format]]), die betroffenen Stellen als `es_missing_ranges`.
+TTCut-ng zeigt sie als Landezonen an.
+
 Die Tonreparatur meldet währenddessen ihren Fortschritt je Spur. Bei einer
 Aufnahme mit tausenden Lücken dauert sie einige Minuten; die Prozentangabe
 zeigt, dass sie arbeitet und nicht hängt.

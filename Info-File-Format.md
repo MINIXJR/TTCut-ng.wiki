@@ -201,6 +201,27 @@ Gemeint sind Bilder mit doppelter PTS (halbe Frame-Dauer im PTS-Grid) — entwed
 
 Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fügt an der Lückenposition Stille ein. Die Frame-Indices markieren den betroffenen Bereich.
 
+**Bildverlust:**
+
+| Feld | Beispiel | Beschreibung |
+|------|---------|-------------|
+| `es_lost_ms` | `135640` | Fehlende Sendezeit in Millisekunden, summiert über alle erkannten Bildlücken — einschließlich der Lücke an einer VDR-Segmentgrenze |
+| `es_missing_frames` | `1059,1083` | Rohe Liste: ein Eintrag je Loch, in Frame-Koordinaten des erzeugten ES |
+| `es_missing_ranges` | `1059-1084:135520` | Dieselben Löcher, zu Bereichen zusammengefasst; nach dem Doppelpunkt die fehlende Zeit in Millisekunden |
+| `corrupt_frame_ranges` | `1055-1055` | Bereiche, deren Bilder vorhanden, aber als fehlerhaft markiert sind |
+
+Bildverlust entsteht durch Sendestörungen oder Empfangsausfälle. Die fehlenden
+Bilder lassen sich nicht wiederherstellen — das Bild springt an diesen Stellen.
+Der Ton bleibt trotzdem synchron: ttcut-demux verrechnet für jede Störzone, wie
+viel Bild und wie viel Ton verloren gingen, und gleicht nur die Differenz aus.
+
+`es_lost_ms` und die Millisekunden-Angaben in `es_missing_ranges` stammen aus
+derselben Messung und nennen deshalb denselben Verlust. Liegt `es_lost_ms` über
+einer Sekunde, meldet ttcut-demux den Verlust zusätzlich im Log und — beim Demux
+über das Beispielskript — im Abschlussdialog.
+
+TTCut-ng zeigt die betroffenen Stellen als Landezonen an (siehe [[Landezonen]]).
+
 **Dekodierungsfehler (Legacy):**
 
 | Feld | Beispiel | Beschreibung |

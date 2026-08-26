@@ -95,6 +95,9 @@ TTCUT_DEMUX="ttcut-demux"               # ttcut-demux Binary
 - **Schadensmeldung**: Aufnahmen, die ttcut-demux als voraussichtlich
   unbrauchbar einstuft, stehen am Ende im Abschlussdialog — mit fehlendem
   Bildanteil und Tonlücken pro Minute (siehe [[ttcut-demux]])
+- **Materialverlust**: Fehlt einer Aufnahme mehr als eine Sekunde Sendezeit,
+  steht sie mit der fehlenden Dauer im Abschlussdialog — das Bild springt an
+  diesen Stellen, der Ton bleibt synchron (siehe [[ttcut-demux]])
 - **VDR-Marks-Erkennung**: Zeigt an welche Aufnahmen markad-Marker haben
 - **Log-Dateien**: Pro Aufnahme wird eine `.log`-Datei geschrieben
 - **TTCut-Start**: Optional TTCut-ng direkt nach dem Demuxen starten
