@@ -1,0 +1,12 @@
+# GitHub-Wikis bekommen CRLF, wenn eine Seite über die Weboberfläche angelegt
+# oder bearbeitet wird, LF wenn lokal — ohne Normalisierung landet beides
+# gemischt im Repo (Stand vor dieser Datei: 9 Seiten CRLF, 14 LF).
+#
+# Das ist nicht nur unschön: ein skriptgesteuerter Edit in Python schreibt LF
+# zurück und markiert damit JEDE Zeile als geändert (gemessen 2026-08-02: 393
+# statt 33 Zeilen; 2026-08-26: 636 statt 44). Schlimmer noch schlagen
+# mehrzeilige Suchmuster still fehl, wenn Muster LF und Datei CRLF verwendet.
+#
+# text eol=lf: git speichert LF und checkt LF aus - unabhängig davon, womit
+# jemand editiert.
+*.md text eol=lf
