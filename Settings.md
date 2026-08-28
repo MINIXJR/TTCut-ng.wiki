@@ -14,7 +14,10 @@ Unten im Dialog liegen **Speichern** und **Abbrechen**. **Speichern** übernimmt
 
 - **Pfeiltasten**, **Slider-Klick**, **Bild auf/ab**, **Alt-Taste**, **Strg-Taste**, **Mausrad**
 
-**Zeitsprung** — Intervall in Sekunden für den Keyframe-Thumbnail-Browser (`0` = alle Keyframes anzeigen).
+**Zeitsprung** — zwei Einstellungen für den Keyframe-Thumbnail-Browser:
+
+- *Intervall (Sekunden)* — Abstand der angezeigten Keyframes (`0` = alle Keyframes anzeigen)
+- *Vorschaubild-Höhe (Pixel)* — Höhe der Kacheln, 60 bis 300, Vorgabe 100. Die Breite ergibt sich aus dem Seitenverhältnis des Videos, Bilder werden also nie verzerrt. Größere Bilder bedeuten weniger Kacheln pro Seite und damit häufigeres Blättern. Beide Werte greifen beim nächsten Öffnen des Dialogs.
 
 **Position-Slider** — *Beim Ziehen nur zu I-Frames springen*: begrenzt das Ziehen des Positionssliders auf I-Frames.
 

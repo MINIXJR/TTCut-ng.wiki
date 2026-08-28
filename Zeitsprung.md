@@ -29,6 +29,11 @@ Das Intervall wird **vom aktuellen Frame ausgehend** berechnet: Der nächstgeleg
 
 Größere Intervalle eignen sich für lange Aufnahmen, um schnell eine bestimmte Szene zu finden.
 
+### Bildgröße
+Die Höhe der Vorschaubilder lässt sich unter **Einstellungen → Navigation → Zeitsprung** einstellen (60 bis 300 Pixel, Vorgabe 100). Die Breite ergibt sich automatisch aus dem Seitenverhältnis des Videos.
+
+Größere Bilder bedeuten weniger Kacheln pro Seite — der Dialog rechnet die Aufteilung selbst aus. Die Änderung wirkt beim nächsten Öffnen des Dialogs.
+
 ### Seitennavigation
 - **Zurück** / **Vorwärts** Buttons zum Blättern (jeweils eine Bildschirmseite)
 - Aktuelle Seite wird als "Seite X / Y" angezeigt
