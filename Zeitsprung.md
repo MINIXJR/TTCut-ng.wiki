@@ -13,6 +13,10 @@ Den Zeitsprung-Dialog öffnet man über den **Zeitsprung**-Button im Hauptfenste
 ### Thumbnail-Übersicht
 - Jeder Keyframe wird als Vorschaubild mit Zeitstempel und Frame-Nummer angezeigt
 - Thumbnails werden im Hintergrund dekodiert
+- Solange ein Thumbnail noch dekodiert wird, zeigt die Kachel eine **graue**
+  Fläche mit der Frame-Nummer. Eine **dunkelrote** Fläche bedeutet dagegen, dass
+  die Dekodierung dieses Bildes fehlgeschlagen ist — die Kachel bleibt dann leer,
+  der Sprung zu diesem Frame funktioniert trotzdem
 - Das Seitenverhältnis der Thumbnails passt sich dynamisch an das Video an
 - Der Keyframe der aktuellen Frame-Position wird mit einem **blauen Rahmen** hervorgehoben und in der **Mitte** des Dialogs angezeigt
 
