@@ -202,6 +202,18 @@ Beide Ausgaben liegen auf der Zeitleiste der Elementary Streams (erster Video-PT
 
 Die OCR läuft über ccextractor mit dem deutschen tesseract-Sprachmodell. Zeichen außerhalb des tesseract-Zeichensatzes — etwa die Note ♪, die die OCR zu `>`, `}` oder `$` verstümmelt — repariert der Helfer `ttcut-ocr-glyphs` deterministisch: Er vergleicht die Randglyphen jeder Untertitelzeile pixelweise mit einer Template-Bibliothek (`/usr/share/ttcut-ng/ocr-glyphs/`). Neue Glyphen lassen sich ohne Code-Änderung mit dem `learn`-Modus des Helfers als PNG-Template ergänzen.
 
+Die Templates sind sender-spezifisch: Dieselbe Note wird unterschiedlich groß gerendert (etwa 15×24 px gegenüber 16×30 px), und der Größenvergleich verwirft eine fremde Variante. Jede Rendering-Variante braucht deshalb ihren eigenen `learn`-Aufruf.
+
+Welche Zeichen die OCR für ein Glyph rät, hängt ebenfalls vom Sender ab. Satzzeichen (`*`, `"`, `“`, `°`) ersetzt der Helfer immer, sobald das Bild die Note belegt. Buchstaben und Ziffern (`2`, `J`, `F`) sind mehrdeutig — sie können auch bedeuten, dass die OCR die Note übersehen hat und die Zeile wirklich so beginnt. Sie werden nur ersetzt, wenn eine gleichnamige `.txt`-Datei neben dem Template sie auflistet **und** das Zeichen allein steht — in `J Weine nicht` wird das `J` ersetzt, in `Ja, ich komme` bleibt es stehen:
+
+```
+/usr/share/ttcut-ng/ocr-glyphs/
+  note_thin__♪.png
+  note_thin__♪.txt      Inhalt: 2JF
+```
+
+Fehlt der Eintrag, bleibt das geratene Zeichen stehen und die Note wird davor eingefügt (`♪ 2 Du bist nicht allein,`) — der Text geht also nie verloren.
+
 ### Voraussetzungen: Installation von ccextractor und tesseract
 
 Der Untertitel-Export braucht keine eigene Konfiguration — die Werkzeuge müssen nur installiert sein. ttcut-demux findet sie über den `PATH`; das deutsche tesseract-Sprachmodell nutzt ccextractor automatisch.
@@ -229,7 +241,7 @@ ttcut-demux nutzt intern weitere Tools, die automatisch mitinstalliert werden:
 | **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Positionen werden in der `.info`-Datei gespeichert (`es_doubled_pts_aus`, dazu `es_total_aus` als Prüfwert — siehe [[Info-Datei-Format|Info-File-Format]]); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. |
 | **ttcut-ac3fix** | Repariert defekte AC3-Header in DVB-Streams. Einige Sender senden inkonsistente `acmod`-Felder. Das Tool erkennt und korrigiert dies automatisch (kann mit `-A` deaktiviert werden). |
 | **ttcut-audiofix** | Frame-Walk-Sanitizer für MP2/AC3/E-AC3-Audio-ES: entfernt Fremdbytes zwischen gültigen Frames, meldet CRC-defekte Frames (siehe „Defekt-Erkennung und -Reparatur"). |
-| **ttcut-ocr-glyphs** | Deterministische Glyph-Reparatur für OCR-Untertitel (siehe „Untertitel-Export"). Läuft nur mit `--subs`. |
+| **ttcut-ocr-glyphs** | Deterministische Glyph-Reparatur für OCR-Untertitel (siehe „Untertitel-Export"). Läuft nur mit `--subs`. Ein direkter Aufruf mit `--selftest` prüft die Ersetzungsregeln ohne Testmaterial. |
 
 Die Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.
 
