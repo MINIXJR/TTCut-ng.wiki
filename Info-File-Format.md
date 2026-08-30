@@ -121,9 +121,9 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 | `audio_N_trimmed_ms` | Integer | Audio-Trim am Anfang dieses Tracks für A/V-Sync (ms) |
 | `audio_N_ac3_fixed` | Boolean | `true` wenn die AC3-Header dieses Tracks repariert wurden (nur AC3) |
 | `audio_N_ac3_fixed_frames` | Integer | Anzahl der reparierten AC3-Frames (nur wenn `audio_N_ac3_fixed=true`) |
-| `audio_N_corrupt_ranges` | String | Video-Frame-Bereiche mit Audio-Strukturschäden dieses Tracks (`S-E,S-E,...`, ≤2 s gebündelt); von ttcut-audiofix gemeldet, in TTCut-ng als „Tonstörungen"-Marker angezeigt |
-| `audio_N_junk_bytes` | Integer | Von ttcut-audiofix entfernte Fremdbytes dieses Tracks |
-| `audio_N_dropped_frames` | Integer | Beim Sanitize verworfene, nicht rettbare Audio-Frames |
+| `audio_N_corrupt_ranges` | String | Video-Frame-Bereiche mit Audio-Strukturschäden dieses Tracks (`S-E,S-E,...`, ≤2 s gebündelt); von ttcut-audiofix gemeldet, in TTCut-ng als „Tonstörungen"-Marker angezeigt. **Steht nur in der Datei, wenn wirklich ein Schaden gefunden wurde** — der angeschnittene Rahmen an Anfang und Ende jeder Aufnahme zählt nicht dazu (siehe `audio_N_junk_bytes`) |
+| `audio_N_junk_bytes` | Integer | Von ttcut-audiofix entfernte Fremdbytes dieses Tracks. Enthält auch die beiden angeschnittenen Rahmen, auf denen jede Aufnahme beginnt und endet — die sind normal und erzeugen keinen Marker. Steht in der Datei, sobald überhaupt etwas entfernt wurde |
+| `audio_N_dropped_frames` | Integer | Beim Sanitize verworfene, nicht rettbare Audio-Frames (der angeschnittene letzte Rahmen einer Aufnahme zählt mit) |
 
 ### [subtitles]
 

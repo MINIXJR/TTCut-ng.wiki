@@ -187,7 +187,11 @@ Audio-Strukturschäden erscheinen dabei als eigene Marker „Tonstörungen: X–
 
 Dieselben Bereiche stehen zusätzlich direkt im Demux-Log — als Frame-Bereiche mit ungefährem Zeitstempel, z. B. `junk removed (418 bytes) at video frame(s) 224910-224910 (~1:14:58)` —, sodass sich Defekte auch ohne Blick in die `.info`-Datei einordnen lassen.
 
-Bei sauberen, unbeschädigten Aufnahmen ändert sich nichts — die Erkennung findet nichts und die Ausgabe ist byte-identisch zu einer Aufnahme ohne diese Prüfung.
+**Der angeschnittene Rahmen am Anfang und Ende ist kein Schaden.** Jede Aufnahme beginnt und endet mitten in einem Tonrahmen; dieser Rest ist kein gültiger Rahmen und wird entfernt, erzeugt aber weder einen „Tonstörungen"-Marker noch einen `audio_N_corrupt_ranges`-Eintrag. Im Log erscheint stattdessen eine Info-Zeile der Form `structure OK (trimmed 520 bytes of partial frame at the recording edges)`, und die entfernte Menge steht weiterhin in `audio_N_junk_bytes`. Ist am Rand mehr als ein Rahmen betroffen, war das kein sauberer Schnitt — dann wird wie bei jedem anderen Schaden gewarnt und markiert.
+
+Dasselbe gilt eine Ebene tiefer für das **PES-Paket**: Auch das letzte Paket der Aufnahme ist angeschnitten, worauf ffmpeg mit `PES packet size mismatch` und `Packet corrupt` reagiert. Liegen alle diese Meldungen einer Tonspur in den äußeren zwei Sekunden der Aufnahme, ersetzt eine Info-Zeile sie: `Audio: partial packet at the recording edge (normal, recording cut mid-packet)`. Liegt auch nur eine weiter innen, erscheinen wieder alle Meldungen — von den drei Zeilen, die ffmpeg je Paket ausgibt, trägt nur eine eine Zeitangabe, sie lassen sich also nicht einzeln zuordnen. Meldungen zur **Bildspur** bleiben davon unberührt; die werden weiterhin zu `corrupt_frame_ranges` und damit zu „Bildstörungen"-Markern.
+
+Bei sauberen, unbeschädigten Aufnahmen bleibt es bei dieser einen Info-Zeile — der Toninhalt ist unverändert.
 
 ## Untertitel-Export
 
