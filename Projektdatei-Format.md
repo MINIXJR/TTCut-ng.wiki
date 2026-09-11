@@ -143,7 +143,7 @@ Alle erkannten Landezonen (aus der Landezonen-Analyse) werden als Top-Level-Elem
 - **`<Description>`** — Menschenlesbare Beschreibung
 - **`<Confidence>`** — Confidence-Wert (0.00–1.00)
 - **`<Duration>`** — Dauer in Sekunden (für zeitbasierte Punkte wie Silence)
-- **`<AudioFrameFrom>`** / **`<AudioFrameTo>`** — Optional, nur bei `AudioAnomaly`: der exakte AC3-Frame-Bereich des Funds (beide Grenzen inklusiv), wie ihn der Tonstörungs-Scan ermittelt hat. Fehlen sie (Marker aus einem älteren Projekt), greift beim Öffnen des [[Reparatur-Dialogs|Tonanomalie-Reparatur]] eine Schätzung aus Video-Frame und Dauer.
+- **`<AudioFrameFrom>`** / **`<AudioFrameTo>`** — Optional, nur bei `AudioAnomaly`: der exakte AC3-Frame-Bereich des Funds (beide Grenzen inklusiv), wie ihn der Tonanomalie-Scan ermittelt hat. Fehlen sie (Marker aus einem älteren Projekt), greift beim Öffnen des [[Reparatur-Dialogs|Tonanomalie-Reparatur]] eine Schätzung aus Video-Frame und Dauer.
 
 ## `<LogoProfile>` (Top-Level, optional)
 

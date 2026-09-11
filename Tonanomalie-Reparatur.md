@@ -9,7 +9,7 @@ sich ein gefundener Störimpuls reparieren lässt.
 
 ## Was erkannt wird
 
-Der Tonstörungs-Scan läuft automatisch im Hintergrund, sobald Video und Audio
+Der Tonanomalie-Scan läuft automatisch im Hintergrund, sobald Video und Audio
 geladen sind (abschaltbar in den Landezonen-Einstellungen). Er untersucht nur
 die **erste AC3-Spur** und nur bei **48 kHz** — andere Formate (Stereo, MP2)
 werden nicht geprüft. Jeder Fund erscheint als **„Tonanomalie"**-Eintrag in
