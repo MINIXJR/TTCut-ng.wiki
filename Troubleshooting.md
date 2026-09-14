@@ -136,6 +136,22 @@ ttcut-ng 2>&1 | tee debug.log
 - Stellen Sie sicher, dass eine Elementary Stream-Datei geladen wurde (`.m2v`, `.264`, `.265`)
 - Container-Dateien (`.ts`, `.mkv`, `.mp4`) müssen zuerst demuxed werden
 
+### "Videodateien, die zusammen geschnitten werden sollen, müssen …"
+
+Diese Meldung erscheint, wenn ein Projekt mehrere Videos enthält und Sie einen
+Schnittbereich anlegen. Alle Videos eines Projekts landen in **einer**
+Ausgabedatei, deshalb müssen sie zusammenpassen. Geprüft wird beim Anlegen
+jedes Schnitts:
+
+- gleicher Codec (MPEG-2, H.264 oder H.265 — nicht gemischt),
+- gleiche Bildrate,
+- gleiche Anzahl Tonspuren, jeweils mit gleicher Bitrate, Abtastrate und
+  Version,
+- bei MPEG-2 zusätzlich gleiches Seitenverhältnis und gleiche Bildgröße.
+
+Der Schnitt wird dann nicht angelegt. Abhilfe: die Aufnahmen einzeln
+schneiden, oder die abweichende Aufnahme vorher auf dasselbe Format bringen.
+
 ### Smart Cut dauert lange
 
 - Die Schnittzeit ist hauptsächlich I/O-gebunden (Stream-Copy von Frame zu Frame)

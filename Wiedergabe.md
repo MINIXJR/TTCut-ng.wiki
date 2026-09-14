@@ -57,6 +57,13 @@ Wiedergabe einmalig eine temporäre MKV-Datei (Video + Audio gemuxt). Das
 verursacht beim **ersten** Abspielen einer Datei eine kurze Verzögerung von
 einigen Sekunden.
 
+Währenddessen erscheint ein Fortschrittsfenster („Wiedergabe wird
+vorbereitet"). Das Hauptfenster bleibt bedienbar — Sie können weiter
+navigieren, während die Datei entsteht. Mit **Abbrechen** brechen Sie die
+Vorbereitung ab; die halbfertige Datei wird dabei entfernt, und die
+Wiedergabe startet nicht. Wird währenddessen ein anderes Video geladen,
+wird die Vorbereitung ebenfalls verworfen.
+
 Seit v0.71.0 wird diese temporäre Datei zwischengespeichert: Erneutes Abspielen
 derselben Quelle startet **sofort**, ohne neue Verzögerung. Wird ein anderes
 Video geladen oder die Audio-Quelle gewechselt, wird die Datei automatisch neu
