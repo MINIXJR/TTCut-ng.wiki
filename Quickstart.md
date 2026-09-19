@@ -128,11 +128,12 @@ Die **Schnittliste** zeigt alle definierten Segmente mit Cut-In, Cut-Out, Länge
 
 Die **Audio-Drift**-Spalte zeigt den akkumulierten Audio-Frame-Boundary-Drift pro Schnitt (berechnet bei der Vorschau, bezogen auf die erste Audiospur). Vor der Vorschau steht dort "—".
 
-Die **Hinweis**-Spalte warnt vor zwei Auffälligkeiten an den Schnittgrenzen. Der Tooltip nennt jeweils die Details; treten beide zugleich auf, stehen sie nebeneinander (z.B. `Burst Ende + AC3 Ende`).
+Die **Hinweis**-Spalte warnt vor drei Auffälligkeiten an den Schnittgrenzen. Der Tooltip nennt jeweils die Details; treten mehrere zugleich auf, stehen sie nebeneinander (z.B. `Burst Ende + AC3 Ende`).
 
 | Eintrag | Bedeutung |
 |---|---|
 | `Burst Anfang` / `Burst Ende` / `Burst Anfang+Ende` | Ein lautes Audio-Fragment (Werbe-Burst) liegt am Cut-In, am Cut-Out oder an beiden. Der Tooltip nennt Pegel und Umgebungspegel in dB. Korrigieren lässt sich das in der [[Vorschau|Preview]]. Siehe [[Grenzen der Burst-Erkennung|Troubleshooting#grenzen-der-burst-erkennung]]. |
+| `Format Anfang` / `Format Ende` / `Format Anfang+Ende` | Nur MPEG-2: Das Seitenverhältnis (4:3/16:9) am Rand des Schnitts weicht vom Format ab, das im Schnitt überwiegt – typisch, wenn der Cut-In noch ein Bild des Sender-Trailers erwischt. Der Tooltip nennt den Frame, ab dem das überwiegende Format beginnt, und den Abstand, etwa `Beginnt in 4:3, der Schnitt ist ab Frame 23976 16:9 (+1)`. Das ist mehr als ein Schönheitsfehler: Die MKV-Datei übernimmt das Seitenverhältnis des ersten Frames für die ganze Datei, ein 16:9-Film wird dann gestaucht abgespielt. Korrigieren lässt sich das in der [[Vorschau|Preview]]. |
 | `AC3 Anfang` / `AC3 Ende` / `AC3 Anfang+Ende` | Das AC3-Kanalformat am Rand des Schnitts weicht vom Format des übrigen Segments ab (z.B. Stereo statt 5.1, weil der Sender zu früh umgeschaltet hat). Der Tooltip nennt den Wechsel, etwa `Audioformatwechsel am Ende: 3/2 → 2/0`. Ist [[AC3 Kanalformat normalisieren|Settings]] aktiv, ergänzt er `(Wird beim Schnitt normalisiert)`. |
 
 ### Vorschau

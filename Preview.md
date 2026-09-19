@@ -44,6 +44,14 @@ Läuft ein Clip durch, bleibt das Bild auf dem **letzten Frame** stehen. So läs
 
 Wenn an einem Schnittpunkt ein **Audio-Burst** erkannt wurde (lautes Audio-Fragment an einer Schnittgrenze), zeigt die Vorschau eine Warnung an. Ein Burst kann sowohl am Cut-Out als auch am Cut-In auftreten. Die Warnung steht in einer eigenen Zeile unterhalb der Bedienleiste und nennt den gemessenen Pegel. Rechts daneben steht der Knopf **1 Frame**: Er verschiebt den betroffenen Schnittpunkt um einen Frame, um den Burst zu vermeiden — bei einem Burst am Cut-In nach hinten (Pfeil nach rechts), bei einem Burst am Cut-Out nach vorn (Pfeil nach links). Der Tooltip des Knopfes nennt den betroffenen Schnittpunkt und die Richtung.
 
+## Seitenverhältnis-Wechsel am Schnittrand (MPEG-2)
+
+Beginnt oder endet ein Schnitt mit Frames in einem anderen Seitenverhältnis als der Rest des Schnitts – etwa mit dem letzten 4:3-Frame eines Sender-Trailers vor einem 16:9-Film –, zeigt die Vorschau das in einer eigenen Zeile an: welcher Schnitt, welches Format am Rand, ab welchem Frame das überwiegende Format beginnt (bzw. bis zu welchem es reicht) und wie weit das entfernt ist. Ohne Burst am selben Übergang rückt die Zeile an den Platz der Burst-Zeile.
+
+Der Knopf rechts daneben trägt die Frame-Nummer des Ziels und verschiebt den betroffenen Schnittpunkt **frame-genau** dorthin, auch über mehrere Frames: Cut-In nach hinten (Pfeil nach rechts), Cut-Out nach vorn (Pfeil nach links). Liegt das Ziel nicht auf einem I-Frame, wird der Anfang des Schnitts wie bei jedem solchen Cut-In neu kodiert. Danach wird der Clip neu erzeugt und die Zeile bestätigt die Verschiebung in Grün.
+
+Warum das wichtig ist: Die MKV-Datei übernimmt das Seitenverhältnis des ersten Frames für die ganze Datei. Ein einzelner 4:3-Frame am Anfang lässt einen 16:9-Film gestaucht abspielen. Dieselben Fälle nennt die Hinweis-Spalte der Schnittliste (`Format Anfang`/`Format Ende`) und – zusammen mit Audio-Bursts – der Warndialog beim Start des Schnitts.
+
 ## AC3-Normalisierung
 
 In der Vorschau wird die AC3-Kanalformat-Normalisierung angewendet, sofern in den [[Einstellungen|Settings]] aktiviert. So sieht und hört man genau das, was der finale Schnitt produzieren wird.

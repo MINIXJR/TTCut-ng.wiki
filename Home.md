@@ -40,7 +40,7 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 - [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, Tonanomalie, etc.)
 - [[Tonanomalie-Reparatur]] — Geplante Reparatur von AC3-5.1-Übertragungsstörungen vor dem Schnitt
 - [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
-- [[Vorschau|Preview]] — Vorschau und Audio-Burst-Warnung
+- [[Vorschau|Preview]] — Vorschau, Audio-Burst- und Seitenverhältnis-Warnung
 - [[Unterstützte Formate|Supported Formats]] — Video, Audio, Untertitel, Container
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert
 - [[ttcut-demux]] — TS-Demuxer Dokumentation (Multi-File, `-n` Parameter)
