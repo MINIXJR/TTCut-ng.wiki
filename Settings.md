@@ -48,6 +48,7 @@ Unten im Dialog liegen **Speichern** und **Abbrechen**. **Speichern** übernimmt
 
 - **AC3 Kanalformat an Schnitten normalisieren**: Bei Schnitten, an denen das AC3-Kanalformat wechselt (z.B. Stereo → 5.1), wird das Grenzframe automatisch umkodiert. Verhindert Wiedergabestottern.
 - **Minimaler Burst-Sprung über der Umgebung (dB, 0 = aus)**: Wie viele Dezibel ein Audio-Fragment an einer Schnittgrenze über seiner unmittelbaren Umgebung liegen muss, damit es als Werbe-Burst gemeldet wird. Höhere Werte = unempfindlicher. `0` schaltet die Burst-Erkennung vollständig ab — es erscheinen dann weder Icons in der Schnittliste noch Warnungen in Vorschau und Schnittdialog. Standard: 20. Siehe auch [[Grenzen der Burst-Erkennung|Troubleshooting#grenzen-der-burst-erkennung]].
+- **Kanalaufteilung bei der Wiedergabe**: Betrifft nur die Wiedergabe in TTCut-ng, nicht den Schnitt. Wechselt eine AC3-Spur ihre Kanalzahl mitten in der Aufnahme (5.1 ↔ 2.0, bei DVB üblich), baut mpv den Ausgabeweg an jeder Wechselstelle neu auf — der Audio-Ausgang wird geschlossen und neu geöffnet, je nach Ausgabegerät als Knacksen hörbar. `Original` (Vorgabe) ändert daran nichts; `5.1` hält die Ausgabe bei AC3-Spuren fest, dann entfällt der Wechsel. Stereo-Material belegt dabei einfach die vorderen Kanäle, es geht nichts verloren; Spuren, die von Haus aus nur Stereo können (MP2), werden nie festgehalten. Die fertige MKV ist nicht betroffen — der Schnitt vereinheitlicht das Kanalformat ohnehin (siehe die Option darüber).
 
 ### Audio-Sprachpräferenz
 

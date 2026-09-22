@@ -79,6 +79,12 @@ positioniert.
 - Die reine **Frame-für-Frame-Navigation** (I/P/B-Frames, Einzelschritte) ist
   unabhängig von der Wiedergabe und in [[Tastaturkürzel|Keyboard Shortcuts]]
   beschrieben.
+- **Knacksen an einem Tonformat-Wechsel:** Wechselt die AC3-Spur mitten in der
+  Aufnahme ihre Kanalzahl (5.1 ↔ 2.0), baut mpv den Ausgabeweg dort neu auf.
+  Die Einstellung *Kanalaufteilung bei der Wiedergabe* im Reiter
+  [[Audio & Sprache|Settings#audio--sprache]] hält die Ausgabe wahlweise fest,
+  dann entfällt der Wechsel. Betrifft nur die Wiedergabe; die geschnittene
+  Datei ist davon nicht berührt.
 
 ---
 ◀ [[Zeitsprung]] | [[Home]] | [[Tastaturkürzel|Keyboard Shortcuts]] ▶
