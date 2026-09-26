@@ -67,10 +67,14 @@ Mit aktiviertem Encoder (Standard) ist Schneiden an jeder Frame-Position möglic
 | Format | Dateiendungen | Status |
 |--------|--------------|--------|
 | **AC3** (Dolby Digital) | `.ac3` | Voll unterstützt |
-| **MPEG Audio** (MP2) | `.mp2`, `.mpa` | Voll unterstützt |
+| **MPEG Audio** (MP2, MP3) | `.mp2`, `.mpa`, `.mp3` | Voll unterstützt, auch 16/22,05/24 kHz |
 | AAC (ADTS) | `.aac` | Noch nicht implementiert |
 | EAC3 (Dolby Digital Plus) | `.eac3` | Noch nicht implementiert |
 | DTS | `.dts` | Noch nicht implementiert |
+
+Der Öffnen-Dialog und die automatische Suche neben dem Video bieten nur die
+unterstützten Formate an; eine `.aac`- oder `.eac3`-Datei neben dem Video wird
+nicht mitgeladen.
 
 **Workaround für nicht unterstützte Formate:**
 ```bash
