@@ -31,9 +31,20 @@ Reparatur-Dialog:
 - **Frame anspringen:** Springt im Hauptfenster zur Bildposition des Markers,
   für den visuellen Kontext.
 
+**OK** prüft die Reparatur sofort: Ist kein Kanal ausgewählt, wechselt
+das Kanalformat oder die Bitrate innerhalb des Bereichs, fehlt der Spur ein
+ausgewählter Kanal (z.B. Center auf einer Stereo-Passage) oder reicht der
+Bereich über das Dateiende, erscheint eine Meldung, und der Dialog bleibt
+offen, damit sich der Bereich noch anpassen lässt.
+
 Ist für diesen Fund bereits eine Reparatur geplant, zeigt das Kontextmenü
 stattdessen **„Reparatur bearbeiten…"** und **„Reparatur entfernen"**.
 **Entfernen** ist das Undo — es löscht die geplante Reparatur wieder.
+
+Wird ein Tonanomalie-Marker gelöscht, an dem eine geplante Reparatur hängt
+(auch über **„Alle löschen"**), fragt TTCut-ng nach: Marker und Reparatur
+verschwinden nur gemeinsam, bei **„Nein"** bleiben beide erhalten. Marker
+ohne Reparatur werden ohne Rückfrage gelöscht.
 
 Reparaturen leben nur im Projekt. Die Quelldateien (die AC3-Datei) werden
 dabei nie verändert; sie entstehen erst, wenn tatsächlich geschnitten wird.
@@ -49,9 +60,14 @@ nicht ausgewählt wurden.
 Kann eine geplante Reparatur nicht gebaut werden (z.B. weil sich die
 Audiodatei seit der Planung geändert hat), **bricht der Schnitt ab, bevor
 irgendetwas geschrieben wird** — die Störung wird nie stillschweigend
-übernommen. Reicht ein Reparaturbereich über eine Schnittgrenze hinweg
-(Cut-In/Cut-Out mitten im geplanten Bereich), nennt die Fehlermeldung das
-konkret und schlägt vor, den Bereich oder die Schnittpunkte anzupassen.
+übernommen. Ein Reparaturbereich darf über eine Schnittgrenze hinausragen
+(Cut-In/Cut-Out mitten im geplanten Bereich): repariert wird der Teil, der im
+Schnitt landet — auch in den kurzen Ausschnitten der Schnitt-Vorschau. Nur
+wenn der Bereich zwei Schnitte berührt, die mit **„AC3 Kanalformat an
+Schnitten normalisieren"** (siehe [[Einstellungen|Settings]]) in verschiedene
+Kanalformate umkodiert werden, bricht der Schnitt ab;
+die Fehlermeldung nennt das konkret und schlägt vor, den Bereich oder die
+Schnittpunkte anzupassen.
 
 ## Laden eines Projekts
 
