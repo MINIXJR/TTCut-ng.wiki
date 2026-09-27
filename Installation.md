@@ -43,7 +43,8 @@ sudo apt install ffmpeg mjpegtools python3-numpy
 | `libmpeg2-4` | MPEG-2 Decoding | Ja |
 | `libavformat` / `libavcodec` / `libavutil` / `libswscale` / `libavfilter` / `libswresample` | H.264/H.265 Smart Cut, Audio-Cutting, MKV-Muxing | Ja |
 | `libmpv` | Video-Vorschau mit Ton (als Bibliothek eingebunden, kein externer Prozess) | Ja |
-| `ffmpeg` (CLI) | MP4-Ausgabecontainer | Optional |
+| `zlib1g` | Komprimieren älterer Logdateien | Ja |
+| `ffmpeg` (CLI) | `ffmpeg`/`ffprobe` für `ttcut-demux` (TS → ES) | Optional |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 | `python3-numpy` | `ttcut-quality-check` | Optional |
 
