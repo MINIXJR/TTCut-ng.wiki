@@ -25,7 +25,7 @@ Die `.ttcut`-Datei ist das Projektformat von TTCut-ng. Sie speichert die komplet
 
 ## `<Video>`-Block
 
-Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Marker:
+Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte:
 
 ```xml
 <Video>
@@ -34,7 +34,6 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte/Mark
   <Audio>...</Audio>
   <Subtitle>...</Subtitle>
   <Cut>...</Cut>
-  <Marker>...</Marker>
 </Video>
 ```
 
@@ -108,21 +107,12 @@ Ein Schnittbereich (Cut-In bis Cut-Out):
 - **`<CutIn>`** — Start-Frame (Display-Order, 0-basiert)
 - **`<CutOut>`** — End-Frame (Display-Order, 0-basiert, inklusiv)
 
-### `<Marker>`-Unterblock
+### Ältere `<Marker>`-Blöcke
 
-Manuelle Marker:
-
-```xml
-<Marker>
-  <Order>0</Order>
-  <MarkerPos>15234</MarkerPos>
-  <MarkerType>1</MarkerType>
-</Marker>
-```
-
-- **`<Order>`** — Reihenfolge
-- **`<MarkerPos>`** — Frame-Position
-- **`<MarkerType>`** — Marker-Typ, aktuell immer `1` beim Schreiben, beim Lesen ignoriert
+Ältere Projektdateien können im `<Video>`-Block `<Marker>`-Einträge
+enthalten. Sie werden beim Laden stillschweigend überlesen und nicht mehr
+geschrieben. Manuelle Marker und VDR-Marken stehen als `<StreamPoint>`
+(siehe unten).
 
 ## `<StreamPoint>` (Landezonen, Top-Level)
 
