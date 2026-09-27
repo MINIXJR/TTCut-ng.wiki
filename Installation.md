@@ -29,7 +29,7 @@ Zweieinhalbfache der Aufnahmegröße frei sein.
 sudo apt install cmake ninja-build qt6-base-dev qt6-l10n-tools \
   libmpeg2-4-dev \
   libavformat-dev libavcodec-dev libavutil-dev libswscale-dev \
-  libavfilter-dev libswresample-dev libmpv-dev
+  libavfilter-dev libswresample-dev libmpv-dev zlib1g-dev
 ```
 
 ### Laufzeit-Abhängigkeiten

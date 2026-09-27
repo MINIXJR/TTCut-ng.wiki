@@ -145,11 +145,11 @@ dort steht auch, welche Erkennung für welchen Codec arbeitet.
 
 **Basis-Logging**
 
-- **Logfile erstellen**: Schreibt eine Logdatei (Pfad in der Kategorie *Pfade*)
+- **Logfile erstellen**: Schreibt eine Logdatei (Pfad in der Kategorie *Pfade*); aus = keine Datei, auch keine Rotation früherer Sitzungen
 - **Ausgabe auf Konsole**: Meldungen zusätzlich auf der Konsole
 - **Erweiterte Meldungen**: Ausführlichere Meldungen
 
-**Erweiterte Logging-Optionen** — schaltet die `qDebug`-Trace-Ausgabe einzelner Teilsysteme frei: Video-Index, FFmpeg-Decoder, Smart-Cut-Engine, MKV-Mux, Cut-Pipeline, AV-Stream-Parser, UI-Ereignisse und libav-Decoder/Muxer. Alle Trace-Optionen sind standardmäßig aus; Fehlermeldungen werden unabhängig davon angezeigt.
+**Erweiterte Logging-Optionen** — schaltet die `qDebug`-Trace-Ausgabe einzelner Teilsysteme frei: Video-Index, FFmpeg-Decoder, Smart-Cut-Engine, MKV-Mux, Cut-Pipeline, AV-Stream-Parser, UI-Ereignisse und libav-Decoder/Muxer. Alle Trace-Optionen sind standardmäßig aus; Fehlermeldungen – auch die von libav – stehen unabhängig davon im Log.
 
 ---
 ◀ [[Keyboard Shortcuts]] | [[Home]] | [[Schnittdialog]] ▶

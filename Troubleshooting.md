@@ -112,21 +112,26 @@ ffmpeg -i input.eac3 -c:a ac3 -b:a 384k output.ac3
 
 ## Log-Dateien
 
-TTCut-ng schreibt zwei voneinander unabhängige Log-Streams:
+Alle Meldungen landen in **einer** Logdatei, Standard
+`~/.cache/ttcut-ng/logfile.log` (XDG-Cache, Pfad unter Einstellungen → Pfade).
+Jede Zeile nennt Art, Uhrzeit und Quelldatei:Zeile, z.B.
+`[warning][14:05:12][ttcurrentframe:588] …`. Meldungen von Qt selbst tragen
+`[qt]`, Meldungen von libav `[libav]`.
 
-- **Strukturiertes Log** (`infoMsg`/`warningMsg`/`errorMsg` über TTMessageLogger):
-  Default `~/.cache/ttcut-ng/logfile.log` (XDG-Cache). Enthält UI-Aktionen,
-  Cut-Pipeline-Status, Warnungen/Fehler mit Datei:Zeile-Hinweis.
-- **Console-Output** (`qDebug`, `qWarning`):
-  Erscheint auf stderr, kann mit `tee` mitgeschnitten werden. Enthält
-  z.B. FFmpeg-Decoder-Traces (nur wenn unter Einstellungen → Logging
-  die Option **„FFmpeg decoder information"** aktiviert ist).
+- **Arten**: `info`, `warning`, `error`, `fatal`, `debug`. Fehler von libav
+  stehen immer im Log; alles darunter nur mit **„libav-Decoder/Muxer-Informationen"** unter Einstellungen →
+  Logging.
+- **Konsole**: `error`- und `fatal`-Zeilen gehen zusätzlich auf stderr, mit
+  **„Ausgabe auf Konsole"** alle Zeilen.
+- **Frühere Sitzungen**: Jeder Start schiebt die Datei weiter —
+  `logfile.log.1` (letzte Sitzung), `logfile.log.2.gz` … `logfile.log.10.gz`.
+  Ist **„Logfile erstellen"** aus, bleibt die Datei ganz unberührt.
 
-Beide gleichzeitig erfassen:
+Konsole und Logdatei gleichzeitig erfassen:
 
 ```bash
 ttcut-ng 2>&1 | tee debug.log
-# strukturiertes Log liegt parallel unter ~/.cache/ttcut-ng/logfile.log
+# die Logdatei liegt parallel unter ~/.cache/ttcut-ng/logfile.log
 ```
 
 ## Fehlerbehebung
