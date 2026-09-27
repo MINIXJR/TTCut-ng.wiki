@@ -29,7 +29,7 @@ ttcut-quality-check \
 | `--info` | * | .info-Datei (liest Framerate und Extra-Frames automatisch) |
 | `--tests` | Nein | Nur bestimmte Tests ausführen (kommasepariert) |
 | `--json` | Nein | JSON-Report speichern |
-| `--tmpdir` | Nein | Temporäres Verzeichnis (Standard: System-Temp) |
+| `--tmpdir` | Nein | Temporäres Verzeichnis (Standard: neues Verzeichnis neben der `--cut`-Datei) |
 | `--keep-tmpdir` | Nein | Temporäre Dateien nicht löschen |
 | `--defect-gap` | Nein | Defect-Region-Gruppierung: max. Abstand in Sekunden (Standard: aus TTCut-ng Settings oder 5) |
 | `--defect-offset` | Nein | Defect-Region-Vorlauf in Sekunden (Standard: aus TTCut-ng Settings oder 2) |
@@ -50,10 +50,10 @@ Die Frame-Nummern entsprechen den Werten aus der TTCut-ng Schnittliste (0-basier
 | # | Test | Beschreibung | Pass-Kriterium |
 |---|------|-------------|----------------|
 | 1 | Stream Metadata | Codec, Framerate, Frame-Anzahl | Muss mit Erwartungswerten übereinstimmen |
-| 2 | PTS Consistency | PTS-Intervalle gleichmäßig | Abweichung ≤ 0,5ms |
+| 2 | PTS Consistency | PTS-Intervalle gleichmäßig | Abweichung ≤ ein Zeitschritt des Streams (Matroska 1 ms), mindestens 0,5 ms |
 | 3 | Duration Match | Video- vs. Audio-Dauer | Differenz ≤ 50ms |
 | 4 | Visual Comparison | SSIM zwischen Original und Schnitt | Stream-Copy ≥ 0,99; Re-Encode ≥ 0,50 |
-| 5 | A/V Sync | Audio-Video-Synchronisation | Offset ≤ 50ms (Warnung bis 150ms) |
+| 5 | A/V Sync | Audio-Video-Versatz je Segment (10-s-Fenster an Anfang und Ende jedes Segments) | größter Versatz ≤ 50ms (Warnung bis 150ms); ohne klare Korrelationsspitze (gleichmäßiger Ton, Stille) „nicht messbar“ |
 | 6 | Audio Waveform | Klicks/Pops an Schnittgrenzen | Keine Impulse > 30dB über Nachbarn |
 | 7 | Defect Regions | Defekte Frames im Schnitt | Informativ (immer PASS) |
 
@@ -67,8 +67,8 @@ Die Frame-Nummern entsprechen den Werten aus der TTCut-ng Schnittliste (0-basier
 
 ## Abhängigkeiten
 
-- **Erforderlich:** ffmpeg (8.0+), ffprobe, python3 (3.8+); mkvmerge (nur für die Tests `visual` und `avsync`)
-- **Optional:** numpy (für A/V-Sync und Audio-Waveform), syncstart (`pip install syncstart`, genauere A/V-Sync-Messung)
+- **Erforderlich:** ffmpeg, ffprobe, python3 (3.9+); mkvmerge aus `mkvtoolnix` (nur für die Tests `visual` und `avsync`)
+- **Optional:** numpy (für A/V-Sync und Audio-Waveform)
 
 Ohne numpy werden Tests 5 und 6 mit WARN übersprungen.
 
@@ -90,7 +90,7 @@ Bei MPEG-2 DVB-Aufnahmen kann `ttcut-demux` Bilder mit doppelter PTS erkennen un
 
 ### Defect Region Settings
 
-Die Gruppierung liest die Einstellungen aus `~/.config/TTCut-ng/TTCut-ng.conf`:
+Die Gruppierung liest die Einstellungen aus `~/.config/TTCut-ng/TTCut-ng.conf` (Gruppe `[Settings]`, Schlüssel `Common\ExtraFrameClusterGap` usw.). Der Bericht nennt die Datei nur, wenn ein Wert wirklich daraus stammt:
 
 | Setting | Beschreibung | Standard |
 |---------|-------------|----------|
@@ -101,7 +101,7 @@ CLI-Parameter `--defect-gap` und `--defect-offset` überschreiben die Settings.
 
 ## Speicherplatz
 
-Tests 4 und 5 erstellen eine Referenz-MKV aus dem Original-ES (ungefähr gleiche Größe wie die Eingabedatei). Bei großen Dateien `--tmpdir` auf ein Dateisystem mit ausreichend Platz setzen.
+Tests 4 und 5 teilen sich eine Referenz-MKV aus Original-ES und Ton (ungefähr so groß wie die Eingabedateien). Sie liegt in einem temporären Verzeichnis neben der `--cut`-Datei; `--tmpdir` legt einen anderen Ort fest.
 
 ## Installation
 

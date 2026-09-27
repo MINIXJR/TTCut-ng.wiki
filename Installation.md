@@ -35,7 +35,7 @@ sudo apt install cmake ninja-build qt6-base-dev qt6-l10n-tools \
 ### Laufzeit-Abhängigkeiten
 
 ```bash
-sudo apt install ffmpeg mjpegtools python3-numpy
+sudo apt install ffmpeg mjpegtools python3-numpy mkvtoolnix
 ```
 
 | Paket | Zweck | Erforderlich |
@@ -47,6 +47,7 @@ sudo apt install ffmpeg mjpegtools python3-numpy
 | `ffmpeg` (CLI) | `ffmpeg`/`ffprobe` für `ttcut-demux` (TS → ES) | Optional |
 | `mjpegtools` (mplex) | MPEG-2 Multiplexing | Optional |
 | `python3-numpy` | `ttcut-quality-check` | Optional |
+| `mkvtoolnix` (mkvmerge) | `ttcut-quality-check`: Referenz für Bild- und A/V-Vergleich | Optional |
 
 ## Build aus Quellcode
 
