@@ -245,7 +245,7 @@ ttcut-demux nutzt intern weitere Tools, die automatisch mitinstalliert werden:
 | Tool | Aufgabe |
 |------|---------|
 | **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Positionen werden in der `.info`-Datei gespeichert (`es_doubled_pts_aus`, dazu `es_total_aus` als Prüfwert — siehe [[Info-Datei-Format|Info-File-Format]]); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. |
-| **ttcut-ac3fix** | Repariert defekte AC3-Header in DVB-Streams. Einige Sender senden inkonsistente `acmod`-Felder. Das Tool erkennt und korrigiert dies automatisch (kann mit `-A` deaktiviert werden). |
+| **ttcut-ac3fix** | Repariert AC3-Header, die Stereo melden, obwohl die Spur 5.1 trägt (`acmod`-Feld). Das Tool zählt dafür Stereo-Header ab 384 kbit/s — das trifft auch gültiges Stereo, deshalb entscheidet ttcut-demux: Nur wenn die Spur nicht fehlerfrei dekodiert, wird repariert, und die reparierte Fassung ersetzt die Spur nur, wenn sie mit weniger Fehlern dekodiert. Alles andere bleibt unverändert. Abschaltbar mit `-A`. |
 | **ttcut-audiofix** | Frame-Walk-Sanitizer für MP2/AC3/E-AC3-Audio-ES: entfernt Fremdbytes zwischen gültigen Frames, meldet CRC-defekte Frames (siehe „Defekt-Erkennung und -Reparatur"). |
 | **ttcut-ocr-glyphs** | Deterministische Glyph-Reparatur für OCR-Untertitel (siehe „Untertitel-Export"). Läuft nur mit `--subs`. Ein direkter Aufruf mit `--selftest` prüft die Ersetzungsregeln ohne Testmaterial. |
 
