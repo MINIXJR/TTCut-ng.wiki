@@ -183,7 +183,7 @@ zeigt, dass sie arbeitet und nicht hängt.
 
 Beim Öffnen des Videos importiert TTCut-ng diese Bereiche automatisch als [[Landezonen]] — siehe dort den Abschnitt „Videoverlust und Bildstörungen" für die genauen Marker-Texte und ihre Bedeutung.
 
-Audio-Strukturschäden erscheinen dabei als eigene Marker „Tonstörungen: X–Y (Spur N)" — korrekt der Tonspur zugeordnet statt als Bildfehler.
+Audio-Strukturschäden erscheinen dabei als eigene Marker „Tonstörungen: X–Y (Dateiname)" — mit dem Dateinamen der betroffenen Tonspur, wie er in der Tonliste steht, statt als Bildfehler.
 
 Dieselben Bereiche stehen zusätzlich direkt im Demux-Log — als Frame-Bereiche mit ungefährem Zeitstempel, z. B. `junk removed (418 bytes) at video frame(s) 224910-224910 (~1:14:58)` —, sodass sich Defekte auch ohne Blick in die `.info`-Datei einordnen lassen.
 
