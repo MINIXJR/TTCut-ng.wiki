@@ -1,11 +1,11 @@
 # Tonanomalie-Reparatur
 
-Bei manchen DVB-Aufnahmen enthält der Ton eine kurze Übertragungsstörung: ein
-lauter Center-Störimpuls tritt zusammen mit einem Impuls auf dem
-LFE-Kanal (Subwoofer) auf, in einem AC3-5.1-Stream, dessen LFE sonst digital
-still ist. Die Landezonen-Erkennung findet solche Stellen automatisch als
-**Tonanomalie**-Marker (siehe [[Landezonen]]). Diese Seite beschreibt, wie
-sich ein gefundener Störimpuls reparieren lässt.
+Bei manchen DVB-Aufnahmen enthält der AC3-Ton kurze Störungen: einen lauten
+Center-Störimpuls zusammen mit einem Impuls auf dem LFE-Kanal (Subwoofer),
+einen Knacks an einem harten Tonschnitt oder ein kurzes Loch im Ton. Die
+Landezonen-Erkennung meldet solche Stellen automatisch als
+**Tonanomalie**-Marker (siehe [[Landezonen]]). Diese Seite beschreibt, was
+gemeldet wird und wie sich eine gemeldete Stelle reparieren lässt.
 
 ## Was erkannt wird
 
@@ -16,16 +16,38 @@ werden nicht geprüft. Jeder Fund erscheint als **„Tonanomalie"**-Eintrag in
 der Landezonen-Liste, mit Sprung zum betroffenen Frame per Doppelklick wie
 jeder andere Marker auch.
 
+Der Scan führt zwei Suchen aus:
+
+- **Center+LFE-Störimpuls:** ein kurzer Störimpuls im Center zusammen mit
+  einem LFE-Impuls, in einer Spur, deren LFE sonst digital still ist
+  (mindestens 99 % der 5.1-Frames, einstellbar). Ist der LFE öfter aktiv,
+  gibt es für diese Suche keine Aussage. Stellen über etwa einer halben
+  Sekunde werden nicht gemeldet.
+- **Ton bricht ab:** der Ton aller Kanäle zusammen fällt schlagartig ab —
+  entweder um mindestens 30 dB und bleibt weg (Knacks an einem harten
+  Schnitt), oder er ist nach höchstens 32 ms wieder da (ein Loch); ein Loch
+  wird erst ab 45 dB Tiefe gemeldet. Diese Suche läuft auch auf
+  Stereo-Abschnitten der AC3-Spur. Die Stille, die `ttcut-demux` am Ende
+  einer Spur anhängt, wird nicht gemeldet.
+
+**Ein Marker ist ein Hinweis, wo sich das Anhören lohnt, kein Urteil.** Auf
+der Referenzaufnahme meldet der Scan vier Stellen: drei sind nach Gehör
+bestätigte Störungen, die vierte liegt in einem Werbeblock und wurde nicht
+beurteilt. Auf zwei weiteren Aufnahmen meldet er nichts.
+
 ## Reparatur planen
 
 **Rechtsklick** auf einen Tonanomalie-Eintrag → **„Reparieren…"** öffnet den
 Reparatur-Dialog:
 
 - **Kanalauswahl:** Welche der sechs 5.1-Kanäle (vorne links/rechts, Center,
-  LFE, hinten links/rechts) stummgeschaltet werden sollen. Vorbelegt sind die
-  Kanäle, in denen der Scan die Störung gefunden hat.
+  LFE, hinten links/rechts) stummgeschaltet werden sollen. Die Vorwahl kommt
+  vom Marker: Center und LFE bei einem Center+LFE-Störimpuls, alle Kanäle der
+  Stelle bei „Ton bricht ab" (auf einem Stereo-Abschnitt also links und
+  rechts). Ein Marker aus einem älteren Projekt wählt Center und LFE vor.
 - **Start/Ende (ms):** Der zu reparierende Zeitbereich, vorbelegt aus dem
-  Fund. Lässt sich von Hand nachjustieren.
+  Fund. Bei „Ton bricht ab" sind das drei AC3-Frames (96 ms) um die Stelle.
+  Lässt sich von Hand nachjustieren.
 - **Original abspielen** / **Reparatur abspielen:** Probehören vor und nach
   der geplanten Reparatur, direkt im Dialog.
 - **Frame anspringen:** Springt im Hauptfenster zur Bildposition des Markers,
@@ -82,8 +104,13 @@ bearbeiten oder entfernen.
 
 ## Einschränkungen
 
-- Nur die erste AC3-Spur, nur bei 48 kHz — Stereo- und MP2-Spuren werden
-  bewusst nicht unterstützt.
+- Nur die erste AC3-Spur, nur bei 48 kHz — MP2-Spuren und weitere AC3-Spuren
+  werden nicht untersucht.
+- Nicht jede Störung wird gefunden. Auf der Referenzaufnahme bleiben zwei
+  Stellen unentdeckt, die beim Anhören auffallen. Löcher unter 45 dB Tiefe
+  werden nicht gemeldet; drei solche Löcher waren dort nicht zu hören.
+- Die Schwellen der Suche „Ton bricht ab" stammen aus einer einzigen
+  Aufnahme mit Störungen und zwei ohne.
 - Speichert eine ältere TTCut-ng-Version das Projekt, geht die
   `<Repair>`-Information verloren (siehe [[Projektdatei-Format]]).
 
