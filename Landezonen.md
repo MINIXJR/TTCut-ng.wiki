@@ -20,9 +20,9 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 | Videoverlust / Signalverlust | Bildlücken durch TS-Korruption oder Signalausfall (ttcut-demux-Reparatur) | Video/Audio |
 | Bildstörungen | Erhaltene, aber als beschädigt erkannte Bildbereiche (ttcut-demux-Reparatur) | Video |
 | Tonanomalie | AC3-5.1-Übertragungsstörung: Center-Störimpuls zusammen mit einem LFE-Impuls in einer sonst digital stillen LFE-Spur (nur erste AC3-Spur, nur 48 kHz) | Audio |
-| Tonstörungen | Strukturschäden/CRC-fehlerhafte Frames, von `ttcut-audiofix` beim Demux gemeldet | Audio |
+| Ton-Datenfehler | Schäden in den Tondaten, von `ttcut-audiofix` beim Demux gemeldet: entfernter Müll zwischen zwei Rahmen oder ein Rahmen mit falscher Prüfsumme. Ein Hinweis zum Reinhören, kein Urteil — ein Rahmen mit falscher Prüfsumme kann ohne hörbaren Unterschied abspielen | Audio |
 
-> **Zur Begriffslage:** „Tonanomalie" bezeichnet durchgehend die AC3-5.1-Übertragungsstörung — die Einstellung im Dialog, den Scan und den daraus erzeugten Marker. Davon zu unterscheiden sind die unabhängigen **„Tonstörungen"**-Marker aus `ttcut-audiofix` (Strukturschäden, nicht Übertragungsstörungen) — beide Marker können nebeneinander auf demselben Stream erscheinen.
+> **Zur Begriffslage:** „Tonanomalie" bezeichnet durchgehend die AC3-5.1-Übertragungsstörung — die Einstellung im Dialog, den Scan und den daraus erzeugten Marker. Davon zu unterscheiden sind die unabhängigen **„Ton-Datenfehler"**-Marker aus `ttcut-audiofix` (Schäden in den Daten der Tonspur, nicht Übertragungsstörungen im Ton selbst) — beide Marker können nebeneinander auf demselben Stream erscheinen.
 
 ## Verwendung
 
