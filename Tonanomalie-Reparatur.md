@@ -5,7 +5,9 @@ Center-Störimpuls zusammen mit einem Impuls auf dem LFE-Kanal (Subwoofer),
 einen Knacks an einem harten Tonschnitt oder ein kurzes Loch im Ton. Die
 Landezonen-Erkennung meldet solche Stellen automatisch als
 **Tonanomalie**-Marker (siehe [[Landezonen]]). Diese Seite beschreibt, was
-gemeldet wird und wie sich eine gemeldete Stelle reparieren lässt.
+gemeldet wird und wie sich ein Center+LFE-Störimpuls reparieren lässt. Für
+„Ton bricht ab"-Marker gibt es keine Reparatur; sie sind ein Hinweis zum
+Anhören.
 
 ## Was erkannt wird
 
@@ -37,17 +39,19 @@ beurteilt. Auf zwei weiteren Aufnahmen meldet er nichts.
 
 ## Reparatur planen
 
-**Rechtsklick** auf einen Tonanomalie-Eintrag → **„Reparieren…"** öffnet den
-Reparatur-Dialog:
+**Rechtsklick** auf den Eintrag eines Center+LFE-Störimpulses →
+**„Reparieren…"** öffnet den Reparatur-Dialog. Bei einem „Ton bricht
+ab"-Eintrag fehlt dieser Menüpunkt: Die Reparatur schaltet Kanäle mit kurzer
+Blende stumm, und das endet so hart wie der Abbruch selbst — beim Probehören
+war zwischen Original und Reparatur kein Unterschied zu hören.
+
+Der Dialog bietet:
 
 - **Kanalauswahl:** Welche der sechs 5.1-Kanäle (vorne links/rechts, Center,
-  LFE, hinten links/rechts) stummgeschaltet werden sollen. Die Vorwahl kommt
-  vom Marker: Center und LFE bei einem Center+LFE-Störimpuls, alle Kanäle der
-  Stelle bei „Ton bricht ab" (auf einem Stereo-Abschnitt also links und
-  rechts). Ein Marker aus einem älteren Projekt wählt Center und LFE vor.
+  LFE, hinten links/rechts) stummgeschaltet werden sollen. Vorbelegt sind
+  Center und LFE.
 - **Start/Ende (ms):** Der zu reparierende Zeitbereich, vorbelegt aus dem
-  Fund. Bei „Ton bricht ab" sind das drei AC3-Frames (96 ms) um die Stelle.
-  Lässt sich von Hand nachjustieren.
+  Fund. Lässt sich von Hand nachjustieren.
 - **Original abspielen** / **Reparatur abspielen:** Probehören vor und nach
   der geplanten Reparatur, direkt im Dialog.
 - **Frame anspringen:** Springt im Hauptfenster zur Bildposition des Markers,
@@ -106,6 +110,8 @@ bearbeiten oder entfernen.
 
 - Nur die erste AC3-Spur, nur bei 48 kHz — MP2-Spuren und weitere AC3-Spuren
   werden nicht untersucht.
+- Reparieren lassen sich nur Center+LFE-Störimpulse. Für einen schlagartigen
+  Tonabbruch oder ein Loch gibt es keine Reparatur.
 - Nicht jede Störung wird gefunden. Auf der Referenzaufnahme bleiben zwei
   Stellen unentdeckt, die beim Anhören auffallen. Löcher unter 45 dB Tiefe
   werden nicht gemeldet; drei solche Löcher waren dort nicht zu hören.

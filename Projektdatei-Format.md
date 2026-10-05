@@ -134,7 +134,8 @@ Alle erkannten Landezonen (aus der Landezonen-Analyse) werden als Top-Level-Elem
 - **`<Confidence>`** — Confidence-Wert (0.00–1.00)
 - **`<Duration>`** — Dauer in Sekunden (für zeitbasierte Punkte wie Silence)
 - **`<AudioFrameFrom>`** / **`<AudioFrameTo>`** — Optional, nur bei `AudioAnomaly`: der exakte AC3-Frame-Bereich des Funds (beide Grenzen inklusiv), wie ihn der Tonanomalie-Scan ermittelt hat. Fehlen sie (Marker aus einem älteren Projekt), greift beim Öffnen des [[Reparatur-Dialogs|Tonanomalie-Reparatur]] eine Schätzung aus Video-Frame und Dauer.
-- **`<AudioChannels>`** — Optional, nur bei `AudioAnomaly`: Bitmaske der Kanäle, die der [[Reparatur-Dialog|Tonanomalie-Reparatur]] vorwählt (gleiche Bitfolge wie `<Channels>` in `<Repair>`). Fehlt sie (Marker aus einem älteren Projekt), wählt der Dialog Center und LFE vor.
+- **`<AudioChannels>`** — Optional, nur bei `AudioAnomaly`: Bitmaske der Kanäle der gemeldeten Stelle (gleiche Bitfolge wie `<Channels>` in `<Repair>`) — Center und LFE bei einem Center+LFE-Störimpuls, alle Kanäle der Stelle bei „Ton bricht ab". Fehlt sie (Marker aus einem älteren Projekt), wählt der [[Reparatur-Dialog|Tonanomalie-Reparatur]] Center und LFE vor.
+- **`<AnomalyKind>`** — Optional, nur bei `AudioAnomaly`: Art des Funds, `LfeBurst` (Center+LFE-Störimpuls) oder `AbruptStop` (Ton bricht ab). Für `AbruptStop` wird keine neue Reparatur angeboten. Fehlt das Element (Marker aus einem älteren Projekt), gilt der Marker als Center+LFE-Störimpuls.
 
 ## `<LogoProfile>` (Top-Level, optional)
 
