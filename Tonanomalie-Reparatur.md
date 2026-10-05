@@ -58,7 +58,8 @@ Der Dialog bietet:
 Beim Öffnen des Dialogs springt das Hauptfenster zur Bildposition des
 Markers, damit das Bild zur Stelle zu sehen ist.
 
-**OK** prüft die Reparatur sofort: Ist kein Kanal ausgewählt, wechselt
+**Vormerken** merkt die Reparatur für den Schnitt vor; geändert wird dabei
+noch nichts. Vorher wird sie geprüft: Ist kein Kanal ausgewählt, wechselt
 das Kanalformat oder die Bitrate innerhalb des Bereichs, fehlt der Spur ein
 ausgewählter Kanal (z.B. Center auf einer Stereo-Passage) oder reicht der
 Bereich über das Dateiende, erscheint eine Meldung, und der Dialog bleibt
@@ -77,6 +78,12 @@ Reparaturen leben nur im Projekt. Die Quelldateien (die AC3-Datei) werden
 dabei nie verändert; sie entstehen erst, wenn tatsächlich geschnitten wird.
 
 ## Wirkung beim Schnitt
+
+Nach dem Schnitt nennt das Abschlussfenster je Tonspur, was aus den
+vorgemerkten Reparaturen geworden ist: wie viele angewendet und wie viele
+Frames ersetzt wurden, und wie viele nicht angewendet wurden, weil sie
+außerhalb des Schnitts liegen oder deaktiviert sind. Dieselbe Zeile steht
+im Log.
 
 Beim Schneiden werden die betroffenen AC3-Frames dekodiert, die markierten
 Kanäle durch Stille mit einer kurzen Randüberblendung ersetzt und im
