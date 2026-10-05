@@ -54,8 +54,9 @@ Der Dialog bietet:
   Fund. Lässt sich von Hand nachjustieren.
 - **Original abspielen** / **Reparatur abspielen:** Probehören vor und nach
   der geplanten Reparatur, direkt im Dialog.
-- **Frame anspringen:** Springt im Hauptfenster zur Bildposition des Markers,
-  für den visuellen Kontext.
+
+Beim Öffnen des Dialogs springt das Hauptfenster zur Bildposition des
+Markers, damit das Bild zur Stelle zu sehen ist.
 
 **OK** prüft die Reparatur sofort: Ist kein Kanal ausgewählt, wechselt
 das Kanalformat oder die Bitrate innerhalb des Bereichs, fehlt der Spur ein
