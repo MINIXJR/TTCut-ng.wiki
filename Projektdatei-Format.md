@@ -69,11 +69,21 @@ dieser Audiospur (0 oder mehrfach je `<Audio>`):
   <Channels>12</Channels>
   <Method>silence-fade</Method>
 </Repair>
+<Repair>
+  <FrameFrom>30296</FrameFrom>
+  <FrameTo>30297</FrameTo>
+  <Channels>63</Channels>
+  <Method>fade-out</Method>
+  <FadeEnd>46536704</FadeEnd>
+  <FadeLength>960</FadeLength>
+  <Silence>522</Silence>
+</Repair>
 ```
 
 - **`<FrameFrom>`** / **`<FrameTo>`** — AC3-Frame-Bereich (32-ms-Raster), **beide Grenzen inklusiv**
-- **`<Channels>`** — Bitmaske der stummzuschaltenden Kanäle: Bit 0 = FL, Bit 1 = FR, Bit 2 = C, Bit 3 = LFE, Bit 4 = SL, Bit 5 = SR (Beispiel oben: `12` = Bit 2+3 = Center + LFE)
-- **`<Method>`** — Reparaturverfahren, aktuell immer `silence-fade`
+- **`<Channels>`** — Bitmaske der Kanäle: Bit 0 = FL, Bit 1 = FR, Bit 2 = C, Bit 3 = LFE, Bit 4 = SL, Bit 5 = SR (erstes Beispiel: `12` = Bit 2+3 = Center + LFE). Bei `silence-fade` die stummzuschaltenden Kanäle; bei `fade-out` die Kanäle des Markers — ausgeblendet werden immer alle
+- **`<Method>`** — Reparaturverfahren: `silence-fade` (ausgewählte Kanäle stummschalten) oder `fade-out` (alle Kanäle vor einem Tonabbruch ausblenden). Eine Reparatur mit einem anderen Wert wird beim Laden deaktiviert
+- **`<FadeEnd>`** / **`<FadeLength>`** / **`<Silence>`** — nur bei `fade-out`, alle in Samples der Tonspur (Frame *k* beginnt bei Sample *k* · 1536): die Stelle, an der der Ton auf null ist, die Länge der Ausblendung davor und die Länge der Stille danach. `<FrameFrom>`/`<FrameTo>` müssen genau die Frames sein, die diese Kurve berührt (einschließlich der 5 ms, in denen der Ton zurückkehrt); fehlen die Werte oder passen sie nicht zum Bereich, wird die Reparatur beim Laden deaktiviert
 
 ### `<Subtitle>`-Unterblock
 
@@ -135,7 +145,7 @@ Alle erkannten Landezonen (aus der Landezonen-Analyse) werden als Top-Level-Elem
 - **`<Duration>`** — Dauer in Sekunden (für zeitbasierte Punkte wie Silence)
 - **`<AudioFrameFrom>`** / **`<AudioFrameTo>`** — Optional, nur bei `AudioAnomaly`: der exakte AC3-Frame-Bereich des Funds (beide Grenzen inklusiv), wie ihn der Tonanomalie-Scan ermittelt hat. Fehlen sie (Marker aus einem älteren Projekt), greift beim Öffnen des [[Reparatur-Dialogs|Tonanomalie-Reparatur]] eine Schätzung aus Video-Frame und Dauer.
 - **`<AudioChannels>`** — Optional, nur bei `AudioAnomaly`: Bitmaske der Kanäle der gemeldeten Stelle (gleiche Bitfolge wie `<Channels>` in `<Repair>`) — Center und LFE bei einem Center+LFE-Störimpuls, alle Kanäle der Stelle bei „Ton bricht ab". Fehlt sie (Marker aus einem älteren Projekt), wählt der [[Reparatur-Dialog|Tonanomalie-Reparatur]] Center und LFE vor.
-- **`<AnomalyKind>`** — Optional, nur bei `AudioAnomaly`: Art des Funds, `LfeBurst` (Center+LFE-Störimpuls) oder `AbruptStop` (Ton bricht ab). Für `AbruptStop` wird keine neue Reparatur angeboten. Fehlt das Element (Marker aus einem älteren Projekt), gilt der Marker als Center+LFE-Störimpuls.
+- **`<AnomalyKind>`** — Optional, nur bei `AudioAnomaly`: Art des Funds: `LfeBurst` (Center+LFE-Störimpuls), `LastingStop` (Ton bricht ab und bleibt weg) oder `Hole` (Loch im Ton). `AbruptStop` steht für einen Tonabbruch, dessen Form nicht festgehalten wurde. Für `Hole` und `AbruptStop` wird keine neue Reparatur angeboten. Fehlt das Element (Marker aus einem älteren Projekt), gilt der Marker als Center+LFE-Störimpuls.
 
 ## `<LogoProfile>` (Top-Level, optional)
 
