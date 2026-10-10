@@ -78,12 +78,25 @@ dieser Audiospur (0 oder mehrfach je `<Audio>`):
   <FadeLength>960</FadeLength>
   <Silence>522</Silence>
 </Repair>
+<Repair>
+  <FrameFrom>96869</FrameFrom>
+  <FrameTo>96870</FrameTo>
+  <Channels>4</Channels>
+  <Method>donor-fill</Method>
+  <Donor>1</Donor>
+  <HoleStart>148791635</HoleStart>
+  <HoleEnd>148792446</HoleEnd>
+  <DonorShift>-413</DonorShift>
+  <Gain>1.4601</Gain>
+  <Match>0.9986</Match>
+</Repair>
 ```
 
 - **`<FrameFrom>`** / **`<FrameTo>`** — AC3-Frame-Bereich (32-ms-Raster), **beide Grenzen inklusiv**
 - **`<Channels>`** — Bitmaske der Kanäle: Bit 0 = FL, Bit 1 = FR, Bit 2 = C, Bit 3 = LFE, Bit 4 = SL, Bit 5 = SR (erstes Beispiel: `12` = Bit 2+3 = Center + LFE). Bei `silence-fade` die stummzuschaltenden Kanäle; bei `fade-out` die Kanäle des Markers — ausgeblendet werden immer alle
-- **`<Method>`** — Reparaturverfahren: `silence-fade` (ausgewählte Kanäle stummschalten) oder `fade-out` (alle Kanäle vor einem Tonabbruch ausblenden). Eine Reparatur mit einem anderen Wert wird beim Laden deaktiviert
+- **`<Method>`** — Reparaturverfahren: `silence-fade` (ausgewählte Kanäle stummschalten), `fade-out` (alle Kanäle vor einem Tonabbruch ausblenden) oder `donor-fill` (ein Loch aus einer zweiten Tonspur füllen). Eine Reparatur mit einem anderen Wert wird beim Laden deaktiviert
 - **`<FadeEnd>`** / **`<FadeLength>`** / **`<Silence>`** — nur bei `fade-out`, alle in Samples der Tonspur (Frame *k* beginnt bei Sample *k* · 1536): die Stelle, an der der Ton auf null ist, die Länge der Ausblendung davor und die Länge der Stille danach. `<FrameFrom>`/`<FrameTo>` müssen genau die Frames sein, die diese Kurve berührt (einschließlich der 5 ms, in denen der Ton zurückkehrt); fehlen die Werte oder passen sie nicht zum Bereich, wird die Reparatur beim Laden deaktiviert
+- **`<Donor>`** / **`<HoleStart>`** / **`<HoleEnd>`** / **`<DonorShift>`** / **`<Gain>`** / **`<Match>`** — nur bei `donor-fill`: die Position der Spenderspur in der Tonliste (wie `<Order>`); das Loch in Samples der Tonspur (Ende ausschließlich); die Lage desselben Tons in der Spenderspur minus seine Lage in dieser Spur, in Samples; der Pegelfaktor, einer je gefülltem Kanal; die Übereinstimmung beim Vormerken (nur Anzeige). `<Channels>` ist dabei `4` (Center) oder `3` (links und rechts). Fehlt ein Wert, passen die Werte nicht zum Frame-Bereich oder ist die Spenderspur keine Zweikanal-Spur mit 48 kHz dieses Videos, wird die Reparatur beim Laden deaktiviert.
 
 ### `<Subtitle>`-Unterblock
 

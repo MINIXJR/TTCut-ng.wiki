@@ -5,9 +5,8 @@ Center-Störimpuls zusammen mit einem Impuls auf dem LFE-Kanal (Subwoofer),
 einen Knacks an einem harten Tonschnitt oder ein kurzes Loch im Ton. Die
 Landezonen-Erkennung meldet solche Stellen automatisch als
 **Tonanomalie**-Marker (siehe [[Landezonen]]). Diese Seite beschreibt, was
-gemeldet wird und wie sich ein Center+LFE-Störimpuls und ein Tonabbruch
-reparieren lassen. Für „Loch im Ton"-Marker gibt es keine Reparatur; sie
-sind ein Hinweis zum Anhören.
+gemeldet wird und wie sich ein Center+LFE-Störimpuls, ein Tonabbruch und ein
+Loch im Ton reparieren lassen.
 
 ## Was erkannt wird
 
@@ -49,13 +48,15 @@ Reparatur-Dialog. Welche Reparatur er anbietet, folgt aus dem Marker:
 |---|---|
 | Center+LFE-Störimpuls | ausgewählte Kanäle stummschalten |
 | Ton bricht ab | alle Kanäle vor dem Abbruch ausblenden |
-| Loch im Ton | keine — der Menüpunkt fehlt |
+| Loch im Ton | aus einer zweiten Tonspur füllen |
 
-Bei einem Loch hilft keine der beiden: Stummschalten mit kurzer Blende
-endet so hart wie das Loch selbst — beim Probehören war zwischen Original
-und Reparatur kein Unterschied zu hören.
+Für ein Loch braucht es eine zweite Tonspur mit zwei Kanälen und 48 kHz
+(MP2 oder AC3 2.0), die denselben Ton trägt. Fehlt sie, bietet der Marker
+keine Reparatur an.
 
 ### Center+LFE-Störimpuls: stummschalten
+
+![Reparatur-Dialog: Kanäle stummschalten](images/ttcutng-repair-mute.png)
 
 Der Dialog bietet:
 
@@ -68,6 +69,8 @@ Der Dialog bietet:
   der geplanten Reparatur, direkt im Dialog.
 
 ### Ton bricht ab: ausblenden
+
+![Reparatur-Dialog: Ausblenden vor dem Abbruch](images/ttcutng-repair-fadeout.png)
 
 Der Ton aller Kanäle wird vor dem Abbruch ausgeblendet, bleibt über den
 Abbruch hinweg still und kehrt innerhalb von 5 ms zum Original zurück. Der
@@ -88,7 +91,51 @@ Findet die Suche an der Stelle keinen Abbruch, steht das Feld auf dem
 Anfang des mittleren Frames des Markers, und der Dialog meldet **„Kein
 Abbruch gefunden. Bitte das Ende der Ausblendung nach Gehör einstellen."**
 
-### Für beide Reparaturen
+### Loch im Ton: aus zweiter Tonspur füllen
+
+![Reparatur-Dialog: Loch aus zweiter Tonspur füllen](images/ttcutng-repair-fill.png)
+
+Der Ton im Loch wird aus einer zweiten Tonspur derselben Aufnahme ersetzt.
+In einer 5.1-Spur wird nur der Center gefüllt, aus der Mitte der beiden
+Kanäle der Spenderspur; in einer Stereo-AC3-Spur links aus links und rechts
+aus rechts. Vor und hinter dem Loch wird je 2 ms übergeblendet, alle
+übrigen Kanäle bleiben unverändert. Der Dialog zeigt dazu die Zeile
+**„Reparatur: Loch aus zweiter Tonspur füllen"** und bietet:
+
+- **Spenderspur:** die Tonspur, aus der gefüllt wird. Vorbelegt ist die
+  erste passende Spur mit derselben Sprache wie die reparierte Spur, sonst
+  die erste passende. Das ist die einzige Einstellung.
+- **Loch**, **Versatz**, **Übereinstimmung:** was TTCut-ng für diese
+  Spenderspur gefunden hat — Lage und Länge des Lochs, der Abstand zur
+  erwarteten Stelle in der Spenderspur und wie gut die Spenderspur neben
+  dem Loch zum Original passt (1,00 = gleich). Nur Anzeige.
+- **Original abspielen** / **Reparatur abspielen** wie oben.
+
+Liegt die Übereinstimmung unter 0,80, meldet der Dialog **„Die Spenderspur
+passt an dieser Stelle kaum, die Füllung bringt wenig."** Vormerken lässt
+sich die Reparatur trotzdem.
+
+Lässt sich nichts füllen, steht statt der Werte der Grund, und „Vormerken"
+ist gesperrt:
+
+- **„Kein Loch gefunden."**
+- **„Das Loch liegt neben dem Marker."** — es wurde eines gefunden, aber
+  außerhalb der drei AC3-Frames des Markers.
+- **„Neben dem Loch fehlt Ton für den Vergleich."** — das Loch liegt am
+  Anfang oder Ende der Spur, oder die Spenderspur reicht nicht bis dorthin.
+- **„Das Tonformat wechselt neben dem Loch."**
+- **„Dieses Tonformat lässt sich nicht füllen."** — die AC3-Spur ist an der
+  Stelle weder 5.1 noch Stereo.
+- **„Die Spenderspur lässt sich nicht lesen."** — die Datei fehlt oder
+  beginnt nicht mit einem Ton-Frame; der Grund steht im Log.
+
+Wird die Spenderspur später aus der Tonliste entfernt, bleibt die Reparatur
+erhalten, wird aber nicht mehr angewendet; der Marker zeigt das mit
+**„(Reparatur ABGESCHALTET – die Spenderspur fehlt)"** an. Über
+**„Reparatur bearbeiten…"** lässt sich eine andere Spenderspur wählen,
+solange es eine passende gibt.
+
+### Für alle Reparaturen
 
 Beim Öffnen des Dialogs springt das Hauptfenster zur Bildposition des
 Markers, damit das Bild zur Stelle zu sehen ist.
@@ -124,7 +171,9 @@ im Log.
 Beim Schneiden werden die betroffenen AC3-Frames dekodiert, bearbeitet und
 im Ziel-Kanallayout neu kodiert: Beim Stummschalten werden die markierten
 Kanäle durch Stille mit einer kurzen Randüberblendung ersetzt, beim
-Ausblenden wird der Ton aller Kanäle vor dem Abbruch heruntergeregelt. Alles
+Ausblenden wird der Ton aller Kanäle vor dem Abbruch heruntergeregelt, beim
+Füllen eines Lochs wird der Ton der gefüllten Kanäle über das Loch durch
+den der Spenderspur ersetzt. Alles
 außerhalb des geplanten Bereichs bleibt unverändert — beim Stummschalten
 auch die übrigen Kanäle innerhalb des Bereichs, sofern sie nicht ausgewählt
 wurden.
