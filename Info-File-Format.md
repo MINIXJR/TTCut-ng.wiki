@@ -98,16 +98,18 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 |------|-----|-------------|
 | `first_video_pts` | Float | Erster Video-PTS (in Sekunden) |
 | `first_audio_pts` | Float | Erster Audio-PTS (in Sekunden) |
-| `audio_trimmed_ms` | Integer | Audio-Trim am Anfang für A/V-Sync (ms) |
+| `audio_trimmed_ms` | Integer | Am Anfang weggelassener Ton der ersten Tonspur: Audio-Frames vor dem ersten Bild (ms); derselbe Wert wie `audio_0_trimmed_ms` |
 | `video_duration_ms` | Integer | Video-Gesamtdauer (ms), gemessen aus der Video-PTS-Spanne: erstes dekodierbares Bild bis letzte PTS plus eine Frame-Dauer (nicht die Container-Dauer) |
 | `audio_duration_ms` | Integer | Audio-Gesamtdauer (ms) |
 | `duration_drift_ms` | Integer | Differenz Video- minus Audio-Dauer (ms) |
 | `drift_rate_ms_per_min` | Float | Drift-Rate pro Minute (ms/min) |
-| `av_offset_ms` | Integer | A/V-Sync-Offset nach Korrektur (ms) |
+| `av_offset_ms` | Integer | Startversatz der ersten Tonspur (ms), für Programme, die die Werte je Spur nicht lesen |
 
-**av_offset_ms** wird von TTCut-ng beim MKV-Muxing als `itsoffset` angewendet:
-- Positiv: Audio startet nach Video (wird verzögert)
-- Negativ: Audio startet vor Video (wird vorgezogen)
+**av_offset_ms** wendet TTCut-ng beim MKV-Muxing nur an, wenn die Datei keine
+`audio_N_start_offset_ms` enthält. Sonst rechnet es den Startversatz jeder
+Tonspur beim Schnitt zu ihrer Verzögerung (siehe `audio_N_start_offset_ms`).
+- Positiv: der Ton gehört später (wird verzögert)
+- Negativ: der Ton gehört früher (wird vorgezogen)
 
 ### [audio]
 
@@ -118,7 +120,10 @@ A/V-Sync-Informationen. Alle Zeitangaben in Millisekunden (sofern nicht anders a
 | `audio_N_codec` | String | Codec: `ac3`, `mp2`, `eac3`, `aac`, `mp3` |
 | `audio_N_lang` | String | ISO 639-2 Sprachcode (z.B. `deu`, `eng`, `und`) |
 | `audio_N_first_pts` | Float | Erster PTS dieses Audio-Tracks (in Sekunden) |
-| `audio_N_trimmed_ms` | Integer | Audio-Trim am Anfang dieses Tracks für A/V-Sync (ms) |
+| `audio_N_trimmed_ms` | Integer | Am Anfang weggelassener Ton dieses Tracks: Audio-Frames vor dem ersten Bild (ms) |
+| `audio_N_silence_ms` | Integer | Eingefügte Stille dieses Tracks (ms): am Anfang, in Tonlücken und am Ende. Steht nur in der Datei, wenn der Wert nicht 0 ist |
+| `audio_N_removed_ms` | Integer | In Bildlücken weggelassener Ton dieses Tracks (ms). Steht nur in der Datei, wenn der Wert nicht 0 ist |
+| `audio_N_start_offset_ms` | Integer | Startversatz dieses Tracks (ms, mit Vorzeichen): der Rest unterhalb eines Audio-Frames, um den der Ton gegenüber dem Bild versetzt in der Datei liegt. TTCut-ng rechnet ihn beim Schnitt zur Verzögerung der Spur dazu (positiv = Spur später). Fehlt der Schlüssel, konnte ttcut-demux den Wert an der fertigen Datei nicht nachweisen — oder die Datei stammt aus einem älteren ttcut-demux |
 | `audio_N_ac3_fixed` | Boolean | `true` wenn die AC3-Header dieses Tracks repariert wurden (nur AC3) |
 | `audio_N_ac3_fixed_frames` | Integer | Anzahl der reparierten AC3-Frames (nur wenn `audio_N_ac3_fixed=true`) |
 | `audio_N_corrupt_ranges` | String | Video-Frame-Bereiche mit Audio-Strukturschäden dieses Tracks (`S-E,S-E,...`, ≤2 s gebündelt); von ttcut-audiofix gemeldet, in TTCut-ng als „Ton-Datenfehler"-Marker angezeigt. Entfernter Müll und Frames mit falscher Prüfsumme stehen gemeinsam in diesem Feld; welche Art vorliegt, nennt nur das Demux-Log. **Steht nur in der Datei, wenn wirklich ein Schaden gefunden wurde** — der angeschnittene Frame an Anfang und Ende jeder Aufnahme zählt nicht dazu (siehe `audio_N_junk_bytes`) |
@@ -212,8 +217,8 @@ Audio-Lücken entstehen durch fehlende Audio-Pakete im Quell-TS; ttcut-demux fü
 
 Bildverlust entsteht durch Sendestörungen oder Empfangsausfälle. Die fehlenden
 Bilder lassen sich nicht wiederherstellen — das Bild springt an diesen Stellen.
-Der Ton bleibt trotzdem synchron: ttcut-demux verrechnet für jede Störzone, wie
-viel Bild und wie viel Ton verloren gingen, und gleicht nur die Differenz aus.
+Der Ton bleibt trotzdem synchron: hinter der Lücke legt ttcut-demux jeden
+Audio-Frame wieder auf das Bild, das sein Zeitstempel nennt.
 
 `es_lost_ms` und die Millisekunden-Angaben in `es_missing_ranges` stammen aus
 derselben Messung und nennen deshalb denselben Verlust. Liegt `es_lost_ms` über

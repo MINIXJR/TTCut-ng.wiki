@@ -114,15 +114,17 @@ Beschädigte Aufnahmen — etwa durch TS-Paket-Korruption oder einen VDR-Signalv
 
 ### Was passiert
 
-ttcut-demux sucht in allen Segmenten der Aufnahme (bei VDR-Mehrteil-Aufnahmen auch an den Segmentnähten) nach Zeitstempel-Sprüngen im Video- und Audiostrom. Wird ein Loch gefunden, wird es zeitachsen-treu repariert:
+ttcut-demux legt jeden Audio-Frame auf das Bild, das sein Zeitstempel nennt — gelesen aus der Original-Aufnahme, vom ersten bis zum letzten Bild, über alle Segmente einer VDR-Mehrteil-Aufnahme und über jede Störung hinweg:
 
-- **Reines Audioloch** (z.B. kurzer Empfangsaussetzer nur im Ton): Es wird passgenau Stille eingefügt — mit der korrekten Kanalbelegung der Aufnahme (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
-- **Videoloch** (Bilder fehlen, meist bei Signalverlust): Der entsprechende Audio-Abschnitt wird herausgeschnitten, damit Bild und Ton weiterhin synchron bleiben.
+- **Audio-Frames ohne Bild** — vor dem ersten Bild, hinter dem letzten oder in einer Bildlücke (Bilder fehlen, meist bei Signalverlust) — werden weggelassen. Hinter der Lücke sitzt der Ton wieder auf seinem Bild.
+- **Fehlende Audio-Frames** (z.B. ein Empfangsaussetzer nur im Ton, auch am Anfang und am Ende der Aufnahme) werden durch Stille im Format der Spur ersetzt: gleicher Codec, gleiche Abtastrate, Kanalbelegung und Bitrate (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
 - **Strukturschäden im Audio-ES** (Fremdbytes zwischen gültigen Frames, CRC-defekte Frames): `ttcut-audiofix` läuft pro Tonspur über den extrahierten Elementary Stream, entfernt Fremdbytes und meldet CRC-defekte Frames, ohne sie zu verändern. Ohne diese Bereinigung konnte ein Bruch in der Frame-Kette den libav-Demuxer die Spur vorzeitig aufgeben lassen — der Ton endete dann weit vor dem Bild.
 
-Die Reparatur arbeitet ohne erneutes Kodieren (Stream-Copy) — erhaltene Audio-Abschnitte bleiben bitgenau unverändert, nur an den Lochstellen wird geschnitten bzw. Stille eingefügt. Eingefügte Stille wird auf ganze Audio-Frames gerundet (der Rest ist kleiner als ein halber Frame und damit unhörbar).
+Die Audio-Frames werden kopiert, nie neu kodiert — erhaltener Ton bleibt bitgenau unverändert, und ein Wechsel der Kanalbelegung mitten in einer AC3-Spur (Stereo ↔ 5.1) bleibt erhalten. Weil nur ganze Audio-Frames gesetzt werden, bleibt je Tonspur ein Rest unterhalb eines Audio-Frames. Er steht als `audio_N_start_offset_ms` in der `.info`-Datei, und TTCut-ng rechnet ihn beim Schnitt zur Verzögerung der Spur dazu.
 
-Nach jeder Reparatur prüft ttcut-demux die Gesamtdauer der Spur gegen den erwarteten Wert (Originaldauer plus Summe aller Eingriffe). Weicht sie ab, wird die reparierte Fassung verworfen und die Originalspur unangetastet gelassen — es erscheint dann eine Warnung im Log statt einer stillschweigend beschädigten Spur.
+Lässt sich eine Tonspur nicht auf das Bild legen (ihr Codec ist weder MP2 noch AC3/E-AC3, oder die extrahierte Datei passt nicht zu den gelesenen Paketen), bleibt sie, wie sie extrahiert wurde, und das Log warnt mit `left as extracted (NOT aligned to the picture)`.
+
+Fehlt `audio_N_start_offset_ms` in der `.info`, weil die Aufnahme mit einem älteren ttcut-demux demuxt wurde, behält sie ihren Versatz zwischen Ton und Bild — solche Aufnahmen neu demuxen.
 
 ### Meldungen und .info-Felder
 
@@ -132,7 +134,9 @@ Jede gefundene und reparierte Stelle wird in der .info-Datei vermerkt:
 |------|-----------|
 | `es_missing_frames` / `es_missing_ranges` | Video-Bildlücken (Frame-Bereiche, die in der Aufnahme fehlen) |
 | `corrupt_frame_ranges` | Bildbereiche, die zwar vorhanden, aber als beschädigt erkannt sind |
-| `audio_N_silence_ms` / `audio_N_removed_ms` | Pro Audiospur: wie viel Stille eingefügt bzw. wie viel Audio entfernt wurde |
+| `audio_N_trimmed_ms` | Pro Audiospur: am Anfang weggelassener Ton (Audio-Frames vor dem ersten Bild) |
+| `audio_N_silence_ms` / `audio_N_removed_ms` | Pro Audiospur: wie viel Stille eingefügt wurde (am Anfang, in Tonlücken, am Ende) bzw. wie viel Ton in Bildlücken weggelassen wurde |
+| `audio_N_start_offset_ms` | Pro Audiospur: der Rest unterhalb eines Audio-Frames, den TTCut-ng beim Schnitt zur Verzögerung der Spur rechnet |
 | `audio_N_corrupt_ranges` / `audio_N_junk_bytes` / `audio_N_dropped_frames` | Pro Audiospur: Video-Frame-Bereiche mit Audio-Strukturschäden (`S-E,...`, ≤2 s gebündelt), entfernte Fremdbytes, dabei verworfene Audio-Frames |
 
 Zusätzlich prüft ttcut-demux die Gesamtzahl der Bilder im Ergebnis gegen die erwartete Anzahl und warnt laut, falls ein stilles Loch (ohne erkennbaren Zeitstempel-Sprung) übrig geblieben sein sollte.
@@ -166,8 +170,8 @@ sobald es mehr als eine Sekunde ist:
 
 Das ist keine Schadensbewertung, sondern eine Tatsache über das Material: an
 diesen Stellen sind Bilder nie aufgezeichnet worden, und das Bild springt dort.
-Der Ton bleibt synchron — für jede Störzone wird verrechnet, wie viel Bild und
-wie viel Ton verloren ging, und nur die Differenz ausgeglichen. Beide Angaben
+Der Ton bleibt synchron — hinter der Lücke sitzt jeder Audio-Frame wieder auf
+dem Bild, das sein Zeitstempel nennt. Beide Angaben
 können zugleich zutreffen: eine Aufnahme kann Materialverlust haben und
 trotzdem als brauchbar durchgehen, oder umgekehrt.
 
@@ -256,8 +260,7 @@ Die Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automati
 - **Multi-Core**: Paralleles Audio/Video-Demuxing
 - **VDR Multi-File**: Automatische Erkennung und Verkettung von VDR-Split-Aufnahmen
 - **Filler-NALUs**: Automatisch entfernt bei H.264/H.265 (via ffmpeg `filter_units`)
-- **Audio-Trim**: Trimmt Audio am Anfang für A/V-Offset-Korrektur
-- **Audio-Padding**: Padding am Ende (ProjectX-Style) — reduziert den A/V-Drift deutlich. Nutzt `anullsrc + concat stream-copy` statt Voll-Re-Encoding, um AC3 per-Frame acmod-Informationen (Stereo/5.1-Wechsel) zu erhalten.
+- **Ton auf dem Bild**: Jeder Audio-Frame wird nach seinem Zeitstempel auf das Bild gelegt; fehlender Ton wird Stille, Ton ohne Bild entfällt. Frame-Kopie statt Re-Encoding — der Wechsel der AC3-Kanalbelegung (Stereo/5.1) bleibt erhalten.
 - **Audio-Sanitize**: Frame-Walk-Bereinigung defekter Audio-ES via ttcut-audiofix
 - **Untertitel-Export**: optional per `--subs` (verlustfreie `.mks` + OCR-Text-SRT)
 - **Duration-Mismatch-Erkennung**: Wird in `.info` dokumentiert
@@ -286,7 +289,6 @@ sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
 | MPEG-2 | Ja | Ja |
 | .info Metadaten | Ja | Nein |
 | A/V-Sync-Korrektur | Ja | Teilweise |
-| Audio-Padding | Ja | Ja |
 | VDR-Marks | Ja | Nein |
 | VDR Multi-File | Ja | Nein |
 | Multi-Core | Ja | Nein |
