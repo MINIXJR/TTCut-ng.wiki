@@ -35,8 +35,8 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 
 | Taste | Funktion |
 |-------|----------|
-| `[` | Cut-In setzen |
-| `]` | Cut-Out setzen |
+| `[` | Cut-In setzen — wie der Knopf **Cut-In setzen**: ohne Encoder-Modus nur an gültigen Schnittpunkten |
+| `]` | Cut-Out setzen — ebenso wie der Knopf **Cut-Out setzen** |
 
 ## Maus
 

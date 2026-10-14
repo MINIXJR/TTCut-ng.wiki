@@ -17,7 +17,7 @@ möchte.
 
 ## Aufbau
 
-Die Datei hat vier Abschnitte:
+Die Datei hat fünf Abschnitte:
 
 | Abschnitt | Inhalt |
 |---|---|
@@ -25,6 +25,7 @@ Die Datei hat vier Abschnitte:
 | `[MainWindow]` | Position, Größe und Maximierungszustand des Hauptfensters |
 | `[QuickJumpDialog]` | Größe des Zeitsprung-Dialogs |
 | `[SettingsDialog]` | Zuletzt geöffnete Kategorie des Einstellungsdialogs |
+| `[progressCalibration]` | Gelernte Zeitwerte für die Fortschrittsanzeige (je Ton-, Video- und Mux-Stufe); TTCut-ng schreibt sie nach einem fertigen Schnitt selbst |
 
 Alle Werte stehen als lesbarer Text — Zahlen als Zahlen, Wahrheitswerte als
 `true`/`false`, Listen mit Komma getrennt. Es gibt keine kodierten Blöcke.
