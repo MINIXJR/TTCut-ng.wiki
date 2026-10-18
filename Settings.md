@@ -19,7 +19,7 @@ Unten im Dialog liegen **Speichern** und **Abbrechen**. **Speichern** übernimmt
 - *Intervall (Sekunden)* — Abstand der angezeigten Keyframes (`0` = alle Keyframes anzeigen)
 - *Vorschaubild-Höhe (Pixel)* — Höhe der Kacheln, 60 bis 300, Vorgabe 100. Die Breite ergibt sich aus dem Seitenverhältnis des Videos, Bilder werden also nie verzerrt. Größere Bilder bedeuten weniger Kacheln pro Seite und damit häufigeres Blättern. Beide Werte greifen beim nächsten Öffnen des Dialogs.
 
-**Position-Slider** — *Beim Ziehen nur zu I-Frames springen*: begrenzt das Ziehen des Positionssliders auf I-Frames.
+**Position-Slider** — *Schieber und Mausrad nur zu I-Frames springen*: Klick, Ziehen und Tastatur am Positionsslider sowie das Mausrad über „Aktueller Frame“ springen nur zu I-Frames. Das ist schnell, auch bei UHD-Material (ein Bild nach etwa 0,2 s statt nach rund einer Sekunde). Hinter dem letzten I-Frame geht es zum letzten I-Frame; das allerletzte Bild erreicht man mit der Taste **Ende**, wenn die Tastatur nicht auf dem Schieber liegt. Ausgeschaltet (Vorgabe) zeigen Klick und Mausrad das genaue Bild — auf Material, das sich schnell dekodieren lässt, sofort, auf UHD erst nach dem Dekodieren.
 
 ## Suche & Vorschau
 

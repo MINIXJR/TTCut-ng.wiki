@@ -33,6 +33,8 @@ Falls keine PGM-Datei vorhanden ist:
 3. Rechteck über das Logo ziehen
 4. Das Profil wird aus 10 aufeinanderfolgenden I-Frames erstellt
 
+Ist der gewählte Bereich zu klein (eine Seite kürzer als 5 Pixel) oder passt ein gespeicherter Bereich nicht zur Bildgröße, meldet TTCut-ng in der Statuszeile „Logo-Profil konnte nicht erstellt werden“; die Suchknöpfe bleiben dann aus.
+
 **Wichtig:** Achten Sie darauf, dass das Logo in allen 10 Frames sichtbar ist. Kanten, die nicht in mindestens 70% der Frames auftreten, werden als Hintergrund-Rauschen herausgefiltert.
 
 ## Suche

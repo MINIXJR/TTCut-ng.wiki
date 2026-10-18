@@ -13,6 +13,16 @@ lässt sich als Notlösung weiterhin das XCB-Backend erzwingen:
 QT_QPA_PLATFORM=xcb ttcut-ng
 ```
 
+### Absturz beim Schließen eines Meldungsfensters (KDE Plasma)
+
+Mit plasma-integration 6.7.4 stürzt TTCut-ng — wie andere Qt-Programme —
+beim Schließen eines Meldungsfensters ab, sobald vorher ein Dateidialog offen
+war. Das betrifft auch die Rückfrage „Änderungen vor dem Schließen
+speichern?“: der Absturz kommt, **bevor** gespeichert ist. Ursache ist
+KDE-Bug [523039](https://bugs.kde.org/show_bug.cgi?id=523039), behoben in
+plasma-integration 6.7.5. Bis dahin: vor dem Beenden mit **Strg+S**
+speichern.
+
 ### Standbild bleibt stehen (KWin, fraktionale Skalierung)
 
 Unter KWin mit einer fraktionalen Bildschirmskalierung (150 %, 175 %) frischt
@@ -88,11 +98,12 @@ Ein Burst, der sich über mehrere Frames erstreckt, erfordert weiterhin mehrfach
 
 ### Navigation auf UHD-Material wirkt zäh
 
-Auf 4K/UHD-HEVC dauert das Dekodieren des exakten Zielbilds nach dem
-Loslassen des Sliders je nach GOP-Länge spürbar (Größenordnung zwei bis
-drei Sekunden) — das ist die ehrliche Dekodierzeit einer ganzen
-Bildergruppe in 4K, kein Hänger. Während des Ziehens folgt die Vorschau in
-Keyframe-Schritten mit etwa zehn Bildern pro Sekunde.
+Auf 4K/UHD-HEVC dauert das Dekodieren eines **genauen** Bilds gut eine
+Sekunde — die ehrliche Dekodierzeit einer Bildergruppe in 4K, kein Hänger.
+Beim Ziehen und Festhalten des Schiebers folgt die Vorschau in
+Keyframe-Schritten, etwa fünf Bilder pro Sekunde. Für flüssige Klicks und
+ein flüssiges Mausrad *Einstellungen → Navigation → Schieber und Mausrad nur
+zu I-Frames springen* einschalten: dann kommt jedes Bild nach etwa 0,2 s.
 
 ### Video-Wiedergabe-Verzögerung (H.264/H.265)
 

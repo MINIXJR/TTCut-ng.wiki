@@ -42,7 +42,7 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 
 | Aktion | Funktion |
 |--------|----------|
-| Mausrad | Frames navigieren |
+| Mausrad | Frames navigieren (mit *Schieber und Mausrad nur zu I-Frames springen*: zum nächsten bzw. vorigen I-Frame) |
 | `Strg+Mausrad` | Schneller navigieren |
 
 ## Schwarzbild- und Szenenwechsel-Navigation
