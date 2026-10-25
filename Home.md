@@ -1,3 +1,5 @@
+<p align="center"><img src="images/ttcut-ng-logo.png" alt="TTCut-ng logo" width="128" height="128"></p>
+
 # TTCut-ng
 
 Framegenauer Videoschnitt für MPEG-2, H.264 und H.265 Elementary Streams.
@@ -59,7 +61,7 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 
 GPLv3+ — siehe [COPYING](https://github.com/MINIXJR/TTCut-ng/blob/master/COPYING)
 
-Tux the penguin in den Screenshots: © Larry Ewing, Simon Budig — erstellt mit [GIMP](https://www.gimp.org/). Siehe [README](http://www.home.unix-ag.org/simon/penguin/README).
+Tux the penguin im Programm-Logo und in den Screenshots: © Larry Ewing, Simon Budig, Garrett LeSage — erstellt mit [GIMP](https://www.gimp.org/). Siehe [README](http://www.home.unix-ag.org/simon/penguin/README) und [CREDITS.md](https://github.com/MINIXJR/TTCut-ng/blob/master/CREDITS.md).
 
 ---
 [[Home]] | [[Installation]] ▶
