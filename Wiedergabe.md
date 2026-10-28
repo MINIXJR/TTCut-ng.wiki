@@ -19,6 +19,11 @@ Die Leiste unter dem Aktueller-Frame-Bild enthält von links nach rechts:
 | Tempo-Anzeige | Aktuelle Geschwindigkeit, z.B. `1×`, `2×`, `-4×` |
 | Timecode | Laufende Position als `hh:mm:ss.zzz (Frame) [Typ]`, live während der Wiedergabe |
 
+Per Tastatur: `Leertaste` startet und stoppt; `L` startet und macht danach
+schneller, `J` langsamer bis in den Rücklauf, `K` stoppt — wie in
+Schnittprogrammen. Aus dem Stand startet `J` nichts. Alle Tasten:
+[[Tastaturkürzel|Keyboard Shortcuts]].
+
 ## Wiedergabe starten und stoppen
 
 Ein Klick auf **▶** startet die Wiedergabe ab dem aktuell angezeigten Frame.

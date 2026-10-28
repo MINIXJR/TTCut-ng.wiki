@@ -1,19 +1,57 @@
 # Tastaturkürzel
 
-Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastenkürzel** erreichbar.
+Die Shortcuts-Hilfe ist im Programm über **Hilfe → Tastenkürzel** oder `F1`
+erreichbar. Buchstaben stehen groß wie auf der Taste; wird `Umschalt` gebraucht,
+ist es mit angegeben (`Umschalt+G`, nicht `G`).
+
+Die Buchstaben-Tasten unten (`I`, `P`, `B`, `F`, `J`, `K`, `L`, `G`, `[`, `]`)
+wirken auch, wenn eine Liste den Fokus hat. Andere Buchstaben springen in der
+Liste wie gewohnt zum passenden Eintrag.
+
+## Datei und Programm
+
+| Taste | Funktion |
+|-------|----------|
+| `Strg+N` | Neues Projekt |
+| `Strg+O` | Projekt öffnen |
+| `Strg+S` | Projekt speichern |
+| `Strg+Umschalt+S` | Projekt speichern unter |
+| `Strg+Umschalt+,` | Einstellungen |
+| `F1` | Tastenkürzel-Hilfe |
+| `Strg+Q` | Beenden |
+| `Alt`+unterstrichener Buchstabe | Menü öffnen, z.B. `Alt+D` für **Datei** |
+
+Die Tasten der ersten sieben Zeilen sind die Standardbelegung des Desktops; die
+Werte oben gelten für KDE Plasma. Andere Desktops können abweichen, die
+Tastenkürzel-Hilfe zeigt immer die tatsächliche Belegung.
+
+## Wiedergabe
+
+Wie in Schnittprogrammen üblich (siehe [[Wiedergabe]]):
+
+| Taste | Funktion |
+|-------|----------|
+| `Leertaste` | Wiedergabe starten / stoppen — wie der Knopf ▶ / ⏹ |
+| `L` | Wiedergabe starten; während der Wiedergabe eine Stufe schneller |
+| `J` | Während der Wiedergabe eine Stufe langsamer, bis in den Rücklauf (-2×, -4×) |
+| `K` | Wiedergabe stoppen |
+
+Die `Leertaste` wirkt im ganzen Fenster, auch wenn ein Knopf den Fokus hat. In
+Eingabefeldern (z.B. Ton-Delay, Schwellwerte) bleibt sie beim Feld und startet
+keine Wiedergabe.
 
 ## Navigation
 
 | Taste | Funktion |
 |-------|----------|
 | `Links` / `Rechts` | Vorheriger / Nächster Frame |
-| `j` / `k` | Nächster / Vorheriger Frame (Vim-Style) |
 | `Strg+Links` / `Strg+Rechts` | 200 Frames springen |
 | `Umschalt+Links` / `Umschalt+Rechts` | 200 Frames springen |
 | `Alt+Links` / `Alt+Rechts` | 100 Frames springen |
 | `Bild↑` / `Bild↓` | 80 Frames springen |
-| `Pos1` / `g` | Zum ersten Frame |
-| `Ende` / `G` | Zum letzten Frame |
+| `Pos1` / `G` | Zum ersten Frame |
+| `Ende` / `Umschalt+G` | Zum letzten Frame |
+| `Strg+G` | [[Zeitsprung]]: zu einem Frame oder einer Zeit springen |
 
 ## Frame-Typen
 
@@ -37,6 +75,7 @@ Die Tastaturkürzel entsprechen den Buttons im Navigations-Panel:
 |-------|----------|
 | `[` | Cut-In setzen — wie der Knopf **Cut-In setzen**: ohne Encoder-Modus nur an gültigen Schnittpunkten |
 | `]` | Cut-Out setzen — ebenso wie der Knopf **Cut-Out setzen** |
+| `Entf` | Markierten Schnitt löschen — nur wenn die Schnittliste den Fokus hat |
 
 ## Maus
 

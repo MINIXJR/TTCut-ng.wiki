@@ -77,7 +77,7 @@ Das **Navigation**-Panel (rechts) enthält Buttons zum Springen nach Frame-Typ:
 - **P◀ / P▶**: Vorheriger / Nächster P- oder I-Frame
 - **B◀ / B▶**: Vorheriger / Nächster Frame (B, P oder I)
 
-Alternativ per Tastatur: `j`/`k` (Frame), `I`/`Ctrl+I` (I-Frame), `Ctrl+Pfeiltaste` (Standard 200 Frames).
+Alternativ per Tastatur: `Links`/`Rechts` (Frame), `I`/`Strg+I` (I-Frame), `Strg+Pfeiltaste` (Standard 200 Frames).
 
 Alle Tastaturkürzel: [[Keyboard Shortcuts]] oder im Programm über das Menü **Hilfe → Tastenkürzel**.
 
