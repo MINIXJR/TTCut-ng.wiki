@@ -23,7 +23,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
 - **ttcut-demux** — Multi-Core TS-Demuxer, der den Ton nach Zeitstempeln auf das Bild legt, mit Audio-ES-Reparatur und optionalem Untertitel-Export (`--subs`, inkl. OCR-Text-SRT)
 - **Wiedergabe** — Abspielen ab aktueller Position mit Play/Stop, schnellem Vor-/Rücklauf (±2×/±4×) und live mitlaufendem Timecode
-- **Tastaturkürzel** für schnelle Frame-Navigation und Schnittpunkt-Auswahl
+- **Tastaturkürzel** für schnelle Frame-Navigation, Schnittpunkt-Auswahl, Wiedergabe (Leertaste, J/K/L) und Menüs
 
 ## Workflow
 
