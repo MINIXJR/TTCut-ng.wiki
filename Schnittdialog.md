@@ -47,6 +47,7 @@ Nach dem Klick auf **Starten**:
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
    - Ein in der Untertitel-Liste gesetzter **Delay** (ms) wird in die Zeitstempel der geschnittenen SRT eingerechnet (gleiche Konvention)
 4. Alles wird in den gewählten Container gemultiplext
+   - Name, Sprache und Kennzeichen (Original, Sehbehindert, Schwerhörig, Anzeige erzwingen) jeder Spur aus den Spurlisten gehen in die MKV, bei „Audio schneiden" in die MKA; der MPG-Weg über mplex kennt keine Spurnamen und Kennzeichen
 
 ## Der Fortschrittsdialog
 

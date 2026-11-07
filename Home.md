@@ -19,6 +19,7 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation, mit Intervallfilter und einstellbarer Bildgröße
 - **Audio-/Untertitel-Delay & Audio-Drift** — Editierbarer per-Track Delay für Ton- und Untertitelspuren (positiv = Spur später, mkvmerge-Konvention), Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
+- **Spurnamen & MKV-Kennzeichen** — Name, Original, Sehbehindert, Schwerhörig und Anzeige erzwingen je Ton- und Untertitelspur; vorbelegt aus der Aufnahme (`mis` → Sehbehindert, `qks` → Schwerhörig, DVB-Untertitel für Hörgeschädigte), gespeichert im Projekt, geschrieben in MKV und MKA
 - **Nur-Audio-Schnitt** — separater Schnitt ohne Video mit Auswahl des Ausgabeformats (Original-ES, Matroska Audio MKA, MP3/AAC reserviert für künftige Re-Encode-Stufe)
 - **Projekt-Settings** — Pro Projekt gespeicherte Ausgabe-/Mux-/Encoder-Einstellungen in der `.ttcut`-Datei
 - **ttcut-demux** — Multi-Core TS-Demuxer, der den Ton nach Zeitstempeln auf das Bild legt, mit Audio-ES-Reparatur und optionalem Untertitel-Export (`--subs`, inkl. OCR-Text-SRT)

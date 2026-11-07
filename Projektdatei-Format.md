@@ -48,6 +48,8 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte:
   <Name>/media/video/Film_deu.ac3</Name>
   <Language>deu</Language>
   <Delay>-50</Delay>
+  <TrackName>Hörfilm</TrackName>
+  <TrackFlags>visual-impaired</TrackFlags>
 </Audio>
 ```
 
@@ -55,6 +57,8 @@ Enthält einen Video-Stream und alle zugehörigen Audio/Untertitel/Schnitte:
 - **`<Name>`** — Absoluter Pfad zur Audio-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode (`deu`, `eng`, `fra`, ...). Optional
 - **`<Delay>`** — Per-Track Audio-Delay in Millisekunden (±9999). Optional. Wird beim Audio-Schnitt als PTS-Offset angewendet; positiv = Spur spielt später (mkvmerge-Konvention). Fehlt wenn 0.
+- **`<TrackName>`** — Spurname in der MKV. Optional; fehlt wenn leer
+- **`<TrackFlags>`** — MKV-Kennzeichen der Spur, durch Komma getrennt: `original`, `visual-impaired`, `hearing-impaired` (bei Untertiteln statt `visual-impaired` auch `forced`). Wird immer geschrieben, leer wenn kein Kennzeichen gesetzt ist — dann ersetzt es die Vorbelegung aus der Aufnahme
 - **`<Repair>`** — Geplante Tonanomalie-Reparatur auf dieser Spur (0+, siehe Abschnitt [`<Repair>`](#repair-unterblock) unten)
 
 ### `<Repair>`-Unterblock
@@ -106,6 +110,8 @@ dieser Audiospur (0 oder mehrfach je `<Audio>`):
   <Name>/media/video/Film.srt</Name>
   <Language>deu</Language>
   <Delay>120</Delay>
+  <TrackName>Deutsch (Hörgeschädigte)</TrackName>
+  <TrackFlags>hearing-impaired</TrackFlags>
 </Subtitle>
 ```
 
@@ -113,6 +119,7 @@ dieser Audiospur (0 oder mehrfach je `<Audio>`):
 - **`<Name>`** — Absoluter Pfad zur SRT-Datei
 - **`<Language>`** — ISO 639-2/B Sprachcode. Optional
 - **`<Delay>`** — Per-Track Untertitel-Delay in Millisekunden (±9999). Optional; positiv = Untertitel erscheinen später (mkvmerge-Konvention). Wirkt auf Vorschau-Overlay, Wiedergabe und Schnitt. Fehlt wenn 0.
+- **`<TrackName>`** / **`<TrackFlags>`** — wie bei `<Audio>`; mögliche Kennzeichen `original`, `hearing-impaired`, `forced`
 
 ### `<Cut>`-Unterblock
 
@@ -259,6 +266,7 @@ Alle Elemente außer `<Video>` und dessen Basis-Inhalten (`<Order>`, `<Name>`, `
 - **Fehlende `<Settings>`** → globale Defaults bleiben aktiv
 - **Fehlende `<Language>` in `<Audio>`/`<Subtitle>`** → Sprache wird aus Dateiname (`_deu.ac3`) oder `.info`-Datei abgeleitet
 - **Fehlende `<Delay>` in `<Audio>`/`<Subtitle>`** → Delay = 0
+- **Fehlende `<TrackFlags>`** (Projekt aus einer Version vor 0.87.0) → die Vorbelegung beim Öffnen bleibt stehen (z.B. „Sehbehindert" für eine `mis`-Spur); ältere Versionen übergehen `<TrackName>`/`<TrackFlags>` beim Laden
 - **`<Repair>`** wird von einer älteren TTCut-ng-Version beim Speichern kommentarlos verworfen — keine Migration; eine geplante Tonanomalie-Reparatur geht dabei verloren
 - **Fehlende `<AudioFrameFrom>`/`<AudioFrameTo>`** in `<StreamPoint>` → Rückfall auf die Video-Frame/Dauer-Schätzung
 

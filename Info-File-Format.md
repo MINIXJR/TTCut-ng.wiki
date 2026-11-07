@@ -54,6 +54,7 @@ audio_1_lang=eng
 [subtitles]
 count=1
 sub_0_file=Aufnahme_deu.srt
+sub_0_hearing_impaired=1
 
 [markers]
 count=4
@@ -136,6 +137,7 @@ Tonspur beim Schnitt zu ihrer Verzögerung (siehe `audio_N_start_offset_ms`).
 |------|-----|-------------|
 | `count` | Integer | Anzahl der Untertitel-Dateien |
 | `sub_N_file` | String | Dateiname der Untertitel-Datei (N = 0, 1, 2, ...) |
+| `sub_N_hearing_impaired` | 0/1 | `1`, wenn der Sender diesen DVB-Untertitel für Hörgeschädigte kennzeichnet (Stream-Disposition `hearing_impaired`). TTCut-ng belegt damit beim Öffnen der Aufnahme „Schwerhörig" vor. Fehlt bei älteren `.info`-Dateien |
 
 ### [markers]
 

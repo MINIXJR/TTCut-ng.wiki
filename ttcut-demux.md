@@ -204,6 +204,8 @@ Mit `--subs` exportiert ttcut-demux die Untertitelspuren der Aufnahme (Standard:
 - **DVB-Bitmap-Untertitel** → `<Basename>_<lang>.mks` (Matroska, Stream-Copy, verlustfrei) und zusätzlich — wenn `ccextractor` installiert ist — eine per OCR erzeugte, schneidbare Text-SRT `<Basename>_<lang>.srt`. TTCut-ng lädt die SRT automatisch für Vorschau-Overlay und Schnitt.
 - **Eingebettete Text-Untertitel (SubRip)** → `<Basename>_<lang>.srt`.
 
+Kennzeichnet der Sender einen DVB-Untertitel für Hörgeschädigte, vermerkt ttcut-demux das in der `.info` (`sub_N_hearing_impaired=1`); TTCut-ng belegt die Spur damit als „Schwerhörig" vor.
+
 Beide Ausgaben liegen auf der Zeitleiste der Elementary Streams (erster Video-PTS = 0) und passen damit direkt zu den demuxten Streams.
 
 ### OCR und Glyph-Reparatur

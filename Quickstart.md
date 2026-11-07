@@ -53,15 +53,26 @@ ttcut-ng --help                # alle Optionen anzeigen
 In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
 - **Verzögerung** (±9999 ms): Manuelle A/V-Sync-Korrektur, wird beim Audio-Schnitt angewendet — positiv = Ton spielt später (mkvmerge-Konvention)
 - **Sprache**: ISO 639-2/B Code (`deu`, `eng`, ...) — wird automatisch aus Dateinamen (`_deu.ac3`) oder `.info`-Datei erkannt
+- **Name**: Spurname in der MKV (z.B. „Hörfilm"); leer = kein Name
+- **Original**, **Sehbehindert**, **Schwerhörig**: Kennzeichen der Spur in der MKV
 
-Beide Werte werden in der `.ttcut`-Projektdatei gespeichert.
+![Audio-Liste mit Name und Kennzeichen](images/ttcutng-audiolist.png)
+
+Alle Werte werden in der `.ttcut`-Projektdatei gespeichert und beim Schnitt in die MKV geschrieben (bei „Audio schneiden" in die MKA).
+
+**Vorbelegung aus der Aufnahme:** Eine Tonspur mit der Sprachkennung `mis` (Audiodeskription) bekommt „Sehbehindert", eine mit `qks` (ARD „Klare Sprache") „Schwerhörig"; beide bekommen die Sprache Deutsch. Der Tooltip des Kästchens nennt den Grund. Die Vorbelegung lässt sich von Hand ändern; eine im Projekt gespeicherte Sprache hat Vorrang. „Original" wird nie vorbelegt.
 
 Der Fenstertitel zeigt bei geöffnetem Projekt dessen Namen (`<Projekt> -
 TTCut-ng - <Version>`); ein Stern (`*`) hinter der Versionsnummer markiert
-ungespeicherte Änderungen. Ohne geöffnetes Projekt steht dort nur die
+ungespeicherte Änderungen — an den Schnitten ebenso wie an Verzögerung,
+Sprache, Name, Kennzeichen, Reihenfolge oder Entfernen einer Spur. Ohne geöffnetes Projekt steht dort nur die
 Versionszeile (`TTCut-ng - <Version>`).
 
-In der **Untertitel-Liste** (Tab *Untertitel*) gibt es ebenfalls eine editierbare **Verzögerung** (±9999 ms): Sie verschiebt die Untertitel im Vorschau-Overlay, bei der Wiedergabe und im Schnitt — positiv = Untertitel erscheinen später (mkvmerge-Konvention). Auch dieser Wert wird in der `.ttcut`-Projektdatei gespeichert.
+In der **Untertitel-Liste** (Tab *Untertitel*) gibt es ebenfalls eine editierbare **Verzögerung** (±9999 ms): Sie verschiebt die Untertitel im Vorschau-Overlay, bei der Wiedergabe und im Schnitt — positiv = Untertitel erscheinen später (mkvmerge-Konvention). Dazu kommen **Sprache**, **Name** und die Kennzeichen **Original**, **Schwerhörig** und **Anzeige erzwingen** (MKV-Flag „forced"). Auch diese Werte werden in der `.ttcut`-Projektdatei gespeichert.
+
+![Untertitel-Liste mit Name und Kennzeichen](images/ttcutng-subtitlelist.png)
+
+DVB-Untertitel, die der Sender für Hörgeschädigte kennzeichnet, bekommen „Schwerhörig" vorbelegt (über `ttcut-demux` und die `.info`). „Anzeige erzwingen" wird nie vorbelegt.
 
 ![TTCut-ng mit geladenem Projekt](images/ttcutng-main.png)
 

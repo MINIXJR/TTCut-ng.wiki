@@ -57,8 +57,8 @@ Kommaseparierte Liste bevorzugter Audiosprachen (z.B. `deu,eng,fra`). Bestimmt d
 **Sortier-Priorität:**
 
 1. **AC3 vor anderen Codecs** — AC3-Spuren werden immer oberhalb von MP2/MP3 einsortiert
-2. **Sprach-Präferenz** — innerhalb der Codec-Gruppe gewinnt die Sprache mit dem niedrigsten Index in der Liste
-3. **Entdeckungs-Reihenfolge** — alphabetisch nach Dateinamen
+2. **Sprach-Präferenz** — innerhalb der Codec-Gruppe gewinnt die Sprache mit dem niedrigsten Index in der Liste. Eine Spur mit dem Kennzeichen „Sehbehindert" oder „Schwerhörig" (etwa die vorbelegte `mis`- oder `qks`-Spur, die die Sprache Deutsch bekommt) zählt wie eine nicht gelistete Sprache und landet damit hinter der Hauptspur
+3. **Ankunfts-Reihenfolge** — bei gleichem Rang die Spur, deren Öffnen zuerst fertig ist (die Spuren werden parallel geöffnet; das ist nicht zwingend die Reihenfolge der Dateinamen)
 
 Die Sortierung wird nur einmal beim Laden angewendet. Danach gehört die
 Reihenfolge dem Benutzer: Wer die Spuren mit den Rauf-/Runter-Knöpfen der
