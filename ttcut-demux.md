@@ -116,7 +116,7 @@ Beschädigte Aufnahmen — etwa durch TS-Paket-Korruption oder einen VDR-Signalv
 
 ttcut-demux legt jeden Audio-Frame auf das Bild, das sein Zeitstempel nennt — gelesen aus der Original-Aufnahme, vom ersten bis zum letzten Bild, über alle Segmente einer VDR-Mehrteil-Aufnahme und über jede Störung hinweg:
 
-- **Audio-Frames ohne Bild** — vor dem ersten Bild, hinter dem letzten oder in einer Bildlücke (Bilder fehlen, meist bei Signalverlust) — werden weggelassen. Hinter der Lücke sitzt der Ton wieder auf seinem Bild.
+- **Audio-Frames ohne Bild** — vor dem ersten Bild, hinter dem letzten oder in einer Bildlücke (Bilder fehlen, meist bei Signalverlust) — werden weggelassen. Als Lücke zählt ein Abstand von mehr als anderthalb Bilddauern; dass einzelne Bilder einen Zeitstempel-Tick zu früh oder zu spät kommen, wie bei manchen HD-Sendern, ist keine Lücke. Hinter der Lücke sitzt der Ton wieder auf seinem Bild.
 - **Fehlende Audio-Frames** (z.B. ein Empfangsaussetzer nur im Ton, auch am Anfang und am Ende der Aufnahme) werden durch Stille im Format der Spur ersetzt: gleicher Codec, gleiche Abtastrate, Kanalbelegung und Bitrate (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
 - **Strukturschäden im Audio-ES** (Fremdbytes zwischen gültigen Frames, CRC-defekte Frames): `ttcut-audiofix` läuft pro Tonspur über den extrahierten Elementary Stream, entfernt Fremdbytes und meldet CRC-defekte Frames, ohne sie zu verändern. Ohne diese Bereinigung konnte ein Bruch in der Frame-Kette den libav-Demuxer die Spur vorzeitig aufgeben lassen — der Ton endete dann weit vor dem Bild.
 
