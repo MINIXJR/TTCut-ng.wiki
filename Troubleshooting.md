@@ -232,5 +232,9 @@ Bei H.264 PAFF-Quellen (1080i, getestet mit DF1 HD) können 2-3 Frames (~80-120m
 
 **Workaround:** Keiner möglich — x264 unterstützt kein PAFF. Ein PAFF-fähiger Encoder existiert nicht als Open-Source-Library.
 
+## Sicherheitslücken melden
+
+Eine Sicherheitslücke bitte nicht als öffentliches Issue melden, sondern über das [private Meldeformular](https://github.com/MINIXJR/TTCut-ng/security/advisories/new) auf GitHub. Was die Meldung enthalten soll und welche Versionen Sicherheitskorrekturen bekommen, steht in der [SECURITY.md](https://github.com/MINIXJR/TTCut-ng/blob/master/SECURITY.md).
+
 ---
 ◀ [[ttcut-quality-check]] | [[Home]] | [[Changelog]] ▶

@@ -67,7 +67,9 @@ auch über Hintergrund-Operationen (Suche, Vorschau, Schnitt) hinweg. Beim
 Speichern eines Projekts wird die sichtbare Reihenfolge in die `.ttcut`-Datei
 übernommen und beim Wiederladen exakt wiederhergestellt; die Sprachpräferenz
 greift dann nicht mehr. Die erste Spur der Liste ist zugleich die Spur, auf
-der Burst-Erkennung und Audio-Drift-Anzeige arbeiten.
+der die Burst-Hinweise der Schnittliste, der Warndialog vor dem Schnitt und
+die Audio-Drift-Anzeige arbeiten. Die Burst-Warnung der [[Vorschau|Preview]]
+prüft die dort gewählte Spur.
 
 **Standardspur im Ausgabe-MKV:** Alle Audiospuren werden in der fertigen MKV-Datei als Standardspur (Default-Track) markiert. Die tatsächliche Auswahl beim Abspielen überlässt TTCut-ng damit dem Player, der die Spur nach seinen eigenen Sprach- und Codec-Einstellungen wählt.
 

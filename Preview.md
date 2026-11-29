@@ -16,6 +16,7 @@ Die Leiste unter dem Vorschau-Bild enthält von links nach rechts:
 | Element | Funktion |
 |---------|----------|
 | Auswahlliste | Wählt den Schnitt aus; der gewählte Clip wird geladen und abgespielt |
+| Tonspur | Wählt die Tonspur, die die Vorschau abspielt (nur bei mehr als einer Tonspur sichtbar) |
 | ◀ Zurück | Zurück zum Anfang, bei erneutem Klick zum vorherigen Schnitt (siehe unten) |
 | ▶ Start / ⏹ Stop | Wiedergabe starten; während der Wiedergabe Pause (der Knopf wechselt Text und Symbol) |
 | Vor ▶ | Zum nächsten Schnitt; dieser wird geladen und abgespielt |
@@ -39,6 +40,12 @@ Beim ersten Schnitt bleibt **Zurück** benutzbar: Der Sprung an den Anfang ist d
 ## Ende der Wiedergabe
 
 Läuft ein Clip durch, bleibt das Bild auf dem **letzten Frame** stehen. So lässt sich das Ende einer Schnittnaht in Ruhe betrachten. Ein Klick auf **Start** spielt den Clip erneut von vorn ab.
+
+## Tonspurwahl
+
+Jeder Vorschau-Clip enthält alle Tonspuren des Projekts. Hat das Projekt mehr als eine, steht neben der Schnittauswahl eine Liste mit Nummer, Sprache, Format und, falls vergeben, dem Namen der Spur. Beim Öffnen der Vorschau ist die oberste Spur der Tonliste gewählt. Ein Wechsel wirkt sofort, auch während der Wiedergabe; die Wahl bleibt beim Blättern durch die Schnitte und nach dem Verschieben eines Schnittpunkts erhalten. Die Audio-Burst-Warnung prüft die gewählte Spur.
+
+Lässt sich eine Tonspur nicht schneiden, fehlt sie im Clip. Eine eigene Zeile nennt sie: „⚠ Fehlt in diesem Clip (Schnitt fehlgeschlagen): …“. Ist es die gewählte Spur, spielt der Clip ohne Ton; die Zeile ergänzt dann „Wiedergabe ohne Ton“. Auf eine andere Spur wird nicht von selbst umgeschaltet.
 
 ## Audio-Burst-Warnung
 
