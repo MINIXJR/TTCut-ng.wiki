@@ -60,7 +60,7 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 
 ## Lizenz
 
-GPLv3+ — siehe [COPYING](https://github.com/MINIXJR/TTCut-ng/blob/master/COPYING)
+GPLv3+ — siehe [LICENSE](https://github.com/MINIXJR/TTCut-ng/blob/master/LICENSE)
 
 Tux the penguin im Programm-Logo und in den Screenshots: © Larry Ewing, Simon Budig, Garrett LeSage — erstellt mit [GIMP](https://www.gimp.org/). Siehe [README](http://www.home.unix-ag.org/simon/penguin/README) und [CREDITS.md](https://github.com/MINIXJR/TTCut-ng/blob/master/CREDITS.md).
 
