@@ -80,6 +80,14 @@ Das erzeugt ein `.deb`-Paket im übergeordneten Verzeichnis des Repositories:
 sudo dpkg -i ../ttcut-ng_*.deb
 ```
 
+Sind die Debug-Symbole (`ttcut-ng-dbgsym`) installiert, müssen beide Pakete in
+einem Aufruf aktualisiert werden. Sie verlangen genau dieselbe Version, sonst
+meldet `apt` danach unerfüllte Abhängigkeiten:
+
+```bash
+sudo dpkg -i ../ttcut-ng_*.deb ../ttcut-ng-dbgsym_*.deb
+```
+
 ## Wayland
 
 TTCut-ng läuft nativ unter Wayland (in-process libmpv-Render-Backend);

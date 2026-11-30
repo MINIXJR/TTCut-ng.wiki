@@ -277,6 +277,8 @@ Die Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automati
 sudo dpkg -i ../ttcut-ng_*.deb
 ```
 
+Mit installierten Debug-Symbolen gilt der Befehl aus [[Installation]], Abschnitt „Debian-Paket“.
+
 Bei Entwicklung ohne Debian-Paket manuell kopieren:
 
 ```bash
