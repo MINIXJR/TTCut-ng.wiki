@@ -90,7 +90,9 @@ Ausgabe:
 
 ### Technischer Hintergrund
 
-ttcut-demux nutzt den ffmpeg **concat-Demuxer**, um alle Segmente als einen durchgehenden Stream zu behandeln. Dazu wird eine temporäre Listendatei im Ausgabeverzeichnis angelegt, in der die absoluten Pfade der Segmente stehen; sie wird nach dem Demux wieder entfernt. Der concat-Demuxer wird dem `concat:`-Protokoll vorgezogen, weil dieses PTS-Resets an den Segmentgrenzen falsch behandelt (Audio-Pakete werden verworfen, wenn die DTS scheinbar zurückspringt).
+ttcut-demux liest die Segmente über eine Liste für den ffmpeg **concat-Demuxer**; sie liegt als temporäre Datei im Ausgabeverzeichnis und wird nach dem Demux entfernt. Vorher prüft `ttcut-pts-analyze --boundaries` jede Dateigrenze: VDR teilt nach Größe, ein Ton-Paket kann deshalb in einer Datei beginnen und in der nächsten enden. Setzt sich die nächste Datei Byte für Byte fort, werden beide als ein Stream gelesen (`concat:`-Protokoll) — das geteilte Paket bleibt ganz, an der Grenze entsteht keine Stille. Eine Schnittstelle von VDR bleibt dagegen ein eigener Listeneintrag, weil dort das letzte Paket angeschnitten sein kann.
+
+Ein Aufnahmepfad mit `|` oder `'` lässt sich derzeit nicht lesen (Trennzeichen der `concat:`-Angabe bzw. der Liste).
 
 Die Dauer wird durch Summierung der Einzelsegment-Dauern berechnet (ffprobe liefert beim Verketten nur die Dauer des ersten Segments).
 
@@ -118,9 +120,10 @@ ttcut-demux legt jeden Audio-Frame auf das Bild, das sein Zeitstempel nennt — 
 
 - **Audio-Frames ohne Bild** — vor dem ersten Bild, hinter dem letzten oder in einer Bildlücke (Bilder fehlen, meist bei Signalverlust) — werden weggelassen. Als Lücke zählt ein Abstand von mehr als anderthalb Bilddauern; dass einzelne Bilder einen Zeitstempel-Tick zu früh oder zu spät kommen, wie bei manchen HD-Sendern, ist keine Lücke. Hinter der Lücke sitzt der Ton wieder auf seinem Bild.
 - **Fehlende Audio-Frames** (z.B. ein Empfangsaussetzer nur im Ton, auch am Anfang und am Ende der Aufnahme) werden durch Stille im Format der Spur ersetzt: gleicher Codec, gleiche Abtastrate, Kanalbelegung und Bitrate (z.B. 5.1 statt fälschlich Stereo), damit kein hörbarer Bruch entsteht.
+- **Beschädigte Ton-Pakete** (ein Paket, das nicht genau einen Frame enthält, etwa Müll neben dem Frame): Steckt darin ein ganzer, gültiger Frame, wird er behalten und auf sein Bild gelegt, sonst tritt Stille an seine Stelle. Jedes solche Paket innerhalb der Aufnahme wird gemeldet und erscheint als „Ton-Datenfehler"-Marker.
 - **Strukturschäden im Audio-ES** (Fremdbytes zwischen gültigen Frames, CRC-defekte Frames): `ttcut-audiofix` läuft pro Tonspur über den extrahierten Elementary Stream, entfernt Fremdbytes und meldet CRC-defekte Frames, ohne sie zu verändern. Ohne diese Bereinigung konnte ein Bruch in der Frame-Kette den libav-Demuxer die Spur vorzeitig aufgeben lassen — der Ton endete dann weit vor dem Bild.
 
-Die Audio-Frames werden kopiert, nie neu kodiert — erhaltener Ton bleibt bitgenau unverändert, und ein Wechsel der Kanalbelegung mitten in einer AC3-Spur (Stereo ↔ 5.1) bleibt erhalten. Weil nur ganze Audio-Frames gesetzt werden, bleibt je Tonspur ein Rest unterhalb eines Audio-Frames. Er steht als `audio_N_start_offset_ms` in der `.info`-Datei, und TTCut-ng rechnet ihn beim Schnitt zur Verzögerung der Spur dazu.
+Die Audio-Frames werden kopiert, nie neu kodiert — erhaltener Ton bleibt bitgenau unverändert, und ein Wechsel der Kanalbelegung mitten in einer AC3-Spur (Stereo ↔ 5.1) bleibt erhalten. Weil nur ganze Audio-Frames gesetzt werden, bleibt je Tonspur ein Rest unterhalb eines Audio-Frames. Er steht als `audio_N_start_offset_ms` in der `.info`-Datei, und TTCut-ng rechnet ihn beim Schnitt zur Verzögerung der Spur dazu. Jeder Frame wird an dieser Lage der Spur ausgerichtet, auch hinter Schadstellen und VDR-Schnittstellen: keiner liegt mehr als einen halben Audio-Frame neben der Stelle, die TTCut-ng mit dieser Verzögerung annimmt. Dafür fallen an solchen Stellen einzelne Frames weg oder werden durch Stille ersetzt.
 
 Lässt sich eine Tonspur nicht auf das Bild legen (ihr Codec ist weder MP2 noch AC3/E-AC3, oder die extrahierte Datei passt nicht zu den gelesenen Paketen), bleibt sie, wie sie extrahiert wurde, und das Log warnt mit `left as extracted (NOT aligned to the picture)`.
 
@@ -250,12 +253,14 @@ ttcut-demux nutzt intern weitere Tools, die automatisch mitinstalliert werden:
 
 | Tool | Aufgabe |
 |------|---------|
-| **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Positionen werden in der `.info`-Datei gespeichert (`es_doubled_pts_aus`, dazu `es_total_aus` als Prüfwert — siehe [[Info-Datei-Format|Info-File-Format]]); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. |
+| **ttcut-pts-analyze** | Analysiert die TS-Datei auf Extra-Frames (Bilder mit doppelter PTS) via PTS-Grid-Analyse. Solche Bilder sind entweder legitime Feldpaar-Bilder (MPEG-2 field pictures) oder Folge von TS-Korruption — beides inflationiert die Frame-Anzahl. Die erkannten Positionen werden in der `.info`-Datei gespeichert (`es_doubled_pts_aus`, dazu `es_total_aus` als Prüfwert — siehe [[Info-Datei-Format|Info-File-Format]]); TTCut-ng klassifiziert sie beim Öffnen (siehe [[Landezonen]]) und korrigiert die Audio-Schnittzeiten. Prüft außerdem bei Mehrteil-Aufnahmen jede Dateigrenze (siehe „Technischer Hintergrund"). |
 | **ttcut-ac3fix** | Repariert AC3-Header, die Stereo melden, obwohl die Spur 5.1 trägt (`acmod`-Feld). Das Tool zählt dafür Stereo-Header ab 384 kbit/s — das trifft auch gültiges Stereo, deshalb entscheidet ttcut-demux: Nur wenn die Spur nicht fehlerfrei dekodiert, wird repariert, und die reparierte Fassung ersetzt die Spur nur, wenn sie mit weniger Fehlern dekodiert. Alles andere bleibt unverändert. Abschaltbar mit `-A`. |
 | **ttcut-audiofix** | Frame-Walk-Sanitizer für MP2/AC3/E-AC3-Audio-ES: entfernt Fremdbytes zwischen gültigen Frames, meldet CRC-defekte Frames (siehe „Defekt-Erkennung und -Reparatur"). |
 | **ttcut-ocr-glyphs** | Deterministische Glyph-Reparatur für OCR-Untertitel (siehe „Untertitel-Export"). Läuft nur mit `--subs`. Ein direkter Aufruf mit `--selftest` prüft die Ersetzungsregeln ohne Testmaterial. |
 
 Die Tools werden nicht direkt aufgerufen — ttcut-demux integriert sie automatisch in den Demux-Workflow.
+
+Die Tools gehören zur selben Version wie ttcut-demux: Findet es beim Start ein älteres `ttcut-audiofix` oder `ttcut-pts-analyze`, bricht es mit einer Meldung ab. Wer die Tools von Hand installiert, kopiert sie immer gemeinsam.
 
 ## Features
 
