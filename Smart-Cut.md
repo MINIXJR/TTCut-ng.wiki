@@ -168,10 +168,6 @@ Re-Encode (x264, MBAFF):             Stream-Copy (Original PAFF):
 4. **Stream-Copy**: Original-PAFF-Daten werden byte-genau kopiert
 5. **MKV-Muxing**: Feld-Paare werden erkannt und korrekt gepaart
 
-### Bekannte Limitation
-
-Nach dem Übergang Re-Encode → Stream-Copy weichen bei PAFF-Material auch **kopierte** Bilder vom Original ab, obwohl die Kopie an einem IDR-Bild beginnt. Gemessen am künstlichen PAFF-Testvideo (Schnitt bei Frame 310 und 690, Stand v0.88.1): Rund 45 Bilder (etwa 1,8 Sekunden) nach der Naht zeigen sichtbare Zeilen- und Blockfehler; die ersten vier Bilder jeder Bildgruppe sind fehlerfrei, danach ist alles wieder bitgleich. MBAFF- und progressives H.264-Material sind in derselben Messung nicht betroffen. Die Ursache ist noch nicht geklärt; echte DVB-PAFF-Aufnahmen sind auf diesen Fehler noch nicht nachgemessen. Siehe [[Troubleshooting]].
-
 ### Demux-Workflow
 
 ```bash

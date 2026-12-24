@@ -218,18 +218,6 @@ sie zeitachsen-treu (siehe [[ttcut-demux]]). Über **Als Landezonen
 
 Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN (übersprungen). Ursache: die Extra-Frames verursachen eine Frame-Zählung-Divergenz zwischen mkvmerge (Referenz-MKV) und TTCut-ng. Der visuelle Vergleich ist in diesem Fall nicht zuverlässig möglich. Alle anderen Tests (A/V Sync, PTS, Duration, Waveform) funktionieren korrekt.
 
-### PAFF Smart Cut: Artefakte nach der Naht (1080i)
-
-Bei H.264-PAFF-Quellen (1080i, Halbbilder als getrennte Bilder kodiert) weichen nach einem Übergang Re-Encode → Stream-Copy auch **kopierte** Bilder vom Original ab, obwohl die Kopie an einem IDR-Bild beginnt. Gemessen am künstlichen PAFF-Testvideo (Schnitt bei Frame 310 und 690, Stand v0.88.1):
-
-- rund 45 Bilder (etwa 1,8 Sekunden) nach der Naht weichen ab, sichtbar als Zeilen- und Blockfehler;
-- die ersten vier Bilder jeder Bildgruppe sind fehlerfrei, ab dem Ende des Bereichs ist der Stream wieder bitgleich mit dem Original;
-- MBAFF- und progressives H.264-Material sind in derselben Messung nicht betroffen.
-
-**Betroffene Übergänge:** Nur Re-Encode → Stream-Copy (der Übergang hinter einem neu kodierten Schnittanfang). Reine Stream-Copy-Bereiche sind nicht betroffen.
-
-**Stand:** Die Ursache ist noch nicht geklärt. Echte DVB-PAFF-Aufnahmen sind auf diesen Fehler noch nicht nachgemessen.
-
 ## Sicherheitslücken melden
 
 Eine Sicherheitslücke bitte nicht als öffentliches Issue melden, sondern über das [private Meldeformular](https://github.com/MINIXJR/TTCut-ng/security/advisories/new) auf GitHub. Was die Meldung enthalten soll und welche Versionen Sicherheitskorrekturen bekommen, steht in der [SECURITY.md](https://github.com/MINIXJR/TTCut-ng/blob/master/SECURITY.md).
