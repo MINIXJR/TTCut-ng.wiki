@@ -10,12 +10,12 @@ Primär entwickelt zum Schneiden von [VDR](https://www.tvdr.de/)-Aufnahmen (Vide
 
 ## Features
 
-- **MPEG-2** — direktes Stream-Copy, Re-Encoding nur an Schnittpunkten (via ffmpeg)
+- **MPEG-2** — direktes Stream-Copy, Re-Encoding nur an Schnittpunkten (via libav, `mpeg2video`)
 - **H.264/H.265** — Smart Cut (~99,5% Stream-Copy, ~0,5% Re-Encode)
 - **SRT-Untertitel** — automatisches Laden, Vorschau-Overlay, Schnitt zusammen mit dem Video
 - **MKV-Ausgabe** mit Kapitelmarken (via libav matroska muxer)
-- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9), Tonanomalien (kurze Störungen im AC3-Ton: Center+LFE-Störimpulse und schlagartige Tonabbrüche) und defekten Frames mit Schnittvorschlägen
-- **Tonanomalie-Reparatur** — gefundene Center+LFE-Störimpulse im AC3-Ton lassen sich vor dem Schnitt planen (Kanalauswahl, Vorher/Nachher-Probehören) und werden beim Schnitt durch Stille mit Randüberblendung ersetzt
+- **Landezonen** — automatische Erkennung von Schwarzbildern, Stille, Audioformatwechsel, Szenenwechsel, Seitenverhältnisänderungen (4:3/16:9), Pillarbox (4:3 in 16:9), Tonanomalien (kurze Störungen im AC3-Ton: Center+LFE-Störimpulse und schlagartige Tonabbrüche) und defekten Frames; jede Fundstelle lässt sich per Kontextmenü als Cut-In oder Cut-Out übernehmen
+- **Tonanomalie-Reparatur** — gefundene Störungen im AC3-Ton lassen sich vor dem Schnitt planen (Vorher/Nachher-Probehören) und werden beim Schnitt repariert: Center+LFE-Störimpulse durch Stille mit Randüberblendung (Kanalauswahl), Tonabbrüche durch eine Ausblendung, Löcher im Ton aus einer zweiten Tonspur
 - **Logo-Erkennung** — Senderlogo-Detektion via markad PGM-Import oder manueller ROI-Selektion zur Werbeblock-Navigation
 - **Zeitsprung** — Keyframe-Thumbnail-Browser für schnelle Navigation, mit Intervallfilter und einstellbarer Bildgröße
 - **Audio-/Untertitel-Delay & Audio-Drift** — Editierbarer per-Track Delay für Ton- und Untertitelspuren (positiv = Spur später, mkvmerge-Konvention), Anzeige des akkumulierten Audio-Frame-Boundary-Drifts pro Schnitt nach Vorschau
@@ -39,10 +39,11 @@ DVB-Aufnahme (TS) → ttcut-demux → ES-Dateien + .info → TTCut-ng → MKV
 - [[Wiedergabe]] — Abspielen mit Play/Stop, schnellem Vor-/Rücklauf und Live-Timecode
 - [[Tastaturkürzel|Keyboard Shortcuts]] — Alle Tastaturkürzel
 - [[Einstellungen|Settings]] — Einstellungsdialog mit acht Kategorien (Navigation, Suche & Vorschau, Audio & Sprache, Encoder, Multiplexen, Landezonen, Pfade, Logging)
-- [[Schnittdialog]] — Audio/Video schneiden mit Ausgabe-Optionen
-- [[Landezonen]] — Automatische Schnittpunkt-Erkennung (Schwarzbild, Stille, Pillarbox, Tonanomalie, etc.)
-- [[Tonanomalie-Reparatur]] — Geplante Reparatur von Center+LFE-Störimpulsen im AC3-Ton vor dem Schnitt
+- [[Schnittdialog]] — A/V, Auswahl oder nur Ton schneiden, mit Ausgabe-Optionen
+- [[Landezonen]] — Automatische Erkennung möglicher Schnittstellen (Schwarzbild, Stille, Pillarbox, Tonanomalie, etc.)
+- [[Tonanomalie-Reparatur]] — Geplante Reparatur von Störimpulsen, Tonabbrüchen und Löchern im AC3-Ton vor dem Schnitt
 - [[Logo-Erkennung]] — Senderlogo-Detektion für Werbeblock-Navigation
+- [[Zeitsprung]] — Keyframe-Vorschaubilder, ein Klick springt zum Bild (`Strg+G`)
 - [[Vorschau|Preview]] — Vorschau, Tonspurwahl, Audio-Burst- und Seitenverhältnis-Warnung
 - [[Unterstützte Formate|Supported Formats]] — Video, Audio, Untertitel, Container
 - [[Smart Cut]] — Wie MPEG-2 und H.264/H.265 Smart Cut funktioniert

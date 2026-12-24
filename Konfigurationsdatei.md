@@ -21,7 +21,7 @@ Die Datei hat fünf Abschnitte:
 
 | Abschnitt | Inhalt |
 |---|---|
-| `[Settings]` | Alle Einstellungen des Einstellungsdialogs, nach Gruppen benannt (`Common\…`, `Encoder\…`, `Navigation\…`, `StreamPoints\…`, `LogFile\…`, `CutOptions\…`, `IndexFiles\…`) |
+| `[Settings]` | Alle Einstellungen des Einstellungsdialogs, nach Gruppen benannt (`Common\…`, `Navigation\…`, `StreamPoints\…`, `Encoder\…`, `Muxer\…`, `CutOptions\…`, `Preview\…`, `Search\…`, `LogFile\…`, `IndexFiles\…`, `RecentFiles\…`, `Screenshot\…`) |
 | `[MainWindow]` | Position, Größe und Maximierungszustand des Hauptfensters |
 | `[QuickJumpDialog]` | Größe des Zeitsprung-Dialogs |
 | `[SettingsDialog]` | Zuletzt geöffnete Kategorie des Einstellungsdialogs |
@@ -54,17 +54,20 @@ mit 80 % der Bildschirmgröße.
 
 ## Schwellwerte
 
-Fünf Werte sind Dezimalzahlen und lassen sich hier feiner einstellen als über
-die Schieberegler und Drehfelder des Dialogs:
+Die Schwellwerte der Suche, mit ihren Vorgabewerten:
 
 ```ini
 [Settings]
-Navigation\BlackThreshold=0.98      ; Schwarzbild-Suche
-Navigation\SceneThreshold=0.8       ; Szenenwechsel-Suche
-Navigation\LogoThreshold=0.1        ; Logo-Erkennung
-StreamPoints\SilenceThresholdDb=-75 ; Stille-Erkennung (dB)
-StreamPoints\PillarboxThreshold=20  ; Pillarbox-Erkennung (Helligkeit)
+Navigation\BlackThreshold=0.98      ; Schwarzbild-Suche (Dezimalzahl)
+Navigation\SceneThreshold=0.3       ; Szenenwechsel-Suche (Dezimalzahl)
+Navigation\LogoThreshold=0.5        ; Logo-Erkennung (Dezimalzahl)
+StreamPoints\SilenceThresholdDb=-75 ; Stille-Erkennung in dB (ganze Zahl)
+StreamPoints\PillarboxThreshold=20  ; Pillarbox-Erkennung, Helligkeit (ganze Zahl)
 ```
+
+Die drei Dezimalzahlen rundet TTCut-ng beim Lesen auf drei Nachkommastellen —
+so fein, wie auch die Drehfelder neben den Suchknöpfen sie einstellen (bei der
+Logo-Schwelle zeigt das Drehfeld nur zwei).
 
 Der Dezimaltrenner ist **immer der Punkt**, unabhängig von der Spracheinstellung
 des Systems. Ein Komma wird nicht etwa abgelehnt, sondern als **0** gelesen —

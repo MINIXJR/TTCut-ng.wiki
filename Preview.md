@@ -68,4 +68,4 @@ In der Vorschau wird die AC3-Kanalformat-Normalisierung angewendet, sofern in de
 Die Wiedergabe im Hauptfenster ist unter [[Wiedergabe]] beschrieben.
 
 ---
-◀ [[Schnittdialog]] | [[Home]] | [[Smart Cut]] ▶
+◀ [[Schnittdialog]] | [[Home]] | [[Unterstützte Formate|Supported Formats]] ▶

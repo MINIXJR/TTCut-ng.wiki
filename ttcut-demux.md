@@ -1,6 +1,6 @@
 # ttcut-demux
 
-Demux-Tool für H.264/H.265 TS-Dateien und empfohlene Alternative zu ProjectX für H.264/H.265.
+Demux-Tool für TS-Dateien mit MPEG-2-, H.264- oder H.265-Video und der empfohlene Weg für alle drei Codecs (ProjectX kann nur MPEG-2 und schreibt keine `.info`).
 
 ## Verwendung
 
@@ -104,7 +104,7 @@ Die `.info`-Datei enthält Metadaten die TTCut-ng für optimales Schneiden benö
 |------|-------------|
 | Framerate | z.B. 25 fps (PAL) oder 29.97 fps (NTSC) |
 | Auflösung | z.B. 1920x1080 |
-| Audio-Tracks | Sprache, Codec, Bitrate pro Track |
+| Audio-Tracks | Datei, Codec, Sprache und erster Zeitstempel pro Track, dazu der Versatz unter einem Audio-Frame (`audio_N_start_offset_ms`) |
 | A/V-Offset | Audio-Video Sync-Offset in Millisekunden |
 | Duration Mismatch | Unterschied zwischen Video- und Audio-Dauer |
 | VDR Marks | Markierungen aus `.marks`-Datei (falls vorhanden) |
@@ -284,10 +284,19 @@ sudo dpkg -i ../ttcut-ng_*.deb
 
 Mit installierten Debug-Symbolen gilt der Befehl aus [[Installation]], Abschnitt „Debian-Paket“.
 
-Bei Entwicklung ohne Debian-Paket manuell kopieren:
+Bei Entwicklung ohne Debian-Paket: `cmake --build build` baut die Hilfsprogramme neben ihre Quellen. Dann entweder alle gemeinsam kopieren
 
 ```bash
-sudo cp tools/ttcut-demux /usr/bin/ttcut-demux
+sudo cp tools/ttcut-demux/ttcut-demux \
+  tools/ttcut-pts-analyze/ttcut-pts-analyze tools/ttcut-audiofix/ttcut-audiofix \
+  tools/ttcut-ac3fix/ttcut-ac3fix /usr/bin/
+```
+
+oder ttcut-demux direkt aus dem Quellbaum starten und die Hilfsprogramme über den `PATH` finden lassen:
+
+```bash
+PATH="$PWD/tools/ttcut-audiofix:$PWD/tools/ttcut-pts-analyze:$PWD/tools/ttcut-ac3fix:$PATH" \
+  tools/ttcut-demux/ttcut-demux Aufnahme.ts
 ```
 
 ## Vergleich mit ProjectX

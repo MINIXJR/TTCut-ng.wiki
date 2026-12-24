@@ -1,6 +1,6 @@
 # Einstellungen
 
-Der Einstellungsdialog wird über **Ansicht → Einstellungen** geöffnet. Eine Seitenleiste links wählt eine von acht Kategorien; die zuletzt geöffnete Kategorie wird beim nächsten Öffnen wiederhergestellt.
+Der Einstellungsdialog wird über **Aktion → Einstellungen** geöffnet. Eine Seitenleiste links wählt eine von acht Kategorien; die zuletzt geöffnete Kategorie wird beim nächsten Öffnen wiederhergestellt.
 
 Jede Kategorie besitzt einen **Auf Standard zurücksetzen**-Knopf, der ausschließlich die Werte der aktuellen Kategorie auf die Vorgaben zurücksetzt.
 

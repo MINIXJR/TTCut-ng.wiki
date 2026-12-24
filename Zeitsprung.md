@@ -6,7 +6,7 @@ Der Zeitsprung-Dialog bietet einen visuellen Überblick über das gesamte Video 
 
 ## Öffnen
 
-Den Zeitsprung-Dialog öffnet man über den **Zeitsprung**-Button im Hauptfenster.
+Den Zeitsprung-Dialog öffnet man über den **Zeitsprung**-Button im Hauptfenster oder mit `Strg+G`.
 
 ## Funktionen
 

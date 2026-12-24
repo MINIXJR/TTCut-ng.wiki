@@ -34,7 +34,7 @@ Mit aktiviertem Encoder (Standard) kann an **jeder Frame-Position** geschnitten 
 | Codec | `mpeg2video` (libavcodec) | Direkte C-API, kein CLI |
 | Qualität | qscale 2-31 (Standard: 2) | Konstante Quantisierung |
 | `max_b_frames` | 0 | Keine B-Frames für saubere Übergänge |
-| GOP-Größe | 15 (PAL), 18 (NTSC) | Angepasst an Framerate |
+| GOP-Größe | 15 (PAL), 18 (NTSC), 30 (50/60 fps) | Angepasst an Framerate |
 | Interlace | Auto-Erkennung | TFF/BFF aus Quell-Stream |
 | Bitrate-Cap | Original-Bitrate | `rc_max_rate` aus Quell-Stream |
 
@@ -78,7 +78,7 @@ Ergebnis:
 | Parameter | Wert | Grund |
 |-----------|------|-------|
 | `max_b_frames` | 0 | Keine B-Frames im Re-Encode für saubere Übergänge |
-| `forced-idr` | 1 | Garantiert IDR (nicht nur I-Slice) am Segmentanfang |
+| `forced-idr` | 1 (nur libx264) | Garantiert IDR (nicht nur I-Slice) am Segmentanfang. libx265 braucht die Option nicht: Jeder Neu-Kodier-Abschnitt öffnet einen frischen Encoder, und dessen erstes Bild ist ein IDR |
 | `thread_count` | 0 (auto) | Alle CPU-Kerne nutzen |
 
 Der Decoder wird single-threaded betrieben (`thread_count=1`), um PTS-Misassignment bei Frame-Threading zu verhindern.
@@ -116,11 +116,9 @@ und sämtliches H.264-Schneiden sind davon nicht berührt.
 
 Zeigen Bilder in anderer Reihenfolge an, als sie kodiert sind (B-Frame-Reorder),
 liegt der gewünschte Cut-In manchmal hinter der Stelle, ab der TTCut-ng
-verlustfrei kopieren kann. TTCut-ng verschiebt die Grenze zwischen Neu-Kodieren
-und Kopieren dann automatisch: entweder kodiert es bis zum nächsten Keyframe
-neu, oder es belässt die Grenze und nimmt einige wenige Bilder in Kauf, die
-weiterhin aus dem kopierten Teil stammen. Beides ist bildgenau — der Unterschied
-liegt nur darin, wie viel Material neu kodiert wird.
+verlustfrei kopieren kann. TTCut-ng erkennt das anhand der Anzeigereihenfolge
+und kodiert dann bis zum nächsten Keyframe neu. Der Schnitt bleibt bildgenau;
+es wird nur etwas mehr Material neu kodiert.
 
 > **Technischer Hintergrund:** Das Endesignal am Übergang leert zwar den
 > Bildspeicher des Decoders, setzt aber die Bildzählung nicht zurück — das kann
@@ -135,18 +133,18 @@ liegt nur darin, wie viel Material neu kodiert wird.
 | Einstellung | Bereich | Standard | Empfehlung |
 |------------|---------|----------|------------|
 | CRF | 0-51 | 18 | 18 (visuell verlustfrei) |
-| Preset | ultrafast-veryslow | medium | medium (Schnitt), ultrafast (Preview) |
-| Profile | Baseline-High | High | High |
+| Preset | ultrafast-veryslow | fast | fast (Schnitt), ultrafast (Vorschau) |
+| Profile | Baseline, Main, High, High 10, High 4:2:2, High 4:4:4 | High | High |
 
 ### H.265
 
 | Einstellung | Bereich | Standard | Empfehlung |
 |------------|---------|----------|------------|
 | CRF | 0-51 | 20 | 20 |
-| Preset | ultrafast-veryslow | medium | medium (Schnitt), ultrafast (Preview) |
-| Profile | Main, Main10 | Main | Main |
+| Preset | ultrafast-veryslow | fast | fast (Schnitt), ultrafast (Vorschau) |
+| Profile | Main, Main 10, Main 12, Main 4:2:2 10, Main 4:4:4 10 | Main | Main |
 
-Die Einstellungen können unter Einstellungen → Encoder konfiguriert werden. Für Preview wird automatisch das Preset "ultrafast" verwendet.
+Die Einstellungen können unter Einstellungen → Encoder konfiguriert werden. Für die Vorschau gilt ein eigenes Preset, einstellbar unter Einstellungen → Suche & Vorschau (Standard: ultrafast).
 
 ## PAFF (1080i50 Separated Fields)
 
@@ -172,7 +170,7 @@ Re-Encode (x264, MBAFF):             Stream-Copy (Original PAFF):
 
 ### Bekannte Limitation
 
-Am Re-Encode→Stream-Copy Übergang zeigen 2-3 Frames (~80-120ms) leichte Artefakte. Ursache: Der Decoder hat MBAFF-Referenzen im DPB, die PAFF-B-Frames erwarten PAFF-Referenzen. Nach 3 Frames stabilisiert sich der DPB. Siehe [[Troubleshooting]] für Details.
+Nach dem Übergang Re-Encode → Stream-Copy weichen bei PAFF-Material auch **kopierte** Bilder vom Original ab, obwohl die Kopie an einem IDR-Bild beginnt. Gemessen am künstlichen PAFF-Testvideo (Schnitt bei Frame 310 und 690, Stand v0.88.1): Rund 45 Bilder (etwa 1,8 Sekunden) nach der Naht zeigen sichtbare Zeilen- und Blockfehler; die ersten vier Bilder jeder Bildgruppe sind fehlerfrei, danach ist alles wieder bitgleich. MBAFF- und progressives H.264-Material sind in derselben Messung nicht betroffen. Die Ursache ist noch nicht geklärt; echte DVB-PAFF-Aufnahmen sind auf diesen Fehler noch nicht nachgemessen. Siehe [[Troubleshooting]].
 
 ### Demux-Workflow
 

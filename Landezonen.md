@@ -33,7 +33,7 @@ Die Landezonen-Funktion analysiert Audio- und Videostreams automatisch und erken
 3. **Analyse starten** klicken
 4. Erkannte Punkte erscheinen in der Liste
 5. Doppelklick auf einen Eintrag springt zum entsprechenden Frame
-6. Aus erkannten Punkten werden automatisch **Schnittvorschläge** abgeleitet und in die Schnittliste übernommen
+6. Rechtsklick auf einen Eintrag → **Als Schnittanfang setzen** / **Als Schnittende setzen** springt zum Frame und setzt dort Cut-In bzw. Cut-Out (siehe [In die Schnittliste übernehmen](#in-die-schnittliste-übernehmen))
 
 ## Manuelle Marker
 
@@ -44,14 +44,14 @@ angezeigten Frame-Position einen manuellen Marker an, der als **„Marker
 
 Das ist nützlich für Stellen, die die automatische Erkennung nicht findet (z.B.
 ein Werbeübergang ohne Schwarzbild). Manuelle Marker werden wie erkannte Punkte
-behandelt — Doppelklick springt zum Frame, und sie fließen in die
-Schnittvorschläge ein. Manuelle Marker werden auch in der Projektdatei
+behandelt — Doppelklick springt zum Frame, das Kontextmenü setzt dort Cut-In
+oder Cut-Out. Manuelle Marker werden auch in der Projektdatei
 gespeichert.
 
 ## Einstellungen
 
-- **Stille — Schwellwert (dB):** Lautstärke unter der als Stille gilt (Standard: -40 dB)
-- **Stille — Mindestdauer (s):** Minimale Dauer einer Stille-Passage (Standard: 0.5 s)
+- **Stille — Schwellwert (dB):** Lautstärke unter der als Stille gilt (Standard: -75 dB)
+- **Stille — Mindestdauer (s):** Minimale Dauer einer Stille-Passage (Standard: 0,3 s)
 - **Schwarzbild:** Erkennung von vollständig schwarzen Frames
 - **Audioformatwechsel:** Erkennung von Änderungen der AC3-Kanalzahl (z.B. Stereo → 5.1 bei Werbeübergängen). Ausgelöst wird ein Punkt, wenn sich die tatsächliche Kanalzahl ändert — nicht bei jedem acmod-Feldwechsel.
 - **Szenenwechsel:** Histogramm-Vergleich aufeinanderfolgender Frames (siehe [Szenenwechsel-Erkennung](#szenenwechsel-erkennung))
@@ -68,7 +68,7 @@ Ein Wechsel wird erst gemeldet, wenn der neue Zustand rund zehn Sekunden anhält
 - **LFE-Stilleanteil (%):** Vorbedingung — mindestens dieser Anteil der 5.1-Frames muss eine stille LFE-Spur haben, sonst gilt die Spur als ungeeignet und es wird nichts gemeldet (Standard: 99 %).
 - **LFE-Mindestspitze (dB):** Ein Fund muss mindestens diese LFE-Spitzenlautstärke erreichen — verhindert, dass unhörbare Reste gemeldet werden (Standard: -22 dB).
 - Die vier Werte darüber gelten nur für die Suche nach Center+LFE-Störimpulsen. Die Suche nach Tonabbrüchen hat feste Schwellen und keine Einstellungen: ein Abfall um mindestens 30 dB, der anhält („Ton bricht ab"), oder ein Loch (der Ton ist nach höchstens 32 ms wieder da) von mindestens 45 dB („Loch im Ton"). Sie läuft auch auf Stereo-Abschnitten der AC3-Spur und unabhängig vom LFE-Stilleanteil.
-- **Auf Standard zurücksetzen:** Setzt nur die fünf Tonanomalie-Werte auf ihre Werkseinstellung zurück, nicht die übrigen Landezonen-Einstellungen. Wirksam erst nach OK.
+- **Auf Standard zurücksetzen:** Setzt nur die fünf Tonanomalie-Werte auf ihre Werkseinstellung zurück, nicht die übrigen Landezonen-Einstellungen. Wirksam erst nach **Speichern**.
 
 Der Tonanomalie-Scan läuft, sofern aktiviert, automatisch im Hintergrund direkt nach dem Laden von Video und Audio — kein manueller Start nötig. Er lässt sich wie jede Landezonen-Analyse jederzeit abbrechen und wird beim Laden eines Projekts übersprungen, das bereits Tonanomalie-Marker trägt (kein doppelter Satz beim Wiederöffnen).
 
@@ -84,7 +84,7 @@ Dies funktioniert für **alle unterstützten Codecs** (MPEG-2, H.264, H.265) und
 - Harte Schnitte (Bild wechselt abrupt)
 - Überblendungen mit starkem Helligkeitswechsel (z.B. Schwarzblende)
 
-**Typischer Einsatz:** Werbeblöcke beginnen und enden häufig mit einem harten Szenenwechsel. In Kombination mit Schwarzbild- und Audio-Erkennung ergeben sich zuverlässige Schnittvorschläge.
+**Typischer Einsatz:** Werbeblöcke beginnen und enden häufig mit einem harten Szenenwechsel. In Kombination mit Schwarzbild- und Audio-Erkennung lassen sich die Grenzen eines Werbeblocks schnell finden.
 
 Die erkannten Szenenwechsel erscheinen in der Landezonen-Liste und können über die Navigationsbuttons im Navigationswidget direkt angesprungen werden.
 
@@ -112,14 +112,15 @@ Die erkannten Szenenwechsel erscheinen in der Landezonen-Liste und können über
 - **„Signalverlust-Ende (≈T s fehlen)"**: Zusätzlicher Marker am Ende einer größeren Lücke (über 2 Sekunden), damit auch das Ende eines längeren Signalausfalls als eigener Punkt sichtbar ist.
 - **„Bildstörungen: X–Y"**: Bildbereich ist vorhanden, wurde aber beim Demux als beschädigt erkannt (z.B. sichtbare Blockartefakte).
 
-Diese Marker sind reine Information — sie leiten keine automatischen Schnittvorschläge ab, helfen aber, beschädigte Stellen beim Sichten schnell zu finden.
+Diese Marker sind reine Information — sie helfen, beschädigte Stellen beim Sichten schnell zu finden.
 
-## Schnittvorschläge
+## In die Schnittliste übernehmen
 
-Die erkannten Landezonen werden paarweise zu Schnittpunkten kombiniert:
-- Ein Schwarzbild oder Audioformatwechsel markiert typischerweise den **Anfang** einer Werbepause
-- Der nächste erkannte Punkt markiert das **Ende**
-- Die daraus abgeleiteten Schnitte (Cut-In/Cut-Out) werden automatisch in die Schnittliste eingefügt
+Landezonen erzeugen **keine** Schnitte von selbst — welche Fundstelle eine Werbegrenze ist, entscheidet der Nutzer:
+
+- Ein Schwarzbild oder Audioformatwechsel markiert typischerweise den **Anfang** einer Werbepause, ein späterer Punkt ihr **Ende**
+- Rechtsklick auf einen Eintrag → **Als Schnittanfang setzen** oder **Als Schnittende setzen**: TTCut-ng springt zum Frame und setzt dort Cut-In bzw. Cut-Out, genau wie die gleichnamigen Knöpfe im Hauptfenster
+- Automatisch in die Schnittliste gelangen nur die Schnittmarken einer VDR-Aufnahme: `ttcut-demux` übernimmt die `marks`-Datei in die `.info`, TTCut-ng legt daraus beim Öffnen Schnitte an (siehe [[VDR-Demux-Workflow]])
 
 ## Alle löschen
 

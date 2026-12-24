@@ -40,14 +40,14 @@ ttcut-ng --help                # alle Optionen anzeigen
 
 | Option | Wirkung |
 |--------|---------|
-| `<datei>` | Positionsargument: öffnet eine Video- (`.264`/`.265`/`.m2v`) oder Projektdatei (`.ttcut`) |
+| `<datei>` | Positionsargument: öffnet eine Video- (`.264`/`.h264`, `.265`/`.h265`/`.hevc`, `.m2v`/`.mpv`) oder Projektdatei (`.ttcut`) |
 | `--project <datei>` | Lädt eine `.ttcut`-Projektdatei |
 | `--help` | Zeigt die Hilfe mit allen Optionen |
 
-> Die Flags `--screenshots` und `--auto-cut` sind interne Entwickler-/QC-Optionen und nicht für den normalen Gebrauch gedacht.
+> Die Flags `--screenshots` (samt `--screenshot-set`) und `--auto-cut` sind interne Entwickler-/QC-Optionen und nicht für den normalen Gebrauch gedacht.
 
-1. **Video öffnen**: Datei → Video öffnen → `.264` / `.265` / `.m2v` auswählen
-2. **Audio öffnen**: Datei → Audio öffnen → `.ac3` / `.mp2` auswählen
+1. **Video öffnen**: Datei → Video öffnen → `.264` / `.265` / `.m2v` auswählen (alle Endungen: [[Unterstützte Formate|Supported Formats]])
+2. **Audio öffnen**: Datei → Audio öffnen → `.ac3` / `.mp2` / `.mpa` / `.mp3` auswählen
 3. **SRT-Untertitel**: Werden automatisch geladen wenn eine `.srt`-Datei mit gleichem Dateinamen existiert
 
 In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
@@ -58,7 +58,7 @@ In der **Audio-Liste** (Tab *Audiodateien*) kann pro Spur editiert werden:
 
 ![Audio-Liste mit Name und Kennzeichen](images/ttcutng-audiolist.png)
 
-Alle Werte werden in der `.ttcut`-Projektdatei gespeichert und beim Schnitt in die MKV geschrieben (bei „Audio schneiden" in die MKA).
+Alle Werte werden in der `.ttcut`-Projektdatei gespeichert und beim Schnitt in die MKV geschrieben (bei „Audio schneiden" mit dem Format Matroska Audio in die MKA).
 
 **Vorbelegung aus der Aufnahme:** Eine Tonspur mit der Sprachkennung `mis` (Audiodeskription) bekommt „Sehbehindert", eine mit `qks` (ARD „Klare Sprache") „Schwerhörig"; beide bekommen die Sprache Deutsch. Der Tooltip des Kästchens nennt den Grund. Die Vorbelegung lässt sich von Hand ändern; eine im Projekt gespeicherte Sprache hat Vorrang. „Original" wird nie vorbelegt.
 
@@ -190,7 +190,7 @@ Die **Landezonen**-Funktion analysiert den Stream automatisch und erkennt:
 - Seitenverhältnisänderungen (MPEG-2 4:3/16:9)
 - Pillarbox-Erkennung (4:3 in 16:9, alle Codecs)
 
-Die erkannten Punkte werden im Landezonen-Widget angezeigt. Aus den erkannten Punkten werden automatisch Schnittvorschläge abgeleitet. Per Doppelklick auf einen Eintrag springt man direkt zum entsprechenden Frame.
+Die erkannten Punkte werden im Landezonen-Widget angezeigt. Per Doppelklick auf einen Eintrag springt man direkt zum entsprechenden Frame; per Rechtsklick → **Als Schnittanfang setzen** / **Als Schnittende setzen** wird die Stelle zum Cut-In bzw. Cut-Out.
 
 ## 7. Schnelle Navigation (Zeitsprung)
 

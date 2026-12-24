@@ -224,7 +224,7 @@ Projekt-spezifische Einstellungen. Überschreiben beim Projekt-Laden temporär d
 ### Muxing
 
 - **`<OutputContainer>`** — Muxer-Auswahl entsprechend des Einstellungsdialogs:
-  - `0` = Mplex (MPEG-2 → MPEG-TS, nur für MPEG-2 Video)
+  - `0` = Mplex (MPEG-2 → MPEG-PS `.mpg`, nur für MPEG-2 Video)
   - `1` = libav Matroska Muxer (MKV) — Default
 - **`<MkvCreateChapters>`** — `true`/`false`: Kapitelmarken erzeugen (nur bei MKV)
 - **`<MkvChapterInterval>`** — Kapitel-Intervall in Minuten (nur bei MKV)

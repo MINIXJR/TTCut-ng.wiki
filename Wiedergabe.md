@@ -18,6 +18,8 @@ Die Leiste unter dem Aktueller-Frame-Bild enthält von links nach rechts:
 | ▶▶ | Schneller / Vorlauf — eine Geschwindigkeitsstufe nach oben |
 | Tempo-Anzeige | Aktuelle Geschwindigkeit, z.B. `1×`, `2×`, `-4×` |
 | Timecode | Laufende Position als `hh:mm:ss.zzz (Frame) [Typ]`, live während der Wiedergabe |
+| Lesezeichen-Symbol | Setzt an der aktuellen Position einen manuellen Marker (erscheint als „Marker (manuell)" in den [[Landezonen]]) |
+| ◀ / ▶ (Pfeile) | Einen Frame zurück / vor |
 
 Per Tastatur: `Leertaste` startet und stoppt; `L` startet und macht danach
 schneller, `J` langsamer bis in den Rücklauf, `K` stoppt — wie in

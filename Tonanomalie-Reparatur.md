@@ -207,7 +207,8 @@ bearbeiten oder entfernen.
 - Nur die erste AC3-Spur, nur bei 48 kHz — MP2-Spuren und weitere AC3-Spuren
   werden nicht untersucht.
 - Reparieren lassen sich Center+LFE-Störimpulse und bleibende Tonabbrüche.
-  Für ein Loch im Ton gibt es keine Reparatur.
+  Ein Loch im Ton lässt sich nur füllen, wenn die Aufnahme eine zweite
+  Tonspur hat (siehe „Loch im Ton: aus zweiter Tonspur füllen").
 - Wo die Ausblendung ansetzt und wie lang sie ist, stützt sich auf einen
   einzigen echten Tonabbruch und auf erzeugte Tonproben. Probehören vor dem
   Vormerken lohnt sich.

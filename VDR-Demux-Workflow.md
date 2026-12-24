@@ -80,10 +80,15 @@ Die ersten Zeilen des Skripts enthalten die anzupassenden Pfade:
 
 ```bash
 IN_PFAD="$HOME/Videos/VDR"              # VDR-Aufnahmen
-OUT_PFAD="$HOME/Videos/TTCut_Output"     # Ausgabe ES-Dateien
-TTCUT="ttcut-ng"                         # TTCut-ng Binary
-TTCUT_DEMUX="ttcut-demux"               # ttcut-demux Binary
+OUT_PFAD="$HOME/Videos/TTCut_Output"    # Ausgabe ES-Dateien
+TTCUT_SRC="/usr/local/src/TTCut-ng"     # Quellbaum, falls nichts installiert ist
 ```
+
+`ttcut-demux` und `ttcut-ng` sucht das Skript zuerst im `PATH` (installiertes
+Paket) und greift sonst auf den Quellbaum unter `TTCUT_SRC` zurück
+(`tools/ttcut-demux/ttcut-demux` bzw. `build/ttcut-ng`). Im zweiten Fall
+müssen die Hilfsprogramme von ttcut-demux im `PATH` liegen (siehe
+[[ttcut-demux]], Abschnitt „Installation").
 
 ### Features
 

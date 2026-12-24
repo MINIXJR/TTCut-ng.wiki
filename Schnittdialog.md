@@ -1,10 +1,17 @@
 # Schnittdialog
 
-Der Schnittdialog wird über **Audio/Video schneiden** in der Schnittliste geöffnet. Er enthält zwei Tabs mit den Schnittparametern. Am unteren Rand zeigt er den freien Speicherplatz auf der Root- und der Zielpartition an.
+Der Schnittdialog wird über die Schnitt-Knöpfe rechts neben der Schnittliste geöffnet:
+
+- **A/V schneiden** — alle Einträge der Schnittliste, Bild und Ton
+- **Auswahl schneiden** (neben A/V schneiden) — nur die markierten Einträge, Bild und Ton; ebenso über das Kontextmenü der Schnittliste
+- **Audio schneiden** — alle Einträge, nur der Ton; das Format wählt der Dialog (Originalcodec je Spur, Matroska Audio `.mka`, MP3 oder AAC `.m4a`)
+- **Auswahl schneiden** (neben Audio schneiden) — nur die markierten Einträge, nur der Ton
+
+Er enthält zwei Tabs mit den Schnittparametern. Am unteren Rand zeigt er den freien Speicherplatz auf der Root- und der Zielpartition an.
 
 Ein **Auf Standard zurücksetzen**-Knopf stellt die Vorgabewerte des Dialogs wieder her. Rechts unten liegen **Abbrechen** und **Starten**; **Starten** ist die vorbelegte Aktion und wird auch von der Eingabetaste (Enter) ausgelöst.
 
-Mit **Starten** werden die im Dialog gemachten Einstellungen (Ausgabepfad, Suffix, Container-Wahl, Encoder-Werte) dauerhaft gespeichert — sie gelten damit auch für die nächste Aufnahme und den nächsten Programmstart. **Abbrechen** verwirft alle Änderungen.
+Mit **Starten** werden Ausgabepfad, Suffix, die Container-Wahl (je Codec) und der Schalter **Encoder-Modus verwenden** dauerhaft gespeichert — sie gelten damit auch für die nächste Aufnahme und den nächsten Programmstart. Voreinstellung, Profil und CRF sowie die Multiplexen-Optionen gelten nur für den aktuellen Schnitt (siehe unten). **Abbrechen** verwirft alle Änderungen.
 
 ## Schnitt
 
@@ -47,7 +54,7 @@ Nach dem Klick auf **Starten**:
 3. SRT-Untertitel werden geschnitten (falls vorhanden)
    - Ein in der Untertitel-Liste gesetzter **Delay** (ms) wird in die Zeitstempel der geschnittenen SRT eingerechnet (gleiche Konvention)
 4. Alles wird in den gewählten Container gemultiplext
-   - Name, Sprache und Kennzeichen (Original, Sehbehindert, Schwerhörig, Anzeige erzwingen) jeder Spur aus den Spurlisten gehen in die MKV, bei „Audio schneiden" in die MKA; der MPG-Weg über mplex kennt keine Spurnamen und Kennzeichen
+   - Name, Sprache und Kennzeichen (Original, Sehbehindert, Schwerhörig, Anzeige erzwingen) jeder Spur aus den Spurlisten gehen in die MKV, bei „Audio schneiden" mit dem Format Matroska Audio in die MKA; der MPG-Weg über mplex kennt keine Spurnamen und Kennzeichen
 
 ## Der Fortschrittsdialog
 
@@ -84,4 +91,4 @@ oder das Multiplexen scheitert —, erscheint stattdessen eine Warnung, die den
 Grund nennt. Ausführlicheres steht dann in der Logdatei.
 
 ---
-◀ [[Einstellungen|Settings]] | [[Home]] | [[Unterstützte Formate|Supported Formats]] ▶
+◀ [[Einstellungen|Settings]] | [[Home]] | [[Vorschau|Preview]] ▶

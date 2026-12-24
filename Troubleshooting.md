@@ -56,10 +56,6 @@ Tritt es erneut auf, lohnt zuerst ein Blick auf eine neuere KWin-Version
 
 ## Bekannte Limitierungen
 
-### B-Frame Reorder Leak (Case B)
-
-Bei bestimmten Schnittpunkten (wenn der B-Frame Reorder Delay den Display-Order CutIn über die Stream-Copy-Grenze verschiebt) können bis zu `reorder_delay` Frames (~3-4 Frames / ~120-160ms) vom vorherigen Segment sichtbar sein. Dies betrifft nur Streams ohne IDR-Frames an den Schnittpunkten und ist visuell kaum wahrnehmbar.
-
 ### Schnittpunkt-Artefakte bei Aufnahmen ohne IDR-Frames (H.264/H.265)
 
 Streams ohne IDR-Frames (etwa Das Erste HD und ONE HD, 720p50 — dort fand sich
@@ -83,7 +79,7 @@ Zwei Randfälle bleiben:
 
 ### Audio-Boundary-Burst
 
-DVB-Werbe-Audio kann ~28ms vor dem Video-Übergang beginnen. An CutOut-Punkten kann ein einzelner Audio-Frame der Werbung hörbar sein. TTCut-ng zeigt ein Burst-Icon in der Cut-Liste und bietet in der Preview einen "Shift -1 Frame" Button.
+DVB-Werbe-Audio kann ~28ms vor dem Video-Übergang beginnen. An CutOut-Punkten kann ein einzelner Audio-Frame der Werbung hörbar sein. TTCut-ng zeigt ein Burst-Icon in der Cut-Liste und bietet in der Preview den Knopf **„1 Frame"**: Er legt den Cut-Out ein Bild früher beziehungsweise den Cut-In ein Bild später.
 
 ### Grenzen der Burst-Erkennung
 
@@ -178,13 +174,13 @@ schneiden, oder die abweichende Aufnahme vorher auf dasselbe Format bringen.
 
 TTCut-ng behandelt mehrere Ursachen automatisch:
 - Non-IDR I-Frame Streams: Automatisches Re-Encode mit IDR-Erzeugung
-- B-Frame Reorder Crossing: Case A/B Differenzierung
+- B-Frame-Reorder über die Kopiergrenze: Neu-Kodieren bis zum nächsten Keyframe
 - EOS NAL an jeder Transition für DPB-Flush
 
 Falls dennoch Stutter auftritt:
-1. Einstellungen → Logging: „FFmpeg decoder information" aktivieren
+1. Einstellungen → Logging: „Erweiterte Meldungen" und „Smart-Cut-Engine-Informationen" aktivieren
 2. Debug-Log mitschneiden: `ttcut-ng 2>&1 | tee debug.log`
-3. Nach „Case A" / „Case B" im Log suchen
+3. Im Log nach „Smart Cut: Re-encode" suchen — die Zeile nennt je Schnitt den neu kodierten Bereich und das Bild, ab dem kopiert wird
 4. `ffmpeg -v warning -i output.mkv -f null -` für Decoder-Warnungen
 
 ### Frame-Anzeige stimmt nicht
@@ -198,7 +194,7 @@ DVB-Aufnahmen können Extra-Frames enthalten (Bilder mit doppelter PTS) — legi
 **Lösung:** `ttcut-demux` verwenden — erkennt Extra-Frames automatisch per PTS-Analyse und speichert sie in der `.info`-Datei. TTCut-ng klassifiziert die Positionen beim Öffnen (bestätigte Feldpaare: stiller Import als „Feldpaare:"; unbestätigte: „Defekt:"-Warnung) und korrigiert die Audio-Schnittzeiten automatisch.
 
 Falls der A/V-Sync trotzdem nicht stimmt:
-1. Prüfen ob die `.info`-Datei `es_doubled_pts_aus=...` enthält (bei älteren Demux-Ergebnissen hieß das Feld `es_extra_frames`)
+1. Prüfen ob die `.info`-Datei `es_doubled_pts_aus=...` enthält. Ältere Demux-Ergebnisse haben stattdessen `es_extra_frames` — dieses Feld liest TTCut-ng nicht mehr (seine Zählung passte bei PAFF nicht); solche Aufnahmen neu demuxen
 2. `ttcut-quality-check` mit `--info` ausführen — A/V Sync sollte ≤ 50ms sein
 3. Der Defect Regions Test zeigt welche Extra-Frames im Schnitt enthalten sind
 
@@ -222,15 +218,17 @@ sie zeitachsen-treu (siehe [[ttcut-demux]]). Über **Als Landezonen
 
 Bei defekten MPEG-2 Streams zeigt `ttcut-quality-check` den Visual-Test als WARN (übersprungen). Ursache: die Extra-Frames verursachen eine Frame-Zählung-Divergenz zwischen mkvmerge (Referenz-MKV) und TTCut-ng. Der visuelle Vergleich ist in diesem Fall nicht zuverlässig möglich. Alle anderen Tests (A/V Sync, PTS, Duration, Waveform) funktionieren korrekt.
 
-### PAFF Smart Cut: Kurzfristiges Artefakt am Schnittpunkt (1080i)
+### PAFF Smart Cut: Artefakte nach der Naht (1080i)
 
-Bei H.264 PAFF-Quellen (1080i, getestet mit DF1 HD) können 2-3 Frames (~80-120ms) am Re-Encode→Stream-Copy Übergang leichte visuelle Artefakte zeigen. Danach ist der Stream bit-identisch mit dem Original.
+Bei H.264-PAFF-Quellen (1080i, Halbbilder als getrennte Bilder kodiert) weichen nach einem Übergang Re-Encode → Stream-Copy auch **kopierte** Bilder vom Original ab, obwohl die Kopie an einem IDR-Bild beginnt. Gemessen am künstlichen PAFF-Testvideo (Schnitt bei Frame 310 und 690, Stand v0.88.1):
 
-**Ursache:** x264 produziert MBAFF-Ausgabe (frame-basiertes Interlacing), die Quell-Streams sind aber PAFF (field-basiertes Interlacing). Am Übergang hat der Decoder MBAFF-Referenzen im DPB, die PAFF-B-Frames erwarten aber PAFF-Referenzen. Nach 3 Frames hat der DPB die MBAFF-Frames verdrängt und alles ist korrekt.
+- rund 45 Bilder (etwa 1,8 Sekunden) nach der Naht weichen ab, sichtbar als Zeilen- und Blockfehler;
+- die ersten vier Bilder jeder Bildgruppe sind fehlerfrei, ab dem Ende des Bereichs ist der Stream wieder bitgleich mit dem Original;
+- MBAFF- und progressives H.264-Material sind in derselben Messung nicht betroffen.
 
-**Betroffene Übergänge:** Nur Re-Encode→Stream-Copy Grenzen (nach Werbung). Das erste Segment (Filmanfang) und reine Stream-Copy Bereiche sind nicht betroffen.
+**Betroffene Übergänge:** Nur Re-Encode → Stream-Copy (der Übergang hinter einem neu kodierten Schnittanfang). Reine Stream-Copy-Bereiche sind nicht betroffen.
 
-**Workaround:** Keiner möglich — x264 unterstützt kein PAFF. Ein PAFF-fähiger Encoder existiert nicht als Open-Source-Library.
+**Stand:** Die Ursache ist noch nicht geklärt. Echte DVB-PAFF-Aufnahmen sind auf diesen Fehler noch nicht nachgemessen.
 
 ## Sicherheitslücken melden
 

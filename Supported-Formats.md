@@ -45,7 +45,7 @@ Mit aktiviertem Encoder (Standard) ist Schneiden an jeder Frame-Position möglic
 | Smart Cut | Ja | Re-Encode nur an Schnittpunkten |
 | Qualität | CRF 0-51 | Standard: 18 (visuell verlustfrei) |
 | Presets | ultrafast bis veryslow | Geschwindigkeit/Qualität |
-| Profile | Baseline, Main, High | High empfohlen |
+| Profile | Baseline, Main, High, High 10, High 4:2:2, High 4:4:4 | High empfohlen |
 | PAFF (1080i50) | Ja | Separated Fields, automatische Erkennung |
 | MBAFF (1080i) | Ja | Frame-basiertes Interlacing |
 | Output | libav matroska muxer (MKV) | Mit optionalen Kapitelmarken |
@@ -59,7 +59,7 @@ Mit aktiviertem Encoder (Standard) ist Schneiden an jeder Frame-Position möglic
 | Smart Cut | Ja | Re-Encode nur an Schnittpunkten |
 | Qualität | CRF 0-51 | Standard: 20 |
 | Presets | ultrafast bis veryslow | Geschwindigkeit/Qualität |
-| Profile | Main, Main10 | Main empfohlen |
+| Profile | Main, Main 10, Main 12, Main 4:2:2 10, Main 4:4:4 10 | Main empfohlen |
 | Output | libav matroska muxer (MKV) | Mit optionalen Kapitelmarken |
 
 ## Audio-Formate

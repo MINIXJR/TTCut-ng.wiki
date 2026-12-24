@@ -51,7 +51,7 @@ keine Wiedergabe.
 | `Bild↑` / `Bild↓` | 80 Frames springen |
 | `Pos1` / `G` | Zum ersten Frame |
 | `Ende` / `Umschalt+G` | Zum letzten Frame |
-| `Strg+G` | [[Zeitsprung]]: zu einem Frame oder einer Zeit springen |
+| `Strg+G` | [[Zeitsprung]] öffnen: Vorschaubilder der Keyframes, ein Klick springt zum Bild |
 
 ## Frame-Typen
 
@@ -97,7 +97,7 @@ Diese Buttons befinden sich im Navigationswidget und durchsuchen den Stream ab d
 
 ## Sprungweiten anpassen
 
-Die Sprungweiten (Standard: Strg=200, Umschalt=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Navigation" geändert werden.
+Die Sprungweiten (Standard: Strg=200, Alt=100, Bild↑/↓=80) können in den [[Settings|Einstellungen]] unter "Navigation" geändert werden. Für die Umschalt-Taste (Standard 200) gibt es dort kein Feld; der Wert steht nur in der [[Konfigurationsdatei]].
 
 ---
 ◀ [[Wiedergabe]] | [[Home]] | [[Einstellungen|Settings]] ▶
